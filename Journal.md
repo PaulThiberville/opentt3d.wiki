@@ -189,6 +189,17 @@ typecheck et build.
 - Limite : dépôts réels non exposés par le snapshot (#90) ; UI de join à
   brancher.
 
+### Dépôts réels (PR #94)
+
+- Snapshot `depots[]` : id de pool stable, company, kind road/rail, tuile,
+  direction 0..3, 1×1 ; `counts.depots`.
+- `vehicle.buy` accepte `depotId` (prioritaire) ou `depot {x,y}` ;
+  `vehicle.order` valide les ids de dépôt. Erreurs `UNKNOWN_DEPOT`,
+  `WRONG_OWNER`, `WRONG_DEPOT_TYPE` sans mutation.
+- Scénario : 2 dépôts, 3 véhicules, hash `0xd92119299eee8941` ; save/load
+  conserve les dépôts.
+- Reste : brancher l'UI sur `snapshot.depots` et retirer l'encodage mock.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

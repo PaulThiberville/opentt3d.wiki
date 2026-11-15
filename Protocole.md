@@ -25,6 +25,7 @@ interface WorldSnapshot {
   towns: TownSnapshot[];
   industries: IndustrySnapshot[];
   stations: StationSnapshot[];
+  depots: DepotSnapshot[];
   vehicles: VehicleSnapshot[];
   news: NewsItem[];
   events: WorldEvent[];
@@ -76,6 +77,9 @@ Contraintes :
   cargaison, cibles d'ordres, profit, âge.
 - **Gare** : id, entreprise, nom, type (`train|road|ship|airport`), centre,
   emprise, attente par cargo.
+- **Dépôt** : id de pool stable, entreprise, `kind: road|rail`, tuile entière
+  `x`/`y`, direction 0..3, emprise 1×1 (champs `width`/`height` pour évolution).
+  Les dépôts maritimes et hangars ne sont pas exposés en v1.
 - **Ville** : id, nom, position, population, croissance, bâtiments, réputation
   (0..1000).
 - **Industrie** : id, nom, type lisible, position, emprise `width`/`height`,
@@ -130,6 +134,11 @@ réponse du moteur fait foi.
 `action` : `buy | sell | refit | order | start | stop`. Les ordres référencent
 des identifiants de gares/industries/dépôts, jamais des coordonnées libres, pour
 rester stables.
+
+`vehicle.buy` accepte `depotId` (prioritaire) ou `depot {x, y}` pour
+compatibilité. `vehicle.order {kind:'depot', target:id}` valide l'id, le
+propriétaire et le type de véhicule. Erreurs : `UNKNOWN_DEPOT`, `WRONG_OWNER`,
+`WRONG_DEPOT_TYPE`, sans modification d'état.
 
 ### 3.3 Cycle de vie et sélection du moteur
 

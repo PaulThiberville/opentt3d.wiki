@@ -209,7 +209,8 @@ entre les deux : ils se coordonnent par `meta.tick`.
 - `map` : descripteur binaire (width, height, encoding, bytes, layers) ;
 - `counts` ;
 - `companies`, `towns`, `industries` (position/emprise `width`/`height`,
-  production, transporté, stocks), `stations`, `vehicles` (type, position,
+  production, transporté, stocks), `stations`, `depots` (id de pool stable,
+  kind road/rail, tuile, direction, 1×1), `vehicles` (type, position,
   direction, vitesse en tuiles/jour, statut, cargaison) ;
 - `config` : valeurs effectives demandées (climat, année, difficulté, IA,
   villes, industries, graine, taille, nom) ;
@@ -324,7 +325,7 @@ supporté.
 | `signal` | bloc simple |
 | `clear` | tuile ou rectangle, préflight atomique ≤ 1024 tuiles |
 | `bridge`, `tunnel` | non supportés (`NOT_SUPPORTED`) |
-| `vehicle` | buy/sell/start/stop/order (gare/dépôt) ; refit non supporté |
+| `vehicle` | buy/sell/start/stop/order (gare/dépôt) ; `buy` accepte `depotId` ; refit non supporté |
 
 Toutes les commandes passent par `Command<CMD_*>::Unsafe` (chemin IA) avec
 `AutoRestoreBackup<CompanyID>`. Les tronçons/zones sont testés en entier avant
@@ -332,7 +333,8 @@ la première exécution : un refus laisse carte et hash identiques.
 
 Scénario de référence (`engine/scripts/commands.mjs`) : route 5 tuiles, gare
 routière, dépôt, bus ; rail 5 tuiles, gare 3 tuiles, signal, dépôt, train ;
-trésorerie 100 000 → 83 574 ; hash `0x4dbe391a6aab7912`.
+2 dépôts exposés, achat par coordonnées et par `depotId` ; trésorerie
+100 000 → 78 203 ; hash `0xd92119299eee8941`.
 
 Unités : `from`/`to` en tuiles entières, `direction` `ne|se|sw|nw` ou `0..3`,
 `axis`/`order` `x|y`, ordres ajoutés à la tournée existante. Le loader exécute
@@ -503,7 +505,8 @@ sauvegardes, pas la simulation.
 ## 9. Limites actuelles
 
 - Snapshot carte complet à chaque appel, pas encore de delta (#69).
-- Waypoints et bouées non exposés ; `news`/`events` vides.
+- Waypoints et bouées non exposés ; `news`/`events` vides ; dépôts maritimes et
+  hangars absents de `depots`.
 - L'IA livrée est volontairement minimale (une ligne de bus, pas de
   terraformage) ; sur un terrain extrême, elle peut rester sans infrastructure.
 - Villes et industries sont des cibles : le nombre effectif peut varier.
