@@ -60,7 +60,8 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 Toute la documentation vit **exclusivement dans ce wiki** :
 
 - [Premiers pas](Premiers-pas) · [Jouer](Jouer) · [Multijoueur](Multijoueur) ·
-  [FAQ](FAQ) · [Dépannage](Depannage) · [Release v0.1.0](Release-v0.1.0)
+  [FAQ](FAQ) · [Dépannage](Depannage)
+- [Direction artistique](Direction-artistique) — vision, piliers, palette, capture signature. · [Release v0.1.0](Release-v0.1.0)
 - [Architecture](Architecture) — vue d'ensemble, flux de données, budgets.
 - [Protocole moteur](Protocole) — contrat snapshot/commandes versionné.
 - [Moteur WASM](Moteur-WASM) — build OpenTTD, pont C++, déterminisme.

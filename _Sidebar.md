@@ -5,6 +5,7 @@
 - [Jouer](Jouer)
 - [Multijoueur](Multijoueur)
 - [Audio](Audio)
+- [Direction artistique](Direction-artistique)
 - [FAQ](FAQ)
 - [Dépannage](Depannage)
 - [Release v0.1.0](Release-v0.1.0)
