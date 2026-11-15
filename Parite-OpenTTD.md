@@ -8,6 +8,7 @@
 | Fonction | État | Version |
 |---|---|---|
 | Carte procédurale, villes, industries, arbres | ✅ | v1.0 |
+| Décor hors-limites (océan, jupe, horizon) | 🚧 | v1.5 |
 | Routes, rails, gares, dépôts, signaux bloc | ✅ | v1.0 |
 | Ponts routiers/ferroviaires | 🚧 | v1.5 |
 | Tunnels routiers/ferroviaires | 🚧 | v1.5 |

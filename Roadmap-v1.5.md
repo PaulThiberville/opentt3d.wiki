@@ -17,6 +17,8 @@ Vue d’ensemble des fonctionnalités : [Parité OpenTTD](Parite-OpenTTD).
 - Types de rail (rail, monorail, maglev), électrification et conversion.
 - Terrassement, nivellement, arbres, canaux, écluses, aqueducs.
 - Passages à niveau.
+- Décor hors-limites : jupe de terrain, océan étendu et horizon, pour éviter
+  l'effet « carré de carte dans le vide » (#174).
 
 ### Véhicules et ordres
 - Refit de cargaison (capacité, coût, perte).
@@ -57,6 +59,7 @@ Vue d’ensemble des fonctionnalités : [Parité OpenTTD](Parite-OpenTTD).
 | 1 — Exploitation | Refit, ordres avancés, horaires | #160, #161, #162 |
 | 1 — Économie | Prêts, autorité locale, cargos, IA | #165, #166, #167, #168 |
 | 1 — UI | Finances, graphiques, groupes/listes | #164, #169 |
+| 1 — Présentation | Décor hors-limites, océan étendu, horizon | #174 |
 | 2 — Finition | Fiabilité, autoreplace, désastres, mobile, desktop, i18n | #163, #170, #171, #172 |
 | 3 — Validation | Build WASM, tests E2E étendus, perf, release v1.5 | — |
 
