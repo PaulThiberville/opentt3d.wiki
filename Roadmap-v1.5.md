@@ -6,6 +6,8 @@ la profondeur d'un vrai Transport Tycoon.
 
 Milestone GitHub : <https://github.com/PaulThiberville/opentt3d/milestone/7>
 
+Vue d’ensemble des fonctionnalités : [Parité OpenTTD](Parite-OpenTTD).
+
 ## Périmètre inclus
 
 ### Infrastructure

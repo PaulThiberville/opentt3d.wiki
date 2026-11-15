@@ -10,6 +10,7 @@
 - [Dépannage](Depannage)
 - [Release v1.0.0](Release-v1.0.0)
 - [Roadmap v1.5](Roadmap-v1.5)
+- [Parité OpenTTD](Parite-OpenTTD)
 - [Release v0.1.0](Release-v0.1.0)
 - [Architecture](Architecture)
 - [Protocole moteur](Protocole)
