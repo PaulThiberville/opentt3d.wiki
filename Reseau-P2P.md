@@ -73,6 +73,7 @@ rejoint une partie par lien d'invitation.
 | `resync` | hôte → client | sauvegarde + tick de reprise |
 | `chat` | tous → tous | message de salon |
 | `leave` | pair → hôte | départ volontaire |
+| `sys` | tous → tous | réservé au handshake Trystero (IDs logiques ↔ physiques) |
 
 Tous les messages portent `v` (version) et sont validés par un guard avant
 traitement. Un message inconnu ou trop gros est ignoré et journalisé.
@@ -119,7 +120,9 @@ content: JSON { roomId, name, host, players, max, status, version, created }
 | Hash | toutes les 50 ticks |
 | ACK | toutes les 10 ticks |
 | Rattrapage | 4 ticks max par frame |
-| Pause si retard | > 3 s |
+| Pause si retard | 50 ticks (5 s) |
+| Historique des tours | 600 ticks |
+| Chunk de sauvegarde | 32 Kio de caractères, 1 024 chunks max |
 
 ### 7.2 Algorithme
 
@@ -199,3 +202,8 @@ avancée pour la taille de sauvegarde.
 - Le lockstep exige des builds strictement identiques : une version différente
   est refusée.
 - Les sauvegardes volumineuses peuvent ralentir l'arrivée d'un joueur.
+- L'implémentation de la vague 1 utilise un input delay fixe (défaut 3) ;
+  l'adaptation automatique au RTT et l'arbitrage des partitions d'hôte restent
+  à faire (#39).
+- Trystero est validé par les types et les tests mémoire/local ; le test réel à
+  deux navigateurs arrive avec #40.
