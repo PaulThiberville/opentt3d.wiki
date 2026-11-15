@@ -1,6 +1,6 @@
 # OpenTT3D 1.0.0 — notes de version
 
-**Date de sortie** : à compléter
+**Date de sortie** : 15 novembre 2026
 
 ## En bref
 
@@ -60,7 +60,13 @@ Jouer : <https://paulthiberville.github.io/opentt3d/>
 
 ## Captures
 
-À compléter avec les captures finales (menu, carte, ville, nuit, réseau).
+![Menu vivant](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2Frelease%2F2026%2F11%2Fmenu-attract-wide-76e3c912.png?alt=media&token=2f58c5bf-413d-47b7-b285-c4490b1170c5)
+
+![Carte WASM en plein jour](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2Frelease%2F2026%2F11%2Flocal-day-86b55acc.png?alt=media&token=0208ce28-6699-42c4-bddf-8fbdf323e77d)
+
+![Ville et gare](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F121%2F2026%2F11%2F02-photo-street-52f662fe.png?alt=media&token=616afa4f-50b6-4515-8fd1-b3491539cfb7)
+
+![Mode photo, train](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F121%2F2026%2F11%2F03-photo-train-29630c96.png?alt=media&token=6717f915-3abc-4181-9cdd-736e52bff950)
 
 ## Installation
 
