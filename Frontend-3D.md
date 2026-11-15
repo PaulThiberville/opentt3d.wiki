@@ -296,3 +296,24 @@ En développement, `window.__opentt3d = { game, world, renderer, engine }`.
 - Durée visuelle du jour rapide (~2,47 s à 1×) : facteur d'échelle à ajouter.
 - Picking industrie/gare pas encore exposé par le rendu, panneaux prêts.
 - Chargement, multijoueur, volumes et anglais explicitement désactivés.
+
+## 16. Moteur réel (PR #70–#72)
+
+Le frontend peut maintenant lire le vrai moteur OpenTTD :
+
+- `?engine=wasm` charge le module, décode la carte OTM1 et mappe les entités ;
+- le mock reste le défaut pour la démo vivante (véhicules) et le développement ;
+- une pastille indique le moteur actif ; les options non supportées déclenchent
+  un avertissement visible ;
+- tailles 128/256/512 ; UI et rendu inchangés.
+
+État réel d'une partie neuve : carte OpenTTD authentique (villes, industries,
+rivières), une entreprise locale, **aucune IA, aucun véhicule, aucune gare**
+tant que #60/#11 ne sont pas livrés. `save/load` et les commandes renvoient une
+erreur explicite.
+
+Performances navigateur (SwiftShader) : snapshot 0,44 ms (128) / 1,6 ms (256),
+`step(30)` 0,3 / 0,7 ms, mémoire 32 Mio. Sur Pages, les artefacts viennent de la
+release `engine-latest`.
+
+![Moteur OpenTTD réel](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F13%2F2026%2F11%2Fwasm-128-f483375e.png?alt=media&token=df7e60ba-2412-4013-8d4a-8c4f88407c76)

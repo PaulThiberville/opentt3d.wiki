@@ -88,13 +88,27 @@ typecheck et build.
 - Intégration `main.ts` : `timeOfDay` reporté dans `GameSession` après rebase.
 - 214 tests, lint/format/typecheck/build verts ; `develop` promu sur `main`.
 
+### Moteur réel branché (PR #70, #71, #72)
+
+- `loadEngine` + `WasmEngine` + décodeur OTM1 + mapping JSON : le frontend lit
+  le vrai moteur OpenTTD sans changement du rendu.
+- `?engine=wasm` (mock par défaut), tailles 128/256/512, badge moteur,
+  avertissements sur les options non supportées, erreurs de chargement claires.
+- 256 tests, dont une intégration Node réelle boot/newgame/snapshot/step.
+- Artefacts publiés dans la release `engine-latest` ; Pages les télécharge avant
+  build. Le moteur réel est accessible en ligne :
+  <https://paulthiberville.github.io/opentt3d/?engine=wasm&autostart=1&size=128&quality=low>.
+- Performances navigateur (SwiftShader) : snapshot 0,44 ms (128) / 1,6 ms (256),
+  `step(30)` 0,3 / 0,7 ms, 32 Mio.
+
 ### En cours / prochaines étapes
 
-- Brancher le moteur réel : loader `EngineDriver` (#13), composition des
-  `Uint8Array` carte, bascule `MockEngine` → WASM.
-- Moteur : delta carte (#69), configuration/erreurs (#60), save/load (#61),
-  commandes de construction (#11).
-- Réseau : intégrer le lobby dans l'UI et brancher le lockstep sur le moteur.
+- Moteur : options de partie et IA (#60), commandes de construction (#11),
+  save/load (#61), delta carte (#69).
+- Brancher les commandes sur l'UI (routes, rails, gares, véhicules) et peupler
+  une partie réelle (IA, véhicules, gares).
+- Réseau : intégrer le lobby dans l'UI et brancher le lockstep sur le moteur
+  réel, puis tester à deux navigateurs.
 - Rendu : valider 60 fps sur GPU et la stabilité mémoire (#24).
 
 ### Risques suivis

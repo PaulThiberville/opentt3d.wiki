@@ -102,6 +102,28 @@ n'utilise aucun cache persistant (> 1 h interdit). Pour un usage régulier,
 préférer `npm run engine:build` en local. Le chemin Docker reste à valider
 (#59).
 
+### Artefacts publiés
+
+Les binaires ne sont jamais committés. Ils sont publiés dans la release
+préliminaire **`engine-latest`** :
+
+- `opentt3d-engine.js`, `.wasm`, `.data`, `SHA256SUMS.txt` ;
+- le workflow Pages les télécharge dans `public/engine/` avant le build
+  (`gh release download engine-latest`, tolérant à l'absence) ;
+- le mock reste le moteur par défaut ; `?engine=wasm` active le moteur réel.
+
+Mise à jour manuelle après un rebuild :
+
+```bash
+cd public/engine
+shasum -a 256 opentt3d-engine.{js,wasm,data} > SHA256SUMS.txt
+gh release upload engine-latest \
+  opentt3d-engine.js opentt3d-engine.wasm opentt3d-engine.data SHA256SUMS.txt \
+  --clobber
+```
+
+Toute mise à jour doit être testée en local puis sur Pages (`?engine=wasm`).
+
 ## 4. Driver web
 
 Le build dédié fournit un driver `dedicated` bloquant. Le pont ajoute
@@ -264,6 +286,9 @@ sauvegardes, pas la simulation.
 - Sur macOS, le Python emsdk 3.1.57 n'a pas `_lzma` : utiliser le Python système.
 - Le module Node a besoin d'un shim `window` et de `getPreloadedPackage` pour le
   `.data` ; le navigateur n'a pas ce problème.
+- **`locateFile` est indispensable** : sans lui, Emscripten cherche `.wasm` et
+  `.data` à la racine de la page et échoue avec « No available language packs ».
+  Le loader dérive les chemins du répertoire du module.
 - Les erreurs fatales OpenTTD (`UserError`, `FatalError`) appellent
   `_exit()`/`abort()` et tuent le module ; `ottd_last_error()` ne couvre que les
   erreurs du pont.
@@ -276,23 +301,55 @@ sauvegardes, pas la simulation.
 
 - Snapshot carte complet à chaque appel, pas encore de delta (#69).
 - Waypoints et bouées non exposés ; `news`/`events` vides.
-- Une partie fraîche headless crée une entreprise locale mais aucune IA, aucun
+- Une partie neuve headless crée une entreprise locale mais aucune IA, aucun
   véhicule et aucune gare : il faut la configuration (#60) et les commandes
   (#11) pour peupler ces branches.
-- Pas de configuration de partie (climat, année, IA, difficulté).
-- Pas de commandes de construction ni de save/load.
+- Options de partie non appliquées par le pont (climat, année, IA, difficulté) :
+  le frontend affiche un avertissement (#60).
+- Pas de commandes de construction ni de save/load (#11, #61).
 - Pas de gestion propre des erreurs fatales.
-- Chemin Docker non validé dans cet environnement ; build CI manuel (#59).
-- Loader TypeScript et bascule `MockEngine` → WASM à faire (#13).
+- Mémoire fixe de 32 Mio dans le build : `memoryMiB` est une exigence vérifiée,
+  pas un redimensionnement.
+- Chemin Docker non validé ; build CI manuel (#59).
+- Défaut frontend = mock ; le moteur réel s'active via `?engine=wasm`.
 
 ## 10. Suites
 
-1. **#13** — loader TypeScript, composition des `Uint8Array` carte et bascule
-   du frontend vers le moteur réel.
-2. **#69** — delta de carte par rectangles sales (optionnel tant que le snapshot
-   complet reste < 1 ms).
-3. **#11** — commandes de construction via `DoCommandP`.
-4. **#60** — configuration de partie et propagation des erreurs fatales.
-5. **#61** — save/load mémoire et rejeu.
-6. **#12** — journal de commandes rejouable et hash de non-régression.
-7. **#59** — valider le workflow CI moteur (dispatch manuel, chemin Docker).
+1. **#60** — configuration de partie (climat, année, IA, difficulté) et
+   propagation des erreurs fatales.
+2. **#11** — commandes de construction via `DoCommandP` et peuplement du monde.
+3. **#61** — save/load mémoire et rejeu.
+4. **#12** — journal de commandes rejouable et hash de non-régression.
+5. **#69** — delta de carte par rectangles sales (optionnel tant que le snapshot
+   complet reste < 2 ms).
+6. **#59** — valider le workflow CI moteur et automatiser la publication de
+   `engine-latest`.
+
+## 11. Loader et moteur réel
+
+`src/engine/loadEngine.ts` + `src/engine/WasmEngine.ts` branchent le module sur
+le contrat `EngineDriver` :
+
+- import dynamique ESM (`import(/* @vite-ignore */ url)`) : le build réussit même
+  sans artefacts ; erreurs typées (`module-missing`, `module-invalid`,
+  `instantiation-failed`, `memory`) ;
+- `locateFile` dérivé du répertoire du module ;
+- `mapBinary.ts` décode OTM1 (magic, version, répertoire, 6 couches, offsets,
+  tick) et copie chaque couche hors du heap ;
+- `worldJson.ts` mappe les entités JSON vers `WorldSnapshot` ;
+- `snapshot()` appelle JSON et carte **dos à dos** et vérifie `map.tick` ;
+- `save/load` renvoient une erreur explicite tant que #61 n'est pas livré ;
+- `EngineStatus.warnings` et `onWarning` exposent les options non supportées.
+
+Sélection : `?engine=mock|wasm` (mock par défaut), tailles **128/256/512**
+(puissance de 2 exigée par le pont). Une pastille en bas à gauche indique le
+moteur actif.
+
+Performances navigateur (SwiftShader, à confirmer sur GPU) :
+
+| Carte | Snapshot | `step(30)` | Mémoire | Draw calls |
+|---|---|---|---|---|
+| 128 low | ~0,44 ms | ~0,3 ms | 32 Mio | 27 |
+| 256 medium | ~1,6 ms | ~0,7 ms | 32 Mio | 54 |
+
+![Moteur réel 128×128](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F13%2F2026%2F11%2Fwasm-128-f483375e.png?alt=media&token=df7e60ba-2412-4013-8d4a-8c4f88407c76)

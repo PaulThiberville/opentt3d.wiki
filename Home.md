@@ -15,10 +15,10 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 | | |
 |---|---|
 | **Dépôt** | <https://github.com/PaulThiberville/opentt3d> |
-| **Démo** | <https://paulthiberville.github.io/opentt3d/> (aperçu, moteur mock) |
+| **Démo** | [Mock](https://paulthiberville.github.io/opentt3d/) · [Moteur réel OpenTTD](https://paulthiberville.github.io/opentt3d/?engine=wasm&autostart=1&size=128&quality=low) |
 | **Suivi** | [Issues](https://github.com/PaulThiberville/opentt3d/issues) · [Milestones](https://github.com/PaulThiberville/opentt3d/milestones) |
-| **Statut** | M1 — moteur WASM et M2 — rendu 3D (en cours) |
-| **Prochain jalon** | Brancher le moteur OpenTTD WASM sur le rendu existant |
+| **Statut** | Moteur réel branché · M1/M2 avancés (novembre 2026) |
+| **Prochain jalon** | Options de partie, commandes, véhicules/IA et réseau jouable |
 | **Licence** | GPL-2.0-or-later |
 | **Langue** | Français (interface et documentation), code et API en anglais |
 
@@ -76,7 +76,9 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 - [x] Spike moteur OpenTTD WASM headless : boot, newgame, 10 000 ticks
       déterministes, snapshot carte binaire + entités (PR #58, #65).
 - [x] Industries, cycle jour/nuit, écrans et HUD tycoon (PR #66, #67).
-- [ ] Branchement du moteur réel sur le rendu (loader + snapshot carte).
+- [x] Moteur OpenTTD réel branché sur le rendu, artefacts hébergés et
+      accessibles sur Pages via `?engine=wasm` (PR #70, #71, #72).
+- [ ] Options de partie, IA et véhicules (configuration + commandes).
 - [ ] Multijoueur P2P jouable de bout en bout.
 
 ![Aperçu du HUD et du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)

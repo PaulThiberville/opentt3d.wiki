@@ -21,8 +21,18 @@ npm install
 npm run dev            # http://localhost:5173
 ```
 
-Le mode par défaut utilise le **moteur mock** tant que le WASM n'est pas
-disponible.
+Par défaut, le frontend utilise le **moteur mock**. Pour tester le moteur
+OpenTTD réel en local :
+
+```bash
+npm run engine:fetch
+npm run engine:build
+npm run dev
+# puis http://localhost:5173/?engine=wasm
+```
+
+Sur la démo Pages, `?engine=wasm` utilise les artefacts de la release
+`engine-latest`.
 
 ## 3. Scripts
 
@@ -63,17 +73,19 @@ fichiers Markdown explicatifs dans le dépôt.**
 
 | Paramètre | Effet |
 |---|---|
-| `?seed=1337` | graine du monde mock (défaut 1337) |
-| `?size=256` | taille de carte, bornée 96–384 |
+| `?seed=1337` | graine du monde (défaut 1337) |
+| `?size=256` | taille de carte : 128, 256 ou 512 |
 | `?quality=low\|medium\|high` | force le preset de rendu |
 | `?autostart=1` | démarre directement une partie (tests, démo) |
-| `?engine=mock\|wasm` | prévu avec le branchement du moteur réel |
+| `?engine=mock\|wasm` | choisit le moteur (mock par défaut ; `wasm` = OpenTTD réel) |
 | `?net=local` | prévu pour le multi-onglets |
 | `?room=CODE&host=ID` | lien d'invitation (lobby livré, UI à venir) |
 | `?debug=1` | prévu : compteurs et overlays |
 
-En développement, `window.__opentt3d` expose la session courante, et les
-réglages sont persistés sous la clé `opentt3d.settings.v1`.
+En local, `?engine=wasm` nécessite des artefacts dans `public/engine/`
+(`npm run engine:build`). Sur Pages, ils sont téléchargés depuis la release
+`engine-latest`. En développement, `window.__opentt3d` expose la session
+courante, et les réglages sont persistés sous `opentt3d.settings.v1`.
 
 ## 6. Tests
 

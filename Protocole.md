@@ -120,6 +120,30 @@ commande invalide ne modifie l'état.
 des identifiants de gares/industries/dépôts, jamais des coordonnées libres, pour
 rester stables.
 
+### 3.3 Cycle de vie et sélection du moteur
+
+Extensions ajoutées par le loader WASM (#13), compatibles avec le mock :
+
+```ts
+EngineInitOptions = {
+  moduleUrl: string;
+  memoryMiB?: number;
+  debug?: boolean;
+  onProgress?: (progress: number, message: string) => void;
+  onWarning?: (message: string) => void;
+};
+EngineStatus = {
+  ready, loading, progress, tick, paused, speed, lastError,
+  warnings?: string[];   // options de partie non appliquées, artefacts, etc.
+};
+```
+
+- `?engine=mock|wasm` choisit le pilote (mock par défaut).
+- Tailles valides : **128, 256, 512** (le pont exige une puissance de 2).
+- Le moteur réel avertit si climat/année/IA/difficulté sont demandés : le pont
+  ne les applique pas encore (#60).
+- `save`/`load` renvoient une erreur explicite jusqu'à #61.
+
 ## 4. Erreurs
 
 Les commandes renvoient un résultat :
