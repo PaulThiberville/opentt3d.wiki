@@ -21,6 +21,7 @@ signaux complexes, tous les types d'industries, etc.).
 
 - Moteur OpenTTD 15.3 WASM headless, déterministe.
 - Rendu 3D : terrain, eau, villes, industries, végétation, véhicules, jour/nuit.
+- Assets 3D authored (Blender → GLB) : véhicules, bâtiments, gares/dépôts, industries.
 - Construction : routes, rails, gares, dépôts, signaux bloc.
 - Véhicules : achat/vente, tournées, démarrage, revenus (mock) et commandes réelles.
 - IA minimale, options de partie (climat, année, difficulté, IA, tailles).

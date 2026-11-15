@@ -229,6 +229,15 @@ Pages Premiers pas, Jouer, Multijoueur, FAQ et Dépannage ajoutées. Elles
 couvrent la démo, les contrôles, la construction, les sauvegardes, le join
 tardif et les limites connues.
 
+### Assets 3D authored (vague #103–#108)
+
+- Constat : le prototype utilise des primitives procédurales (boîtes fusionnées).
+- Lancement d'un pipeline Blender headless → GLB, avec manifeste, licences,
+  budgets de triangles et fallback procédural.
+- Premier lot : véhicules (bus, camion, train, bateau, avion), bâtiments de ville,
+  gares et dépôts ; industries et LOD ensuite.
+- Intégration Three.js : `ModelLibrary`, couleur d'entreprise, instancing.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.
