@@ -34,6 +34,9 @@ disponible.
 | `npm run typecheck` | TypeScript strict, sans émission |
 | `npm test` | tests Vitest |
 | `npm run test:watch` | tests en continu |
+| `npm run lint` | ESLint sur tout le dépôt |
+| `npm run format` | Prettier (écriture) |
+| `npm run format:check` | vérification du formatage |
 | `npm run engine:fetch` | télécharge OpenTTD 15.3 épinglé |
 | `npm run engine:build` | compile le moteur WASM |
 | `npm run engine:test` | smoke test Node du moteur |
@@ -77,10 +80,10 @@ fichiers Markdown explicatifs dans le dépôt.**
 
 ## 7. CI et déploiement
 
-- **CI** (`.github/workflows/ci.yml`) : typecheck, tests, build sur `main` et
-  `develop`, et sur chaque PR.
+- **CI** (`.github/workflows/ci.yml`) : lint, format, typecheck, tests, build
+  sur `main` et `develop`, et sur chaque PR.
 - **Pages** (`.github/workflows/pages.yml`) : build et déploiement à chaque push
-  sur `main`.
+  sur `main`. URL : <https://paulthiberville.github.io/opentt3d/>.
 - Le build WASM sera ajouté comme job séparé (cache Docker, artefact).
 - Une release se fait depuis `main` : bump de version, tag, notes, sources GPL.
 

@@ -15,6 +15,7 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 | | |
 |---|---|
 | **Dépôt** | <https://github.com/PaulThiberville/opentt3d> |
+| **Démo** | <https://paulthiberville.github.io/opentt3d/> |
 | **Suivi** | [Issues](https://github.com/PaulThiberville/opentt3d/issues) · [Milestones](https://github.com/PaulThiberville/opentt3d/milestones) |
 | **Statut** | M0 — Fondations (novembre 2026) |
 | **Prochain jalon** | M1 — moteur OpenTTD headless en WebAssembly |
