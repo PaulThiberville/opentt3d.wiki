@@ -145,6 +145,9 @@ typecheck et build.
 - Loader : exécution des commandes et news de résultat ; test d'intégration réel
   de construction d'une route.
 - UI : routes/rails avec fantôme/coût/Ctrl+Z (PR #79).
+- Validation bout en bout sur la démo publique : outil Routes → drag → moteur
+  OpenTTD réel → route de 37 tuiles, **6 453 £** débités, news « Route
+  construite sur 37 tuiles ».
 
 ### En cours / prochaines étapes
 
