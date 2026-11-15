@@ -75,7 +75,8 @@ Trois mots : **lisible, vivant, cinématographique**.
 1. **Post-processing & lumière** (#116) — bloom, AO, SMAA, grading, ombres.
 2. **Matières & livrées** (#117) — PBR low-cost, variations, vitres.
 3. **Voies 3D** (#114) — asphalte, marquages, ballast, rails.
-4. **Terrain & eau** (#118) — textures, falaises, écume, reflets.
+4. **Terrain & eau** (#118/#122) — skin procédural à budget constant,
+   normales lissées, micro-relief, falaises, écume, reflets.
 5. **Atmosphère & vie** (#119) — ciel, nuages, oiseaux, fumée, météo.
 6. **UI polish** (#120) — verre, transitions, menu.
 7. **Caméra & mode photo** (#121) — intro, tilt-shift, captures.
