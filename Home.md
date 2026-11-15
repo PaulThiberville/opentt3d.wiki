@@ -10,6 +10,13 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 > d'OpenTTD. Nous remplaçons la présentation, les interactions et le transport
 > réseau.
 
+> **v0.1.0 — Socle de base global.** Cette version valide la chaîne complète
+> moteur WASM → snapshot → rendu 3D → commandes → sauvegarde → réseau P2P, avec
+> une documentation et une démo publiques. Ce n'est **pas encore un MVP
+> jouable** au sens produit : les entreprises par joueur, l'audio, les ponts et
+> tunnels, les signaux avancés et une IA complète restent à faire. Le MVP est
+> visé en v0.2.0.
+
 ## En un coup d'œil
 
 | | |
@@ -17,8 +24,8 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 | **Dépôt** | <https://github.com/PaulThiberville/opentt3d> |
 | **Démo** | [Mock](https://paulthiberville.github.io/opentt3d/) · [Moteur réel OpenTTD](https://paulthiberville.github.io/opentt3d/?engine=wasm&autostart=1&size=128&quality=low) |
 | **Suivi** | [Issues](https://github.com/PaulThiberville/opentt3d/issues) · [Milestones](https://github.com/PaulThiberville/opentt3d/milestones) |
-| **Statut** | M1 terminé · M2/M3 en cours (novembre 2026) |
-| **Prochain jalon** | Véhicules joueur, sauvegardes locales et P2P sur moteur réel |
+| **Statut** | v0.1.0 — socle de base global (novembre 2026) |
+| **Prochain jalon** | v0.2.0 — MVP jouable (entreprises par joueur, audio, gameplay) |
 | **Licence** | GPL-2.0-or-later |
 | **Langue** | Français (interface et documentation), code et API en anglais |
 
@@ -53,7 +60,7 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 Toute la documentation vit **exclusivement dans ce wiki** :
 
 - [Premiers pas](Premiers-pas) · [Jouer](Jouer) · [Multijoueur](Multijoueur) ·
-  [FAQ](FAQ) · [Dépannage](Depannage)
+  [FAQ](FAQ) · [Dépannage](Depannage) · [Release v0.1.0](Release-v0.1.0)
 - [Architecture](Architecture) — vue d'ensemble, flux de données, budgets.
 - [Protocole moteur](Protocole) — contrat snapshot/commandes versionné.
 - [Moteur WASM](Moteur-WASM) — build OpenTTD, pont C++, déterminisme.

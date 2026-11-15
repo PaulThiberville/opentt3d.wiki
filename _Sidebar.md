@@ -6,6 +6,7 @@
 - [Multijoueur](Multijoueur)
 - [FAQ](FAQ)
 - [Dépannage](Depannage)
+- [Release v0.1.0](Release-v0.1.0)
 - [Architecture](Architecture)
 - [Protocole moteur](Protocole)
 - [Moteur WASM](Moteur-WASM)

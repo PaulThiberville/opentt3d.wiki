@@ -11,7 +11,7 @@ sont cliquables vers le suivi.
 | **M2 — Monde 3D** | Terrain, villes, véhicules, caméra | Carte réelle rendue à 60 fps | ⏳ à venir |
 | **M3 — Jeu et UI** | Construire, acheter, ordonner, gérer | Partie solo complète | ⏳ à venir |
 | **M4 — Multijoueur P2P** | Lockstep, lobby, reprise | 2–4 joueurs sans serveur de jeu | ⏳ à venir |
-| **M5 — Release** | Pages, PWA, desktop, docs | v0.1 publique | ⏳ à venir |
+| **M5 — Release** | Pages, PWA, desktop, docs | v0.1.0 — socle publié ; MVP visé en v0.2.0 | 🔄 en cours |
 
 ## M0 — Fondations ✅
 
