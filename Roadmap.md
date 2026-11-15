@@ -56,7 +56,7 @@ sont cliquables vers le suivi.
 - [#26](https://github.com/PaulThiberville/opentt3d/issues/26) — ✅ HUD principal tycoon
 - [#27](https://github.com/PaulThiberville/opentt3d/issues/27) — ✅ Outils de construction routière et ferroviaire
 - [#28](https://github.com/PaulThiberville/opentt3d/issues/28) — ✅ Gares, dépôts et signaux (ponts/tunnels hors périmètre)
-- [#29](https://github.com/PaulThiberville/opentt3d/issues/29) — Achat, gestion et ordres de véhicules
+- [#29](https://github.com/PaulThiberville/opentt3d/issues/29) — ✅ Achat, gestion et ordres de véhicules (UI mock)
 - [#30](https://github.com/PaulThiberville/opentt3d/issues/30) — Panneaux villes et industries
 - [#31](https://github.com/PaulThiberville/opentt3d/issues/31) — ✅ Écrans : menu, nouvelle partie, chargement, paramètres, fin
 - [#32](https://github.com/PaulThiberville/opentt3d/issues/32) — Sauvegarde et chargement locaux
@@ -69,7 +69,7 @@ sont cliquables vers le suivi.
 - [#36](https://github.com/PaulThiberville/opentt3d/issues/36) — Lobby, annuaire Nostr, invitations
 - [#73](https://github.com/PaulThiberville/opentt3d/issues/73) — ✅ UI multijoueur : lobby et lockstep local
 - [#37](https://github.com/PaulThiberville/opentt3d/issues/37) — Lockstep : commandes, hash, resynchronisation
-- [#38](https://github.com/PaulThiberville/opentt3d/issues/38) — Rejoindre en cours de partie
+- [#38](https://github.com/PaulThiberville/opentt3d/issues/38) — ✅ Rejoindre en cours de partie et transfert de sauvegarde
 - [#39](https://github.com/PaulThiberville/opentt3d/issues/39) — Robustesse : déconnexion, migration d'hôte, NAT
 - [#40](https://github.com/PaulThiberville/opentt3d/issues/40) — Tests E2E multijoueur multi-onglets
 

@@ -179,6 +179,16 @@ typecheck et build.
 - Mock déterministe aligné sur le pont ; 341 tests.
 - Restent : modèles 3D dédiés, état réel des signaux, ponts/tunnels.
 
+### Join en cours et véhicules (PR #88, #89)
+
+- Réseau : canaux join-request/accept/chunk/ready/reject, `admitPeer`/
+  `requestJoin`, pause globale, chunks 32 Kio, hash et reprise. 9 scénarios,
+  `desyncs = 0`.
+- UI véhicules : panneaux dépôt/véhicule, achat/vente/démarrage, éditeur de
+  tournée, mock déterministe, `DepotLayer`. 376 tests.
+- Limite : dépôts réels non exposés par le snapshot (#90) ; UI de join à
+  brancher.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

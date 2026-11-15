@@ -259,6 +259,27 @@ avancée pour la taille de sauvegarde.
   passes propres) ; le throttling d'un onglet en arrière-plan peut provoquer des
   resyncs (#39/#40).
 
+### Join en cours de partie (PR #88)
+
+Canaux ajoutés (join protocol v1, compatible net v1) : `join-request`,
+`join-accept`, `join-chunk`, `join-ready`, `join-reject`.
+
+- Hôte : `admitPeer(peerId, player?)`, `closeJoinWindow`, `onJoin`.
+- Client : `requestJoin(hostPeerId, player?)`, `joinPhase`, `joinProgress`,
+  `onJoin`.
+- À l'admission, l'hôte sérialise l'état au tick frontière N, capture le hash,
+  envoie les chunks (32 Kio × 1 024), attend le `join-ready` avec hash identique,
+  puis envoie les tours N+1. La sauvegarde couvre 0..N-1.
+- Pause globale pendant le transfert (un seul à la fois), timeout configurable
+  (`joinTimeoutMs`), refus `version|full|started|closed|invalid-save|timeout`.
+- Options : `maxPlayers`, `engine`, `playerName`, `autoAdmit`.
+- Tests : join au tick 500, deux joins successifs, version/partie pleine/
+  fenêtre fermée, hash divergent, chunk corrompu, timeout ; `desyncs = 0`.
+
+Limites : pas de compression, un transfert simultané, pas de rejoin après
+`leave`, pas de connaissance des joueurs tardifs lors d'une migration d'hôte.
+L'UI de join (bouton autoriser, overlay de progression) reste à brancher.
+
 ### Limites
 
 - Réseau mock uniquement ; le WASM réseau n'est pas encore branché.

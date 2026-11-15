@@ -352,3 +352,22 @@ release `engine-latest`.
 
 ![Fantôme de route](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F27%2F2026%2F11%2F27-ghost-road-dfa85db4.png?alt=media&token=21757248-c1da-4076-aa9b-94465a7f67f3)
 ![Route construite](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F27%2F2026%2F11%2F27-road-built-f27ae0b0.png?alt=media&token=ec070279-2568-4193-8b4d-1bbf0c737756)
+
+## 18. Véhicules (#29)
+
+- Clic sur un dépôt → panneau dépôt : catalogue filtré route/rail (coût,
+  capacité, vitesse, entretien), achat, véhicules sur place.
+- Panneau véhicule : type, vitesse, cargaison, statut, bénéfice, âge,
+  démarrer/arrêter/vendre.
+- Éditeur de tournée : ajout de gare/dépôt par clic carte, liste ordonnée,
+  suppression, montée/descente (24 ordres max).
+- Commandes `vehicle.buy|sell|start|stop|order` via `Game.issueCommand` ; le
+  mock applique trésorerie, ordres, itinéraire L, chargement/revenus.
+- `DepotLayer` : auvent instancié, 1 draw call.
+- Limite importante : le snapshot WASM ne type pas encore les dépôts. L'UI mock
+  utilise le bit 7 de `trackBits` et un id synthétique ; l'exposition réelle est
+  suivie dans #90.
+- Refit et ordres avancés (plein chargement, transfert, conditions) non faits.
+
+![Panneau dépôt](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F29%2F2026%2F11%2Fdepot-panel-d30fd73b.png?alt=media&token=40f76366-51d7-4152-8afc-571ae80969cd)
+![Panneau véhicule](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F29%2F2026%2F11%2Fvehicle-started-aa384789.png?alt=media&token=635ba700-7077-4d84-bccb-741fafcff5bd)
