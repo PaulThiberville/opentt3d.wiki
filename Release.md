@@ -76,6 +76,11 @@ signaux complexes, tous les types d'industries, etc.).
 
 ## Procédure de publication
 
+> **Aucun artefact lourd n'est généré automatiquement par la release.** Les
+> workflows moteur et desktop sont manuels (`workflow_dispatch`) et les binaires
+> sont joints à la release après vérification. Ne jamais ajouter de déclencheur
+> `push`, `tags` ou `release` à ces workflows.
+
 1. Mettre à jour la version dans `package.json` (ex. `1.0.0`).
 2. Mettre à jour [Journal](Journal) et cette page.
 3. PR `develop` → `main`, CI verte, merge.

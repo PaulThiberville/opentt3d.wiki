@@ -127,6 +127,21 @@ données personnelles.
   GitHub Actions de plus d'une heure.
 - Tous les jobs ont un timeout (5 à 20 min) pour éviter les runs fantômes.
 
+### Artefacts lourds : manuels uniquement
+
+Les artefacts lourds ne sont **jamais produits automatiquement** lors d'une
+nouvelle version, d'un tag, d'une release ou d'un push :
+
+- build moteur WASM : workflow `engine.yml`, `workflow_dispatch` seulement ;
+- installeurs desktop : workflow `desktop.yml`, `workflow_dispatch` seulement ;
+- publication des binaires : upload manuel dans la release `engine-latest` ou
+  la release de version.
+
+L'artefact Pages (`upload-pages-artifact`) est **uniquement** le bundle de
+déploiement du site : il est conservé 1 jour et n'est pas un artefact de
+release. Ne pas ajouter de déclencheur `push`, `tags` ou `release` aux
+workflows `engine.yml` et `desktop.yml`.
+
 ### Politique de cache — 1 heure maximum
 
 Pour préserver le quota Actions du propriétaire, **aucun cache ne doit vivre
