@@ -13,6 +13,7 @@
 - [Protocole moteur](Protocole)
 - [Moteur WASM](Moteur-WASM)
 - [Frontend 3D](Frontend-3D)
+- [Performance du rendu](Performance-rendu)
 - [Réseau P2P](Reseau-P2P)
 - [Roadmap](Roadmap)
 - [Release](Release)

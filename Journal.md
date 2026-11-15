@@ -270,6 +270,20 @@ tardif et les limites connues.
 - Captures jour route/rail, 549 tests.
 - Restent aiguillages avancés/ponts/tunnels.
 
+### Performance rendu (#24)
+
+- Harnais `scripts/perf.mjs` (CDP natif, Chrome headless) : 9 scénarios,
+  budgets, JSON et captures ; `npm run perf`.
+- Mesures Apple M4 / ANGLE Metal : 60 fps de 128 à 512 en low/medium/high,
+  aucun pic > 25 ms en déplacement, 300 véhicules en 7 draw calls, GPU stable
+  sur 5 min (+0,17 Mo en mock).
+- Budgets statiques `tests/perf.budget.test.ts` (2 triangles/tuile, lots
+  fusionnés, LOD, snapshot/step) ; 23 tests dédiés.
+- Fuite GPU WASM identifiée (`aPhase`, ~20 Mo en 2 min) ; carte WASM complète
+  à 5 Hz, signature CityLayer, dispose InstancedMesh, culling arbres, audio au
+  premier geste à corriger.
+- Détail : [[Performance-rendu]].
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

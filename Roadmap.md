@@ -48,7 +48,7 @@ sont cliquables vers le suivi.
 - [#21](https://github.com/PaulThiberville/opentt3d/issues/21) — ✅ Caméra 3D et contrôles
 - [#22](https://github.com/PaulThiberville/opentt3d/issues/22) — ✅ Picking, survol et sélection
 - [#23](https://github.com/PaulThiberville/opentt3d/issues/23) — ✅ Éclairage, ciel et cycle jour/nuit
-- [#24](https://github.com/PaulThiberville/opentt3d/issues/24) — 🔄 Performance rendu : budgets tenus, validation GPU à faire
+- [#24](https://github.com/PaulThiberville/opentt3d/issues/24) — 🔄 Performance rendu : budgets mesurés GPU (M4), LOD/dispose/carte WASM restants — [[Performance-rendu]]
 - [#103](https://github.com/PaulThiberville/opentt3d/issues/103) — [EPIC] Assets 3D procéduraux Three.js
 - [#104](https://github.com/PaulThiberville/opentt3d/issues/104) — Bibliothèque de modèles Three.js, budgets et tests
 - [#105](https://github.com/PaulThiberville/opentt3d/issues/105) — Modèles 3D procéduraux des véhicules

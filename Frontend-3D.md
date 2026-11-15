@@ -159,12 +159,14 @@ src/
 
 ## 10. Qualité et performance
 
-| Preset | Ombres | Eau | Végétation | PostFX | DPR |
+| Preset | Ombres | Eau | Végétation | Étoiles / fenêtres / fumée | DPR |
 |---|---|---|---|---|---|
-| Low | non | simple | 50 % | non | 1 |
-| Medium | 1 cascade | animée | 100 % | léger | ≤ 1,5 |
-| High | 2 cascades | animée + écume | 100 % + vent | bloom/AO | ≤ 2 |
+| Low | non | statique | 50 % (max 4 000) | non | 1 |
+| Medium | non | animée | 80 % (max 9 000) | oui | ≤ 1,5 |
+| High | 1 carte 2048 | animée | 100 % (max 16 000) | oui | ≤ 2 |
 
+Le renderer applique un tone mapping ACES et un ciel dégradé ; il n'y a ni
+cascades d'ombres ni post-traitement bloom/AO dans l'implémentation actuelle.
 Options par preset : `nightSky` (étoiles/lune), `nightWindows` (fenêtres de
 ville), `industrySmoke` (fumée). Low coupe les trois ; aucun preset ne recrée le
 renderer.
@@ -175,6 +177,9 @@ Objectifs :
 - Aucun pic > 25 ms lors d'un déplacement rapide.
 - Instancing systématique ; aucun objet recréé par frame.
 - `dispose()` complet : géométries, matériaux, textures, listeners.
+
+Mesures GPU matériel, budgets et goulets : [[Performance-rendu]] (harnais
+`npm run perf`, 15/11/2026).
 
 ## 11. UI
 
@@ -241,10 +246,14 @@ demander aucun changement de rendu.
 
 ### Budget de rendu
 
-- 1 draw call par modèle de véhicule (5 max), 2 par ville, 2 pour la
-  végétation, 1 par chunk de terrain/eau.
-- ~100 draw calls et ~370 k triangles en vue carte 256×256, 9 000 arbres.
-- Instancing et pools : aucun objet recréé par frame.
+- 1 draw call par variante de véhicule (7 lots utilisés pour 300 véhicules),
+  lots fusionnés par archétype × variante pour les villes, 2–4 lots de dépôts,
+  2 lots de signaux, 2 pour la végétation, 1 par chunk de terrain/eau.
+- Mesuré sur Apple M4 (15/11/2026) : 116 draw calls / 476 k triangles en vue
+  carte 256×256 medium ; 287 / 780 k en 512 medium ; 134 / 369 k en WASM 256.
+- Instancing et pools : aucun objet recréé par frame. LOD ville (45/80/120
+  tuiles) et industrie (48/78/110) ; arbres encore sans LOD spatial.
+- Détail, budgets et limites : [[Performance-rendu]].
 
 ### Paramètres d'URL
 
