@@ -74,7 +74,9 @@ Contraintes :
 
 - **Véhicule** : id, type (`train|road|ship|aircraft`), entreprise, position
   fractionnaire en tuiles, direction 0..255, vitesse en tuiles/jour, statut,
-  cargaison, cibles d'ordres, profit, âge.
+  cargaison, cibles d'ordres, profit, âge. `orderKinds` optionnel lève
+  l'ambiguïté entre ids de gares et de dépôts ; sans lui, l'UI applique
+  l'inférence historique (gares d'abord).
 - **Gare** : id, entreprise, nom, type (`train|road|ship|airport`), centre,
   emprise, attente par cargo.
 - **Dépôt** : id de pool stable, entreprise, `kind: road|rail`, tuile entière

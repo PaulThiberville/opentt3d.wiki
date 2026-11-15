@@ -87,6 +87,19 @@ En local, `?engine=wasm` nécessite des artefacts dans `public/engine/`
 `engine-latest`. En développement, `window.__opentt3d` expose la session
 courante, et les réglages sont persistés sous `opentt3d.settings.v1`.
 
+### Sauvegardes locales
+
+Les parties sont stockées dans **IndexedDB** (pas de backend) avec des slots,
+un autosave glissant de 3 slots (5 min ou 9 000 ticks) et un export/import de
+fichiers :
+
+- moteur WASM : conteneur `.ot3s` (OpenTTD `.sav` + métadonnées) ;
+- mock : `.json` déterministe.
+
+Taille maximale 32 Mio par sauvegarde ; un `.sav` OpenTTD brut n'est pas accepté
+directement. Les slots ne stockent que les métadonnées et les octets, jamais de
+données personnelles.
+
 ## 6. Tests
 
 - `npm test` : unitaires et intégration (Vitest).

@@ -363,11 +363,12 @@ release `engine-latest`.
   suppression, montée/descente (24 ordres max).
 - Commandes `vehicle.buy|sell|start|stop|order` via `Game.issueCommand` ; le
   mock applique trésorerie, ordres, itinéraire L, chargement/revenus.
-- `DepotLayer` : auvent instancié, 1 draw call.
-- Limite importante : le snapshot WASM ne type pas encore les dépôts. L'UI mock
-  utilise le bit 7 de `trackBits` et un id synthétique ; l'exposition réelle est
-  suivie dans #90.
-- Refit et ordres avancés (plein chargement, transfert, conditions) non faits.
+- `DepotLayer` : auvent instancié, 1 draw call, piloté par `snapshot.depots`.
+- Dépôts réels : `snapshot.depots` (id de pool stable, type, tuile, direction),
+  panneau ouvert par id, achat `depotId`, ordres `target:id`. L'ancien encodage
+  mock (`trackBits`, id synthétique) est supprimé des chemins UI.
+- Refit et ordres avancés (plein chargement, transfert, conditions) non faits ;
+  le catalogue de modèles mock reste à aligner sur les mots-clés du pont.
 
 ![Panneau dépôt](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F29%2F2026%2F11%2Fdepot-panel-d30fd73b.png?alt=media&token=40f76366-51d7-4152-8afc-571ae80969cd)
 ![Panneau véhicule](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F29%2F2026%2F11%2Fvehicle-started-aa384789.png?alt=media&token=635ba700-7077-4d84-bccb-741fafcff5bd)

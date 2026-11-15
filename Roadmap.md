@@ -57,10 +57,10 @@ sont cliquables vers le suivi.
 - [#27](https://github.com/PaulThiberville/opentt3d/issues/27) — ✅ Outils de construction routière et ferroviaire
 - [#28](https://github.com/PaulThiberville/opentt3d/issues/28) — ✅ Gares, dépôts et signaux (ponts/tunnels hors périmètre)
 - [#29](https://github.com/PaulThiberville/opentt3d/issues/29) — ✅ Achat, gestion et ordres de véhicules (UI mock)
-- [#90](https://github.com/PaulThiberville/opentt3d/issues/90) — Dépôts réels et ids dans le snapshot
+- [#90](https://github.com/PaulThiberville/opentt3d/issues/90) — ✅ Dépôts réels et ids dans le snapshot
 - [#30](https://github.com/PaulThiberville/opentt3d/issues/30) — Panneaux villes et industries
 - [#31](https://github.com/PaulThiberville/opentt3d/issues/31) — ✅ Écrans : menu, nouvelle partie, chargement, paramètres, fin
-- [#32](https://github.com/PaulThiberville/opentt3d/issues/32) — Sauvegarde et chargement locaux
+- [#32](https://github.com/PaulThiberville/opentt3d/issues/32) — ✅ Sauvegarde et chargement locaux
 - [#33](https://github.com/PaulThiberville/opentt3d/issues/33) — Audio procédural
 
 ## M4 — Multijoueur P2P

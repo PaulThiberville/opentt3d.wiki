@@ -200,6 +200,14 @@ typecheck et build.
   conserve les dépôts.
 - Reste : brancher l'UI sur `snapshot.depots` et retirer l'encodage mock.
 
+### Sauvegardes locales et dépôts UI (PR #95, #96)
+
+- Sauvegardes IndexedDB : slots, autosave 3, export/import `.ot3s`/`.json`,
+  écran Charger, reprise exacte WASM (tick/hash).
+- Dépôts réels consommés par l'UI : `DepotSnapshot`, panneau par id, achat
+  `depotId`, `DepotLayer` par snapshot.
+- 416 tests avec artefacts ; intégration réelle route+dépôt+bus.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.
