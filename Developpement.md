@@ -88,8 +88,26 @@ En développement, `window.__opentt3d` expose `{ game, world, renderer, engine }
   sur `main` et `develop`, et sur chaque PR.
 - **Pages** (`.github/workflows/pages.yml`) : build et déploiement à chaque push
   sur `main`. URL : <https://paulthiberville.github.io/opentt3d/>.
-- Le build WASM sera ajouté comme job séparé (cache Docker, artefact).
-- Une release se fait depuis `main` : bump de version, tag, notes, sources GPL.
+- **Cache** (`.github/workflows/cache-cleanup.yml`) : purge horaire des caches
+  GitHub Actions de plus d'une heure.
+
+### Politique de cache — 1 heure maximum
+
+Pour préserver le quota Actions du propriétaire, **aucun cache ne doit vivre
+plus d'une heure**. Cela s'applique aux caches npm, Docker/Buildx, Emscripten et
+aux artefacts intermédiaires.
+
+- Ne pas activer `cache-to: type=gha` sans clé horaire et sans purge.
+- Les caches de build moteur doivent être clés par heure
+  (`opentt3d-engine-${{ github.run_id }}` ou suffixe `YYYYMMDDHH`) pour expirent
+  naturellement.
+- Le workflow `cache-cleanup` supprime chaque heure les caches créés il y a plus
+  de 60 minutes.
+- Les artefacts de workflow (logs, binaires de release) ne sont pas des caches :
+  ils suivent la rétention GitHub standard, à garder courte aussi.
+
+Le build WASM sera ajouté comme job séparé (cache ≤ 1 h, artefact de release).
+Une release se fait depuis `main` : bump de version, tag, notes, sources GPL.
 
 ## 8. Conventions de code
 

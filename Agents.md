@@ -138,6 +138,9 @@ Ne pas attendre : continuer sur les parties non bloquées et documenter.
 - Pas de télémétrie, pas de compte, pas de cookies publicitaires.
 - Les sauvegardes importées sont non fiables : borner la taille et parser
   défensivement.
+- **Caches CI : 1 heure maximum.** Ne jamais activer un cache persistant sans
+  clé horaire ; le workflow `cache-cleanup` purge les caches de plus d'une heure
+  pour préserver le quota Actions du propriétaire.
 - Les captures d'écran peuvent être uploadées via le skill `agent-storage` et
   référencées en Markdown dans les rapports/PR.
 
