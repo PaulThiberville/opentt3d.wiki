@@ -62,10 +62,11 @@ typecheck et build.
 ### Publication et règles d'infrastructure
 
 - `develop` promu sur `main` (PR #52) : l'aperçu 3D est en ligne sur
-  <https://paulthiberville.github.io/opentt3d/>.
+  <https://paulthiberville.github.io/opentt3d/> et vérifié en Chrome headless
+  (scène rendue, ~39 fps en rendu logiciel).
 - Politique de cache GitHub Actions : **1 heure maximum**, appliquée par le
-  workflow `cache-cleanup` (PR #53), pour préserver le quota du propriétaire.
-  Les futurs builds WASM/Docker devront utiliser des clés horaires.
+  workflow `cache-cleanup` (PR #53, correctif #55), pour préserver le quota du
+  propriétaire. Purge manuelle vérifiée (workflow vert).
 
 ### En cours
 
