@@ -13,6 +13,7 @@
 - [Frontend 3D](Frontend-3D)
 - [Réseau P2P](Reseau-P2P)
 - [Roadmap](Roadmap)
+- [Release](Release)
 - [Développement](Developpement)
 - [Décisions (ADR)](Decisions)
 - [Agents](Agents)

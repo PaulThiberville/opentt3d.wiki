@@ -67,6 +67,7 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 - [Frontend 3D](Frontend-3D) — rendu, direction artistique, UI.
 - [Réseau P2P](Reseau-P2P) — transport, lobby, lockstep, reprise.
 - [Roadmap](Roadmap) — jalons M0 → M5.
+- [Release](Release) — périmètre, checklist et procédure de publication.
 - [Développement](Developpement) — installer, lancer, tester, déployer.
 - [Décisions](Decisions) — journal des ADR.
 - [Agents](Agents) — protocole de travail des agents (worktrees, vagues, PR).
