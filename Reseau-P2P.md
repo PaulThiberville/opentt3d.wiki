@@ -207,3 +207,46 @@ avancée pour la taille de sauvegarde.
   à faire (#39).
 - Trystero est validé par les types et les tests mémoire/local ; le test réel à
   deux navigateurs arrive avec #40.
+
+## 12. Implémentation — vagues 1 et 2
+
+### Session (PR #49)
+
+- `src/net/session.ts` : `createNetSession`, `issue`, `update`, `alpha`,
+  `stats`, `onDesync`, `requestResync`, `provideSave`, `sendChat`, `onChat`.
+- Chunk de sauvegarde : 32 Kio de caractères, 1 024 chunks max (≈ 32 Mo).
+- Historique de 600 tours ; rattrapage borné à 4 ticks/frame ; pause à 50 ticks
+  de retard.
+- Migration d'hôte de base : élection du pair humain au plus faible index,
+  reprise du dernier tour connu, renvoi des commandes non confirmées.
+
+### Lobby (PR #51)
+
+- `src/net/lobby.ts` et `src/net/lobby-types.ts`.
+- Canaux : `lobby` (état complet), `lobby-join`, `lobby-slot`, `lobby-chat`,
+  `lobby-start`, `lobby-closed`, `lobby-kick`, `lobby-error`.
+- Index joueur stable attribué une fois ; couleurs uniques ; noms et chat
+  nettoyés et bornés ; hôte implicitement prêt ; démarrage si tous les humains
+  sont prêts et ≥ 2 slots (IA incluse).
+- L'hôte est la seule source d'état ; les clients envoient des intentions et
+  n'acceptent les messages d'état que de l'hôte attendu.
+- Pas de migration d'hôte dans le lobby : fermeture explicite et message clair.
+- Invitation : `?room=CODE&host=ID` via `buildInviteLink` / `parseInviteLink`.
+
+### Annuaire (PR #51)
+
+- `src/net/directory.ts` : NIP-78 `kind 30078`, tags `d`, `t`, `expiration`.
+- Heartbeat 20 s, TTL 120 s, republication sur changement, tombstone `closed`.
+- Backend mémoire partageable et horloge injectée pour les tests ; `tick()`
+  pilote heartbeat et expiration.
+- `quickMatch` ignore les entrées fermées, pleines ou d'une autre version.
+- Relais Nostr réels non testés en CI (backend mémoire) ; signatures via
+  `SimplePool`.
+
+### Limites
+
+- L'UI lobby et le branchement `?net=local` restent à faire.
+- Les entrées `full`/`started` restent visibles jusqu'au TTL mais sont filtrées
+  par `quickMatch`.
+- Les relais Nostr publics peuvent être lents ou indisponibles : la liste est
+  configurable et les erreurs sont exposées dans `diagnostics()`.

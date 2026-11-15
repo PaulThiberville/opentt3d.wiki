@@ -17,8 +17,8 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 | **Dépôt** | <https://github.com/PaulThiberville/opentt3d> |
 | **Démo** | <https://paulthiberville.github.io/opentt3d/> |
 | **Suivi** | [Issues](https://github.com/PaulThiberville/opentt3d/issues) · [Milestones](https://github.com/PaulThiberville/opentt3d/milestones) |
-| **Statut** | M0 — Fondations (novembre 2026) |
-| **Prochain jalon** | M1 — moteur OpenTTD headless en WebAssembly |
+| **Statut** | M1 — moteur WASM et M2 — rendu 3D (en cours) |
+| **Prochain jalon** | Brancher le moteur OpenTTD WASM sur le rendu existant |
 | **Licence** | GPL-2.0-or-later |
 | **Langue** | Français (interface et documentation), code et API en anglais |
 
@@ -66,12 +66,17 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 
 ## État actuel
 
-- [x] Dépôt, CI (typecheck/tests/build), déploiement Pages.
+- [x] Dépôt, CI (lint/format/typecheck/tests/build), déploiement Pages.
 - [x] Socle Vite + TypeScript + Three.js + Vitest.
 - [x] Contrat de protocole moteur ↔ frontend v1.
 - [x] Backlog et jalons M0 → M5.
+- [x] Rendu 3D d'un monde mock : terrain, eau, villes, végétation, véhicules,
+      caméra, picking et HUD (PR #50).
+- [x] Réseau P2P : transport, lockstep, lobby, annuaire Nostr (PR #49, #51).
 - [ ] Spike build OpenTTD WASM headless (en cours).
-- [ ] Premier rendu du monde réel.
-- [ ] Multijoueur P2P jouable.
+- [ ] Branchement du moteur réel sur le rendu.
+- [ ] Multijoueur P2P jouable de bout en bout.
+
+![Aperçu du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F16%2F2026%2F11%2Fopentt3d-01-overview-b96e8a5a.png?alt=media&token=291c2b81-5af0-4f9a-b175-8fc0005cdf0a)
 
 Voir [Journal](Journal) pour le détail daté.

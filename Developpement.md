@@ -63,11 +63,15 @@ fichiers Markdown explicatifs dans le dépôt.**
 
 | Paramètre | Effet |
 |---|---|
-| `?engine=mock` | force le moteur simulé |
-| `?engine=wasm` | force le moteur réel (échec explicite si absent) |
-| `?net=local` | transport BroadcastChannel pour le multi-onglets |
-| `?room=CODE&host=ID` | lien d'invitation |
-| `?debug=1` | compteurs, logs, overlays |
+| `?seed=1337` | graine du monde mock (défaut 1337) |
+| `?size=256` | taille de carte, bornée 96–384 |
+| `?quality=low\|medium\|high` | force le preset de rendu |
+| `?engine=mock\|wasm` | prévu avec le branchement du moteur réel |
+| `?net=local` | prévu pour le multi-onglets |
+| `?room=CODE&host=ID` | lien d'invitation (lobby livré, UI à venir) |
+| `?debug=1` | prévu : compteurs et overlays |
+
+En développement, `window.__opentt3d` expose `{ game, world, renderer, engine }`.
 
 ## 6. Tests
 

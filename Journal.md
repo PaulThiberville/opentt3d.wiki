@@ -46,6 +46,19 @@ pause sur retard, resync par sauvegarde chunkée, départ de pair et migration
 d'hôte de base. 32 tests verts. Restent l'intégration du moteur réel, l'input
 delay adaptatif et l'arbitrage des partitions (#39).
 
+**Frontend — livré et mergé (PR #50)** : monde mock déterministe 256×256,
+terrain en chunks avec eau, villes, végétation, 40 véhicules interpolés,
+caméra tycoon, picking, HUD et écran d'erreur WebGL. 81 tests frontend.
+Aperçu :
+![Vue carte](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F16%2F2026%2F11%2Fopentt3d-01-overview-b96e8a5a.png?alt=media&token=291c2b81-5af0-4f9a-b175-8fc0005cdf0a)
+
+**Lobby et annuaire — livrés et mergés (PR #51)** : lobby hôte-autoritaire
+(slots, couleurs, prêt, chat, IA, réglages, start, kick), annuaire NIP-78 avec
+heartbeat/TTL/tombstone, invitations et `quickMatch`. 30 tests.
+
+L'intégration combinée sur `develop` passe **142 tests**, lint, format,
+typecheck et build.
+
 ### Risques suivis
 
 - Support Emscripten du build `OPTION_DEDICATED` : spikes en cours, patches

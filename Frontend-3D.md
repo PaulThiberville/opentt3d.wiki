@@ -178,3 +178,64 @@ déterministe complet (carte, villes, industries, véhicules, économie). Il per
 de développer le rendu, l'UI et le réseau sans WASM. Le contrat
 [Protocole](Protocole) est identique : basculer sur le moteur réel ne doit
 demander aucun changement de rendu.
+
+## 14. Implémentation — vague 1 (PR #50)
+
+![Vue carte 256×256](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F16%2F2026%2F11%2Fopentt3d-01-overview-b96e8a5a.png?alt=media&token=291c2b81-5af0-4f9a-b175-8fc0005cdf0a)
+
+### Modules
+
+| Fichier | Rôle |
+|---|---|
+| `src/game/Game.ts` | accumulateur 30 Hz, snapshots 5 Hz, alpha, pause/vitesse, FPS |
+| `src/game/EventBus.ts` | bus typé |
+| `src/game/interpolation.ts`, `vehicleInterpolation.ts` | interpolation, pool, anti-téléportation |
+| `src/game/prng.ts` | mulberry32, bruit de valeur, FNV |
+| `src/game/mapGrid.ts` | indexation, hauteurs de coin, échantillonnage |
+| `src/engine/MockEngine.ts` | `EngineDriver` déterministe complet |
+| `src/render/Renderer.ts` | WebGL, lumières, qualité, resize, dispose |
+| `src/render/TerrainLayer.ts` | chunks, pentes, eau, océan |
+| `src/render/CityLayer.ts` | bâtiments instanciés |
+| `src/render/VegetationLayer.ts` | arbres/props instanciés, vent |
+| `src/render/VehicleLayer.ts` | véhicules instanciés + modèles |
+| `src/render/CameraController.ts` | caméra tycoon |
+| `src/render/Picking.ts` | sélection |
+| `src/render/WorldView.ts` | assemblage des couches |
+| `src/ui/Hud.ts` | barre, aide, toasts, sélection |
+
+### Contrôles
+
+| Action | Commande |
+|---|---|
+| Orbite | clic droit ou Alt + glisser |
+| Pan | clic gauche ou milieu |
+| Zoom | molette (vers le curseur) |
+| Déplacement | flèches / WASD |
+| Rotation clavier | Q / E |
+| Zoom clavier | + / − |
+| Recentrer | Home |
+| Suivre un véhicule | double-clic |
+| Retour carte | Échap |
+| Pause | Espace |
+
+### Budget de rendu
+
+- 1 draw call par modèle de véhicule (5 max), 2 par ville, 2 pour la
+  végétation, 1 par chunk de terrain/eau.
+- ~100 draw calls et ~370 k triangles en vue carte 256×256, 9 000 arbres.
+- Instancing et pools : aucun objet recréé par frame.
+
+### Paramètres d'URL
+
+`?seed=1337&size=256&quality=low|medium|high` (taille bornée 96–384).
+En développement, `window.__opentt3d = { game, world, renderer, engine }`.
+
+### Limites connues
+
+- Mock uniquement ; l'adaptateur WASM arrive avec M1/M2.
+- Pente mock simplifiée (0..4), deltas de carte envoyés en entier puis diffés par
+  chunk côté rendu.
+- Wagons de train fusionnés (pas d'articulation).
+- Picking sans test de profondeur entre catégories.
+- FPS à confirmer sur GPU matériel (mesures initiales en SwiftShader).
+- Pas encore de cycle jour/nuit ni de panneaux industries.
