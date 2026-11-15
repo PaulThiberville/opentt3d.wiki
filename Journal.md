@@ -123,6 +123,15 @@ typecheck et build.
 - Deux onglets validés avec hashes identiques ; 276 tests.
 - Limites : mock uniquement, pas de join en cours ni de reconnexion (#38/#39).
 
+### Outils de construction (PR #79)
+
+- Routes et rails : clic/drag en L, fantôme vert/rouge, coût, validation.
+- `buildRules` partagé, `Game.issueCommand` (solo ou réseau), mock routes/rails/
+  démolition avec trésorerie et carte mises à jour.
+- Ctrl+Z, Échap, clic droit pendant le drag ; caméra et sélection préservées.
+- 309 tests à la livraison ; gares/dépôts/signaux (#28) et véhicules (#29)
+  restent à faire.
+
 ### En cours / prochaines étapes
 
 - Moteur : commandes de construction/véhicules (#11), save/load (#61), delta

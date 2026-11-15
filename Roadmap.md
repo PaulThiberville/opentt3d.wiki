@@ -54,7 +54,7 @@ sont cliquables vers le suivi.
 
 - [#25](https://github.com/PaulThiberville/opentt3d/issues/25) — [EPIC] Jeu et interface
 - [#26](https://github.com/PaulThiberville/opentt3d/issues/26) — ✅ HUD principal tycoon
-- [#27](https://github.com/PaulThiberville/opentt3d/issues/27) — Outils de construction routière et ferroviaire
+- [#27](https://github.com/PaulThiberville/opentt3d/issues/27) — ✅ Outils de construction routière et ferroviaire
 - [#28](https://github.com/PaulThiberville/opentt3d/issues/28) — Gares, dépôts, signaux, ponts et tunnels
 - [#29](https://github.com/PaulThiberville/opentt3d/issues/29) — Achat, gestion et ordres de véhicules
 - [#30](https://github.com/PaulThiberville/opentt3d/issues/30) — Panneaux villes et industries

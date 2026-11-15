@@ -320,3 +320,22 @@ Performances navigateur (SwiftShader) : snapshot 0,44 ms (128) / 1,6 ms (256),
 release `engine-latest`.
 
 ![Moteur OpenTTD réel](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F13%2F2026%2F11%2Fwasm-128-f483375e.png?alt=media&token=df7e60ba-2412-4013-8d4a-8c4f88407c76)
+
+## 17. Mode construction (#27)
+
+- Outils **Routes** et **Rails** actifs dans la barre du bas.
+- Clic simple = une tuile ; drag A→B = tracé en L (axe dominant, `options.axis`).
+- Fantôme vert/rouge, coût et motif d'invalidité en français.
+- `buildRules` partagé : route 120 £/tuile, rail 400 £/tuile, démolition
+  40 £/tuile, terrassement 80 £ par demi-niveau, 128 tuiles max, pente max
+  0,5 tuile.
+- `Game.issueCommand` route vers le moteur solo ou `NetSession.issue` en réseau.
+- Échap quitte l'outil, clic droit pendant le drag annule le tracé, Ctrl+Z
+  démolit le dernier tronçon.
+- En placement, le clic gauche appartient à l'outil ; pan au milieu, orbite au
+  droit ou Alt+gauche.
+- Gares/dépôts/signaux/ponts/tunnels : #28 ; véhicules : #29 ; commandes du
+  moteur réel : #11.
+
+![Fantôme de route](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F27%2F2026%2F11%2F27-ghost-road-dfa85db4.png?alt=media&token=21757248-c1da-4076-aa9b-94465a7f67f3)
+![Route construite](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F27%2F2026%2F11%2F27-road-built-f27ae0b0.png?alt=media&token=ec070279-2568-4193-8b4d-1bbf0c737756)

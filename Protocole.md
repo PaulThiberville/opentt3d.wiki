@@ -111,8 +111,14 @@ type EngineCommand =
 `tool` : `road | rail | station | depot | signal | bridge | tunnel | clear`.
 
 `options` porte les paramètres spécifiques : orientation, type de gare, longueur,
-électrification, etc. Le pont valide et renvoie une erreur structurée ; aucune
-commande invalide ne modifie l'état.
+électrification, etc. Pour les segments `road`/`rail` :
+`options.axis = 'x' | 'y'` indique le premier segment du tracé en L ; `to` est
+omis pour une tuile isolée. Les coordonnées sont des tuiles entières.
+
+Tant que #11 n'expose pas de `CommandResult` structuré, l'aperçu et les coûts
+sont ceux des règles partagées du mock ; le moteur réel peut refuser un tracé
+jugé valide par l'aperçu (pente, croisement, terrassement) et l'erreur est
+affichée sans être contournée.
 
 ### 3.2 Véhicules
 
