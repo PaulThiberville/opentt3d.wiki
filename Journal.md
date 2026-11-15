@@ -306,6 +306,21 @@ tardif et les limites connues.
   contexte libéré, `prefers-reduced-motion` respecté, qualité medium max.
 - 636 tests, parcours menu → partie → menu vérifié dans Chrome.
 
+### Vague 2 rendu et jeu (#118–#121, #39, #99, #42, #40, #44)
+
+- Terrain reverdi (palette linéaire), eau par profondeur, écume et falaises
+  par shading, micro-relief ; passe de tonalité pour éviter le vert néon.
+- Atmosphère : ciel, nuages, oiseaux, papillons, halos nocturnes, fumée,
+  vapeur, poussière, météo optionnelle ; 0 particule en low.
+- Intro cinématique de 4 s et mode photo (P) avec capture PNG.
+- UI verre, i18n FR/EN, accessibilité, responsive et zoom 200 %.
+- Réseau : heartbeat, pause coopérative, migration d'hôte, relais, stats HUD.
+- Une entreprise OpenTTD par joueur ; PWA installable et hors ligne ; E2E
+  6 scénarios (dont WASM) verts.
+- Moteur WASM reconstruit en natif avec liblzma et le pont multi-entreprises ;
+  smoke 10 000 ticks, commandes et sauvegardes validés.
+- Version `1.0.0` ; préparation de la promotion `develop` → `main`.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.
