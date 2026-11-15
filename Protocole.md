@@ -124,9 +124,10 @@ L'UI ne devine pas les règles : elle affiche le message du moteur.
 
 ## 6. Snapshot de test
 
-Un fichier fixture (`tests/fixtures/snapshot-v1.json`) décrit une petite carte
-avec deux entreprises, une ville, une industrie, une gare et trois véhicules.
-Il sert au frontend et aux tests réseau sans WASM.
+Un fichier de test (`tests/protocol.test.ts`) construit une petite carte avec
+deux entreprises, une ville, une industrie, une gare et trois véhicules. Il sert
+au frontend et aux tests réseau sans WASM. `MockEngine` fournit le même contrat
+avec un monde animé déterministe.
 
 ## 7. Évolutions prévues
 

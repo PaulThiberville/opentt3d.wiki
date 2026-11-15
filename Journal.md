@@ -24,6 +24,14 @@ page garde la mémoire des décisions et des jalons.
 - ADR-0001 à ADR-0008 : TypeScript/Vitest, fork par patches, driver web
   headless, snapshots 5 Hz, lockstep, GPL, wiki unique, signalisation Nostr.
 
+### Qualité et déploiement
+
+- Pages activé et premier déploiement vert :
+  <https://paulthiberville.github.io/opentt3d/>.
+- ESLint 10 + Prettier + tests d'invariants du protocole (PR #48) ; TypeScript
+  fixé en 6.0.3 pour compatibilité typescript-eslint.
+- M0 terminé.
+
 ### Vague 1 (agents en parallèle, worktrees isolés)
 
 | Agent | Branche | Issues | Mission |
