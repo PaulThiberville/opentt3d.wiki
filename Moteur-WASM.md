@@ -125,9 +125,70 @@ int      ottd_step(uint32_t ticks);
 uint32_t ottd_tick(void);
 uint64_t ottd_hash(void);
 int      ottd_snapshot_json(char* out, int capacity);
+int      ottd_snapshot_map(uint8_t* out, int capacity);
 void     ottd_shutdown(void);
 const char* ottd_last_error(void);
 ```
+
+### Snapshot carte (binaire v1)
+
+`ottd_snapshot_map` renvoie le nombre d'octets requis ; si le buffer est trop
+petit (ou `NULL`), rien n'est écrit. `-1` si aucune partie n'est en cours.
+
+Layout little-endian :
+
+| Offset | Taille | Champ |
+|---:|---:|---|
+| 0 | u32 | magic `0x314D544F` (`OTM1`) |
+| 4 | u16 | version = 1 |
+| 6 | u16 | header size = 64 |
+| 8 | u32 | width |
+| 12 | u32 | height |
+| 16 | u32 | tile_count |
+| 20 | u32 | layer_count = 6 |
+| 24 | u32 | sequence |
+| 28 | u32 | tick |
+| 32 | u32 | flags (bit 0 = snapshot complet) |
+| 36 | u32 | data_offset = 136 |
+| 40 | u32 | directory_offset = 64 |
+| 44 | u32 | bytes_per_layer = tile_count |
+| 48 | — | réservé |
+
+Répertoire à l'offset 64 : 6 entrées de 12 octets
+(`layer_id u8`, `elem_size u8`, flags `u16`, offset `u32`, length `u32`).
+Couches dans l'ordre : `kind`, `heightMap`, `owner`, `slope`, `flags`,
+`trackBits`. Taille totale : `136 + 6 × w × h` (393 352 o en 256×256).
+
+Unités : hauteur 0..15, pente brute 0..63, owner 0..14 ou 255, `trackBits` = `m8`
+brut, positions des entités en tuiles fractionnaires. `x`/`y` des véhicules =
+px / 16 ; `z` en demi-niveaux.
+
+Les tableaux doivent être appelés **dos à dos** avec le JSON, sans `step()`
+entre les deux : ils se coordonnent par `meta.tick`.
+
+### Snapshot entités (JSON v1)
+
+`ottd_snapshot_json` fournit :
+
+- `meta` : protocol, tick, hash (hex), sequence ;
+- `economy` : année, mois base 0, jour, `dayFraction` (0..73), vitesse, pause ;
+- `map` : descripteur binaire (width, height, encoding, bytes, layers) ;
+- `counts` ;
+- `companies`, `towns`, `industries` (position/emprise `width`/`height`,
+  production, transporté, stocks), `stations`, `vehicles` (type, position,
+  direction, vitesse en tuiles/jour, statut, cargaison) ;
+- `news`/`events` : vides pour l'instant.
+
+Le buffer de dimensionnement et l'écriture produisent exactement la même
+longueur (séquence stable). Le mois est en base 0 : le frontend affiche
+`month + 1`.
+
+Mapping des tuiles : `MP_CLEAR` → grass/rough/clear, `MP_RAILWAY` → rail,
+`MP_ROAD` → road, `MP_HOUSE` → house, `MP_TREES` → trees, `MP_STATION` →
+station/airport/dock, `MP_WATER` → water/coast/canal/river, `MP_INDUSTRY` →
+industry, `MP_TUNNELBRIDGE` → bridge/tunnel, `MP_OBJECT` → object,
+`MP_VOID` → void. Drapeaux : eau, neige, désert, forêt tropicale, pont, tunnel,
+signal, électrifié.
 
 ### Séquence de démarrage
 
@@ -151,15 +212,7 @@ Détails :
 - `ottd_step(0)` est un no-op.
 - `ottd_shutdown` appelle `PostMainLoop()` ; le module n'est pas réutilisable.
 
-### Snapshot actuel (minimal)
-
-`ottd_snapshot_json` renvoie `tick`, date, dimensions, compteurs (entreprises,
-villes, industries, véhicules, gares) et dimensions. Il retourne la taille
-requise, terminateur inclus, si le buffer est trop petit. Les tableaux carte
-complets (`kind`, `heightMap`, `owner`, `slope`, `flags`, `trackBits`) restent à
-livrer (#10).
-
-Le mois est en base 0 comme dans OpenTTD : le frontend affiche `month + 1`.
+### Snapshot
 
 ## 6. Déterminisme
 
@@ -193,11 +246,13 @@ Règles :
 | 128×128, 2 000 ticks | 16 ms (~125 000 ticks/s) |
 | 10 000 ticks | 40 ms |
 | 256×256, génération | ~68–71 ms |
-| 256×256, snapshot minimal | ~0,001 ms |
+| 128×128, snapshot carte / JSON | 0,12 ms / 0,15 ms |
+| 256×256, snapshot carte / JSON | 0,50 ms / 0,64 ms |
 | Mémoire WASM | 32 Mio |
 
-Les cibles 30 ticks/s sont largement dépassées ; le coût dominant sera le
-snapshot carte complet et le rendu, pas la simulation.
+Les cibles 30 ticks/s sont largement dépassées, et le snapshot complet coûte
+moins d'1 ms. Le coût dominant sera le rendu et le transfert réseau des
+sauvegardes, pas la simulation.
 
 ## 8. Debug et pièges
 
@@ -219,18 +274,25 @@ snapshot carte complet et le rendu, pas la simulation.
 
 ## 9. Limites actuelles
 
-- Snapshot minimal, pas de tableaux carte ni de delta.
+- Snapshot carte complet à chaque appel, pas encore de delta (#69).
+- Waypoints et bouées non exposés ; `news`/`events` vides.
+- Une partie fraîche headless crée une entreprise locale mais aucune IA, aucun
+  véhicule et aucune gare : il faut la configuration (#60) et les commandes
+  (#11) pour peupler ces branches.
 - Pas de configuration de partie (climat, année, IA, difficulté).
 - Pas de commandes de construction ni de save/load.
 - Pas de gestion propre des erreurs fatales.
-- Chemin Docker non validé dans cet environnement.
-- Build CI et intégration `EngineDriver` à faire.
+- Chemin Docker non validé dans cet environnement ; build CI manuel (#59).
+- Loader TypeScript et bascule `MockEngine` → WASM à faire (#13).
 
 ## 10. Suites
 
-1. **#10** — snapshot carte complet + delta + test 256×256 < 10 ms.
-2. **#12** — save/load et journal de commandes rejouable.
+1. **#13** — loader TypeScript, composition des `Uint8Array` carte et bascule
+   du frontend vers le moteur réel.
+2. **#69** — delta de carte par rectangles sales (optionnel tant que le snapshot
+   complet reste < 1 ms).
 3. **#11** — commandes de construction via `DoCommandP`.
-4. **#13** — loader TypeScript et bascule `MockEngine` → WASM.
-5. **#60** — configuration de partie et propagation des erreurs fatales.
-6. **#59** — CI moteur WASM (cache ≤ 1 h, artefact, Docker ou natif).
+4. **#60** — configuration de partie et propagation des erreurs fatales.
+5. **#61** — save/load mémoire et rejeu.
+6. **#12** — journal de commandes rejouable et hash de non-régression.
+7. **#59** — valider le workflow CI moteur (dispatch manuel, chemin Docker).

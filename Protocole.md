@@ -53,15 +53,36 @@ Règles :
 - Les tableaux sont copiés ou transférés ; aucune vue sur le heap WASM ne doit
   survivre à un `step()` (la mémoire peut croître).
 
+### 2.1.1 Transport binaire (WASM)
+
+Le pont n'envoie pas les tableaux en JSON. `ottd_snapshot_map` expose un buffer
+binaire versionné (en-tête 64 o, répertoire de 6 couches, données contiguës) que
+le loader TypeScript recopie dans six `Uint8Array`. Le JSON contient un
+descripteur `map` (dimensions, encodage, taille) et les entités.
+
+Contraintes :
+
+- appeler `ottd_snapshot_map` et `ottd_snapshot_json` **dos à dos**, sans
+  `step()`, et vérifier `map.tick === meta.tick` ;
+- ne jamais conserver une vue sur le heap WASM au-delà du snapshot ;
+- `sequence` JSON et `sequence` carte sont indépendants ;
+- le mode delta (à venir, #69) utilisera `flags` bit 0 = 0 et un rectangle sale,
+  avec fallback complet.
+
 ### 2.2 Entités
 
-- **Véhicule** : id, type (`train|road|ship|aircraft`), entreprise, position,
-  direction, vitesse, statut, cargaison, cibles d'ordres, profit, âge.
-- **Gare** : id, entreprise, nom, type, centre, emprise, attente par cargo.
-- **Ville** : id, nom, position, population, croissance, bâtiments, réputation.
-- **Industrie** : id, nom, type, position, production, transporté, stocks.
+- **Véhicule** : id, type (`train|road|ship|aircraft`), entreprise, position
+  fractionnaire en tuiles, direction 0..255, vitesse en tuiles/jour, statut,
+  cargaison, cibles d'ordres, profit, âge.
+- **Gare** : id, entreprise, nom, type (`train|road|ship|airport`), centre,
+  emprise, attente par cargo.
+- **Ville** : id, nom, position, population, croissance, bâtiments, réputation
+  (0..1000).
+- **Industrie** : id, nom, type lisible, position, emprise `width`/`height`,
+  production, transporté, stocks.
 - **Entreprise** : id, nom, président, couleur, trésorerie, prêt, valeur,
-  revenus, dépenses, compteurs, IA, locale, faillite.
+  revenus, dépenses, compteurs, IA, locale, faillite. Montants en livres non
+  corrigées de l'inflation.
 - **News** : tick, gravité, texte.
 - **Événements** : arrivées/départs, faillite, croissance, production. Ils sont
   idempotents et horodatés.

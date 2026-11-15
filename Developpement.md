@@ -66,12 +66,14 @@ fichiers Markdown explicatifs dans le dépôt.**
 | `?seed=1337` | graine du monde mock (défaut 1337) |
 | `?size=256` | taille de carte, bornée 96–384 |
 | `?quality=low\|medium\|high` | force le preset de rendu |
+| `?autostart=1` | démarre directement une partie (tests, démo) |
 | `?engine=mock\|wasm` | prévu avec le branchement du moteur réel |
 | `?net=local` | prévu pour le multi-onglets |
 | `?room=CODE&host=ID` | lien d'invitation (lobby livré, UI à venir) |
 | `?debug=1` | prévu : compteurs et overlays |
 
-En développement, `window.__opentt3d` expose `{ game, world, renderer, engine }`.
+En développement, `window.__opentt3d` expose la session courante, et les
+réglages sont persistés sous la clé `opentt3d.settings.v1`.
 
 ## 6. Tests
 

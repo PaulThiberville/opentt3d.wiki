@@ -27,7 +27,7 @@ sont cliquables vers le suivi.
 - [#7](https://github.com/PaulThiberville/opentt3d/issues/7) — [EPIC] Moteur OpenTTD headless en WebAssembly
 - [#8](https://github.com/PaulThiberville/opentt3d/issues/8) — ✅ Spike : build Emscripten dédié + harness Node
 - [#9](https://github.com/PaulThiberville/opentt3d/issues/9) — ✅ Pont C++ : cycle de vie (init, newgame, step, shutdown)
-- [#10](https://github.com/PaulThiberville/opentt3d/issues/10) — 🔄 Pont C++ : snapshot monde v1 (minimal livré, tableaux carte à faire)
+- [#10](https://github.com/PaulThiberville/opentt3d/issues/10) — ✅ Pont C++ : snapshot monde v1 (carte binaire + entités)
 - [#11](https://github.com/PaulThiberville/opentt3d/issues/11) — Pont C++ : commandes de construction
 - [#12](https://github.com/PaulThiberville/opentt3d/issues/12) — 🔄 Déterminisme : hash vérifié, save/load et rejeu à faire
 - [#13](https://github.com/PaulThiberville/opentt3d/issues/13) — Packaging WASM : loader et bascule du frontend
@@ -35,29 +35,30 @@ sont cliquables vers le suivi.
 - [#59](https://github.com/PaulThiberville/opentt3d/issues/59) — CI moteur WASM, cache 1 h et artefacts
 - [#60](https://github.com/PaulThiberville/opentt3d/issues/60) — Configuration de partie et erreurs fatales
 - [#61](https://github.com/PaulThiberville/opentt3d/issues/61) — Sauvegarde/chargement mémoire et rejeu
+- [#69](https://github.com/PaulThiberville/opentt3d/issues/69) — Delta de carte par rectangles sales
 
 ## M2 — Monde 3D
 
 - [#15](https://github.com/PaulThiberville/opentt3d/issues/15) — [EPIC] Rendu 3D du monde
 - [#16](https://github.com/PaulThiberville/opentt3d/issues/16) — Scène Three.js : renderer, boucle, resize, qualité
 - [#17](https://github.com/PaulThiberville/opentt3d/issues/17) — Terrain 3D : chunks, pentes, côtes, eau
-- [#18](https://github.com/PaulThiberville/opentt3d/issues/18) — Villes, industries et bâtiments
-- [#19](https://github.com/PaulThiberville/opentt3d/issues/19) — Véhicules 3D : instanciation et interpolation
-- [#20](https://github.com/PaulThiberville/opentt3d/issues/20) — Végétation et props instanciés
-- [#21](https://github.com/PaulThiberville/opentt3d/issues/21) — Caméra 3D et contrôles
-- [#22](https://github.com/PaulThiberville/opentt3d/issues/22) — Picking, survol et sélection
-- [#23](https://github.com/PaulThiberville/opentt3d/issues/23) — Éclairage, ciel et cycle jour/nuit
-- [#24](https://github.com/PaulThiberville/opentt3d/issues/24) — Performance rendu : LOD, culling, budget frame
+- [#18](https://github.com/PaulThiberville/opentt3d/issues/18) — ✅ Villes, industries et bâtiments
+- [#19](https://github.com/PaulThiberville/opentt3d/issues/19) — ✅ Véhicules 3D : instanciation et interpolation
+- [#20](https://github.com/PaulThiberville/opentt3d/issues/20) — ✅ Végétation et props instanciés
+- [#21](https://github.com/PaulThiberville/opentt3d/issues/21) — ✅ Caméra 3D et contrôles
+- [#22](https://github.com/PaulThiberville/opentt3d/issues/22) — ✅ Picking, survol et sélection
+- [#23](https://github.com/PaulThiberville/opentt3d/issues/23) — ✅ Éclairage, ciel et cycle jour/nuit
+- [#24](https://github.com/PaulThiberville/opentt3d/issues/24) — 🔄 Performance rendu : budgets tenus, validation GPU à faire
 
 ## M3 — Jeu et UI
 
 - [#25](https://github.com/PaulThiberville/opentt3d/issues/25) — [EPIC] Jeu et interface
-- [#26](https://github.com/PaulThiberville/opentt3d/issues/26) — HUD principal tycoon
+- [#26](https://github.com/PaulThiberville/opentt3d/issues/26) — ✅ HUD principal tycoon
 - [#27](https://github.com/PaulThiberville/opentt3d/issues/27) — Outils de construction routière et ferroviaire
 - [#28](https://github.com/PaulThiberville/opentt3d/issues/28) — Gares, dépôts, signaux, ponts et tunnels
 - [#29](https://github.com/PaulThiberville/opentt3d/issues/29) — Achat, gestion et ordres de véhicules
 - [#30](https://github.com/PaulThiberville/opentt3d/issues/30) — Panneaux villes et industries
-- [#31](https://github.com/PaulThiberville/opentt3d/issues/31) — Écrans : menu, nouvelle partie, chargement, paramètres, fin
+- [#31](https://github.com/PaulThiberville/opentt3d/issues/31) — ✅ Écrans : menu, nouvelle partie, chargement, paramètres, fin
 - [#32](https://github.com/PaulThiberville/opentt3d/issues/32) — Sauvegarde et chargement locaux
 - [#33](https://github.com/PaulThiberville/opentt3d/issues/33) — Audio procédural
 

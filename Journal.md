@@ -77,13 +77,25 @@ typecheck et build.
 - Limites : snapshot carte encore minimal, pas de config de partie, commandes ni
   save/load ; Docker Hub bloqué, build validé en emsdk natif.
 
-### En cours
+### Vague 3 — rendu et UI (PR #66, #67)
 
-- Vague 3 : industries + cycle jour/nuit (#18, #23) et écrans/HUD (#26, #31).
-- Vague 4 moteur : snapshot carte complet et entités (#10), en réutilisant le
-  toolchain emsdk déjà construit.
-- Prochaine étape moteur : loader `EngineDriver` (#13), configuration/erreurs
-  (#60), save/load (#61), commandes (#11).
+- Industries : 9 archétypes low-poly, emprise par flood fill, fumée, LOD,
+  +6 draw calls / +874 triangles.
+- Cycle jour/nuit : soleil/lune/étoiles, ciel et brume, départ 07:12, émission
+  nocturne des réseaux et véhicules, fenêtres de ville ; +2 draw calls la nuit.
+- UI : menu, nouvelle partie, chargement, réglages, pause, fin de partie,
+  HUD tycoon, minimap interactive, news, panneau sélection, barre d'outils.
+- Intégration `main.ts` : `timeOfDay` reporté dans `GameSession` après rebase.
+- 214 tests, lint/format/typecheck/build verts ; `develop` promu sur `main`.
+
+### En cours / prochaines étapes
+
+- Brancher le moteur réel : loader `EngineDriver` (#13), composition des
+  `Uint8Array` carte, bascule `MockEngine` → WASM.
+- Moteur : delta carte (#69), configuration/erreurs (#60), save/load (#61),
+  commandes de construction (#11).
+- Réseau : intégrer le lobby dans l'UI et brancher le lockstep sur le moteur.
+- Rendu : valider 60 fps sur GPU et la stabilité mémoire (#24).
 
 ### Risques suivis
 

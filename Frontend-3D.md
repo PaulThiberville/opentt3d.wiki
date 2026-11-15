@@ -136,7 +136,10 @@ src/
 - **Low-poly stylisé**, héritage isométrique assumé : formes lisibles, couleurs
   saturées mais douces, pas de photoréalisme.
 - Soleil chaud, ombres douces, brume légère, ciel dégradé.
-- Cycle jour/nuit aligné sur la date de jeu ; lumières de ville la nuit.
+- Cycle jour/nuit aligné sur la date de jeu : `phase = dayFraction / 74 + 0.30`
+  (0 = minuit, 0.30 = 07:12, 0.50 = midi). Une nouvelle partie démarre le matin.
+- La nuit reste bleutée et contrastée, mais les routes, rails, véhicules et
+  reliefs doivent rester lisibles (émission nocturne dédiée).
 - Échelle légèrement héroïque des véhicules pour la lisibilité.
 - Palette par entreprise respectant les couleurs OpenTTD.
 
@@ -147,6 +150,10 @@ src/
 | Low | non | simple | 50 % | non | 1 |
 | Medium | 1 cascade | animée | 100 % | léger | ≤ 1,5 |
 | High | 2 cascades | animée + écume | 100 % + vent | bloom/AO | ≤ 2 |
+
+Options par preset : `nightSky` (étoiles/lune), `nightWindows` (fenêtres de
+ville), `industrySmoke` (fumée). Low coupe les trois ; aucun preset ne recrée le
+renderer.
 
 Objectifs :
 
@@ -230,12 +237,62 @@ demander aucun changement de rendu.
 `?seed=1337&size=256&quality=low|medium|high` (taille bornée 96–384).
 En développement, `window.__opentt3d = { game, world, renderer, engine }`.
 
-### Limites connues
+### Limites connues (vague 1)
 
-- Mock uniquement ; l'adaptateur WASM arrive avec M1/M2.
+- Mock uniquement ; l'adaptateur WASM est la prochaine étape (#13).
 - Pente mock simplifiée (0..4), deltas de carte envoyés en entier puis diffés par
   chunk côté rendu.
 - Wagons de train fusionnés (pas d'articulation).
 - Picking sans test de profondeur entre catégories.
 - FPS à confirmer sur GPU matériel (mesures initiales en SwiftShader).
-- Pas encore de cycle jour/nuit ni de panneaux industries.
+
+## 15. Implémentation — vague 3 (PR #66, #67)
+
+### Industries (#18)
+
+- `industryPlan.ts` : 9 archétypes (mine, centrale, usine, scierie, ferme,
+  forêt, raffinerie, carrière, générique), plans déterministes par id/kind.
+- Emprise reconstruite par flood fill des tuiles `industry` contiguës ; routes,
+  gares, rails, eau et bâti de ville exclus.
+- `IndustryLayer.ts` : géométries fusionnées par archétype, cheminées, silos,
+  stocks, chevalement, grumes, terrasses ; fumée instanciée ; LOD ; dispose.
+- Surcoût mesuré : **+6 draw calls**, **+874 triangles** (0,2 %) en medium.
+- Low : 5 draw calls, fumée coupée, 22 volumes.
+
+### Cycle jour/nuit (#23)
+
+- `dayNight.ts` : `phase = dayFraction / 74 + 0.30`, lissage sans saut à minuit.
+- Soleil est → sud → ouest, élévation max ~58°, lune bleutée, 520 étoiles.
+- Ciel et brume interpolés (nuit/aube/jour/crépuscule), exposition adaptée.
+- `aNightGlow` sur le terrain : émission par type de tuile (route, rail, gare,
+  eau…) sans draw call supplémentaire ; véhicules légèrement émissifs.
+- Fenêtres de ville 2×3 allumées la nuit, sans géométrie ni draw call.
+- Surcoût nuit : **+2 draw calls**, **+24 triangles** (étoiles + lune).
+- `Renderer.setTimeOfDay(fraction, immediate?)`,
+  `TerrainLayer.setNight`, `VehicleLayer.setNight`, `CityLayer.setNight`.
+
+![Démarrage matin](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F18%2F2026%2F11%2Fstart-medium-256-v2-45926e50.png?alt=media&token=c372acb7-4cd6-409a-b42c-3e6eddf74161)
+![Nuit carte](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F18%2F2026%2F11%2Fnight-medium-256-v2-ede02b82.png?alt=media&token=f1b79c42-8a89-438c-9ce3-23eb1fa4f963)
+
+### Écrans et HUD (#26, #31)
+
+- `src/ui/screens/` : menu, nouvelle partie, chargement, réglages, pause, fin de
+  partie, à propos, machine à états `ScreenManager`.
+- `src/ui/hud/` : barre tycoon, minimap canvas 2D interactive, sélection
+  véhicule/ville/industrie/gare/tuile, news bornées, barre d'outils désactivée
+  avec infobulles, aide, toasts.
+- `GameSession` : moteur + boucle + rendu + HUD, `dispose()` complet, pause,
+  réglages à chaud, `endGame()`, retour menu et relance.
+- Réglages persistés `opentt3d.settings.v1` ; navigation clavier et focus piégé.
+- `?autostart=1` démarre directement une partie (tests et démo).
+
+![Menu](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-menu-dcc146c5.png?alt=media&token=33336c64-cbb6-4901-bbfc-6ff37c8ab03b)
+![HUD](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)
+
+### Limites de la vague 3
+
+- FPS matériels non mesurés (SwiftShader) ; validation GPU et stabilité mémoire
+  en #24.
+- Durée visuelle du jour rapide (~2,47 s à 1×) : facteur d'échelle à ajouter.
+- Picking industrie/gare pas encore exposé par le rendu, panneaux prêts.
+- Chargement, multijoueur, volumes et anglais explicitement désactivés.

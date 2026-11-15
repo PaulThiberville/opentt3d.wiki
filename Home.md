@@ -74,10 +74,11 @@ Toute la documentation vit **exclusivement dans ce wiki** :
       caméra, picking et HUD (PR #50).
 - [x] Réseau P2P : transport, lockstep, lobby, annuaire Nostr (PR #49, #51).
 - [x] Spike moteur OpenTTD WASM headless : boot, newgame, 10 000 ticks
-      déterministes (PR #58).
+      déterministes, snapshot carte binaire + entités (PR #58, #65).
+- [x] Industries, cycle jour/nuit, écrans et HUD tycoon (PR #66, #67).
 - [ ] Branchement du moteur réel sur le rendu (loader + snapshot carte).
 - [ ] Multijoueur P2P jouable de bout en bout.
 
-![Aperçu du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F16%2F2026%2F11%2Fopentt3d-01-overview-b96e8a5a.png?alt=media&token=291c2b81-5af0-4f9a-b175-8fc0005cdf0a)
+![Aperçu du HUD et du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)
 
 Voir [Journal](Journal) pour le détail daté.
