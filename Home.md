@@ -104,6 +104,7 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 - [x] Join en cours de partie et transfert de sauvegarde côté réseau (PR #88).
 - [x] Lockstep réseau avec le moteur WASM réel (PR #98).
 - [x] UI de join en cours (#92).
+- [x] Audio procédural WebAudio (PR #109).
 - [ ] Entreprises par joueur (#99) et E2E navigateur (#40).
 - [ ] Release v0.1.
 

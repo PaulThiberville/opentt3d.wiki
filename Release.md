@@ -38,7 +38,7 @@ signaux complexes, tous les types d'industries, etc.).
 - Ponts, tunnels, signaux avancés, électrification.
 - Refit cargo, ordres conditionnels/plein chargement/transfert.
 - NewGRF, mods, éditeur de scénarios.
-- Audio avancé (si #33 non livré).
+- Audio avancé (Doppler, occlusion, musique adaptative riche).
 - i18n complète FR/EN (si #44 non livré).
 - Desktop Electron (si #43 non livré).
 - Anti-triche, matchmaking centralisé, classements.

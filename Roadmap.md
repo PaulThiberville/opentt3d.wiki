@@ -67,7 +67,7 @@ sont cliquables vers le suivi.
 - [#30](https://github.com/PaulThiberville/opentt3d/issues/30) — Panneaux villes et industries
 - [#31](https://github.com/PaulThiberville/opentt3d/issues/31) — ✅ Écrans : menu, nouvelle partie, chargement, paramètres, fin
 - [#32](https://github.com/PaulThiberville/opentt3d/issues/32) — ✅ Sauvegarde et chargement locaux
-- [#33](https://github.com/PaulThiberville/opentt3d/issues/33) — Audio procédural
+- [#33](https://github.com/PaulThiberville/opentt3d/issues/33) — ✅ Audio procédural
 
 ## M4 — Multijoueur P2P
 
