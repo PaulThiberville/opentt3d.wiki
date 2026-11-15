@@ -57,6 +57,7 @@ sont cliquables vers le suivi.
 - [#27](https://github.com/PaulThiberville/opentt3d/issues/27) — ✅ Outils de construction routière et ferroviaire
 - [#28](https://github.com/PaulThiberville/opentt3d/issues/28) — ✅ Gares, dépôts et signaux (ponts/tunnels hors périmètre)
 - [#29](https://github.com/PaulThiberville/opentt3d/issues/29) — ✅ Achat, gestion et ordres de véhicules (UI mock)
+- [#90](https://github.com/PaulThiberville/opentt3d/issues/90) — Dépôts réels et ids dans le snapshot
 - [#30](https://github.com/PaulThiberville/opentt3d/issues/30) — Panneaux villes et industries
 - [#31](https://github.com/PaulThiberville/opentt3d/issues/31) — ✅ Écrans : menu, nouvelle partie, chargement, paramètres, fin
 - [#32](https://github.com/PaulThiberville/opentt3d/issues/32) — Sauvegarde et chargement locaux
@@ -72,6 +73,8 @@ sont cliquables vers le suivi.
 - [#38](https://github.com/PaulThiberville/opentt3d/issues/38) — ✅ Rejoindre en cours de partie et transfert de sauvegarde
 - [#39](https://github.com/PaulThiberville/opentt3d/issues/39) — Robustesse : déconnexion, migration d'hôte, NAT
 - [#40](https://github.com/PaulThiberville/opentt3d/issues/40) — Tests E2E multijoueur multi-onglets
+- [#92](https://github.com/PaulThiberville/opentt3d/issues/92) — UI : rejoindre une partie en cours et autoriser un pair
+- [#93](https://github.com/PaulThiberville/opentt3d/issues/93) — Lockstep réseau avec le moteur WASM réel
 
 ## M5 — Release
 
