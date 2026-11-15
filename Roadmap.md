@@ -25,13 +25,16 @@ sont cliquables vers le suivi.
 ## M1 — Moteur headless WASM 🔄
 
 - [#7](https://github.com/PaulThiberville/opentt3d/issues/7) — [EPIC] Moteur OpenTTD headless en WebAssembly
-- [#8](https://github.com/PaulThiberville/opentt3d/issues/8) — Spike : build Emscripten dédié + harness Node
-- [#9](https://github.com/PaulThiberville/opentt3d/issues/9) — Pont C++ : cycle de vie (init, newgame, step, shutdown)
-- [#10](https://github.com/PaulThiberville/opentt3d/issues/10) — Pont C++ : snapshot monde v1
+- [#8](https://github.com/PaulThiberville/opentt3d/issues/8) — ✅ Spike : build Emscripten dédié + harness Node
+- [#9](https://github.com/PaulThiberville/opentt3d/issues/9) — ✅ Pont C++ : cycle de vie (init, newgame, step, shutdown)
+- [#10](https://github.com/PaulThiberville/opentt3d/issues/10) — 🔄 Pont C++ : snapshot monde v1 (minimal livré, tableaux carte à faire)
 - [#11](https://github.com/PaulThiberville/opentt3d/issues/11) — Pont C++ : commandes de construction
-- [#12](https://github.com/PaulThiberville/opentt3d/issues/12) — Déterminisme : hash et harness de rejeu
-- [#13](https://github.com/PaulThiberville/opentt3d/issues/13) — Packaging WASM : navigateur/Node, mémoire
-- [#14](https://github.com/PaulThiberville/opentt3d/issues/14) — Performance moteur : profilage et taille
+- [#12](https://github.com/PaulThiberville/opentt3d/issues/12) — 🔄 Déterminisme : hash vérifié, save/load et rejeu à faire
+- [#13](https://github.com/PaulThiberville/opentt3d/issues/13) — Packaging WASM : loader et bascule du frontend
+- [#14](https://github.com/PaulThiberville/opentt3d/issues/14) — ✅ Performance moteur (2 000 ticks en 16 ms, 32 Mio)
+- [#59](https://github.com/PaulThiberville/opentt3d/issues/59) — CI moteur WASM, cache 1 h et artefacts
+- [#60](https://github.com/PaulThiberville/opentt3d/issues/60) — Configuration de partie et erreurs fatales
+- [#61](https://github.com/PaulThiberville/opentt3d/issues/61) — Sauvegarde/chargement mémoire et rejeu
 
 ## M2 — Monde 3D
 

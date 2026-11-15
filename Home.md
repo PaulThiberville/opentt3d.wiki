@@ -73,8 +73,9 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 - [x] Rendu 3D d'un monde mock : terrain, eau, villes, végétation, véhicules,
       caméra, picking et HUD (PR #50).
 - [x] Réseau P2P : transport, lockstep, lobby, annuaire Nostr (PR #49, #51).
-- [ ] Spike build OpenTTD WASM headless (en cours).
-- [ ] Branchement du moteur réel sur le rendu.
+- [x] Spike moteur OpenTTD WASM headless : boot, newgame, 10 000 ticks
+      déterministes (PR #58).
+- [ ] Branchement du moteur réel sur le rendu (loader + snapshot carte).
 - [ ] Multijoueur P2P jouable de bout en bout.
 
 ![Aperçu du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F16%2F2026%2F11%2Fopentt3d-01-overview-b96e8a5a.png?alt=media&token=291c2b81-5af0-4f9a-b175-8fc0005cdf0a)

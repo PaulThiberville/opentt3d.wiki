@@ -68,22 +68,32 @@ typecheck et build.
   workflow `cache-cleanup` (PR #53, correctif #55), pour préserver le quota du
   propriétaire. Purge manuelle vérifiée (workflow vert).
 
+### Moteur WASM — livré (PR #58)
+
+- OpenTTD 15.3 + OpenGFX 8.0 compilés en WASM headless avec emsdk 3.1.57.
+- Driver web non bloquant, pont `ottd_boot/new_game/step/hash/snapshot/shutdown`.
+- Carte 128×128 générée, 2 000 ticks en 16 ms, 10 000 ticks en 40 ms, 32 Mio.
+- Déterminisme vérifié : hash `0xd60509d5b2eb3fe1` identique sur deux instances.
+- Limites : snapshot carte encore minimal, pas de config de partie, commandes ni
+  save/load ; Docker Hub bloqué, build validé en emsdk natif.
+
 ### En cours
 
-- Spike moteur OpenTTD 15.3 → WebAssembly headless (agent moteur, build Docker
-  long). Objectif : boot, newgame, step, hash, snapshot minimal et harness Node.
+- Vague 3 : industries + cycle jour/nuit (#18, #23) et écrans/HUD (#26, #31).
+- Prochaine étape moteur : loader `EngineDriver` (#13), snapshot carte complet
+  (#10), configuration/erreurs (#60), save/load (#61), commandes (#11).
 
 ### Risques suivis
 
-- Support Emscripten du build `OPTION_DEDICATED` : spikes en cours, patches
-  minimaux prévus.
-- Build à froid long (~30 min) : cache Docker et CI dédiée à venir.
-- Déterminisme inter-navigateurs : à valider dès que le pont expose un hash.
-- Mémoire WASM : snapshots copiés, plafonds, worker prévu en M2.
+- Build moteur en CI : Docker Hub instable, durée ~30 min, cache ≤ 1 h (#59).
+- Snapshot carte complet : budget < 10 ms à tenir sur 256×256.
+- Erreurs fatales OpenTTD : `_exit`/`abort` tuent le module (#60).
+- Warnings de threads linkgraph : sans impact mesuré, à nettoyer.
+- Quota Actions : politique de cache 1 h appliquée et vérifiée.
 
 ### Prochaines étapes
 
-1. Relire et merger la vague 1 sur `develop`.
-2. Valider le spike moteur et figer les commandes de build dans le wiki.
-3. Vague 2 : snapshot réel → rendu, commandes de construction, HUD.
-4. Brancher le lockstep sur le moteur réel et mesurer les hashes.
+1. Merger la vague 3 et brancher `MockEngine` → `EngineDriver` WASM.
+2. Livrer le snapshot carte complet et les commandes de construction.
+3. Intégrer le lobby dans l'UI et le lockstep sur le moteur réel.
+4. Poursuivre M3 : construction, véhicules, économie, sauvegardes.

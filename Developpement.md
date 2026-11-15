@@ -6,11 +6,11 @@
 |---|---|
 | Node.js | 22 (voir `.nvmrc`) |
 | npm | 10+ |
-| Docker Desktop | pour compiler le moteur WASM |
-| Git | 2.40+ |
+| Docker Desktop | optionnel : build moteur via image emsdk |
+| emsdk 3.1.57 + CMake | fallback si Docker indisponible |
 
-Le frontend se lance sans Docker. Le moteur nécessite Docker (ou emsdk 6.0.1 +
-CMake en secours).
+Le frontend se lance sans Docker. Le moteur nécessite Docker **ou** emsdk natif
+3.1.57 + CMake (voir [Moteur WASM](Moteur-WASM#fallback-natif-sans-docker)).
 
 ## 2. Démarrage rapide
 
