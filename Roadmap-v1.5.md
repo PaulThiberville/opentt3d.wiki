@@ -19,6 +19,9 @@ Vue d’ensemble des fonctionnalités : [Parité OpenTTD](Parite-OpenTTD).
 - Passages à niveau.
 - Décor hors-limites : jupe de terrain, océan étendu et horizon, pour éviter
   l'effet « carré de carte dans le vide » (#174).
+- Correctifs visuels : eau jamais au-dessus du terrain (#176), raccords de
+  route aux jonctions (#181), bâtiments variés (#177), mobilier urbain (#178),
+  poussière de construction discrète (#179), vignettes véhicules au dépôt (#180).
 
 ### Véhicules et ordres
 - Refit de cargaison (capacité, coût, perte).
@@ -60,6 +63,7 @@ Vue d’ensemble des fonctionnalités : [Parité OpenTTD](Parite-OpenTTD).
 | 1 — Économie | Prêts, autorité locale, cargos, IA | #165, #166, #167, #168 |
 | 1 — UI | Finances, graphiques, groupes/listes | #164, #169 |
 | 1 — Présentation | Décor hors-limites, océan étendu, horizon | #174 |
+| 2 — Finition visuelle | Eau, routes, bâtiments, props, particules, vignettes | #176–#181 |
 | 2 — Finition | Fiabilité, autoreplace, désastres, mobile, desktop, i18n | #163, #170, #171, #172 |
 | 3 — Validation | Build WASM, tests E2E étendus, perf, release v1.5 | — |
 
