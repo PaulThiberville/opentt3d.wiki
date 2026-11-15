@@ -52,8 +52,8 @@ sont cliquables vers le suivi.
 - [#103](https://github.com/PaulThiberville/opentt3d/issues/103) — [EPIC] Assets 3D procéduraux Three.js
 - [#104](https://github.com/PaulThiberville/opentt3d/issues/104) — Bibliothèque de modèles Three.js, budgets et tests
 - [#105](https://github.com/PaulThiberville/opentt3d/issues/105) — Modèles 3D procéduraux des véhicules
-- [#106](https://github.com/PaulThiberville/opentt3d/issues/106) — Modèles 3D des bâtiments, gares et dépôts
-- [#107](https://github.com/PaulThiberville/opentt3d/issues/107) — Modèles 3D des industries
+- [#106](https://github.com/PaulThiberville/opentt3d/issues/106) — ✅ Modèles 3D des bâtiments, gares et dépôts
+- [#107](https://github.com/PaulThiberville/opentt3d/issues/107) — ✅ Modèles 3D des industries
 - [#108](https://github.com/PaulThiberville/opentt3d/issues/108) — Intégration des modèles, instancing, couleurs et LOD
 
 ## M3 — Jeu et UI
@@ -87,10 +87,10 @@ sont cliquables vers le suivi.
 
 - [#41](https://github.com/PaulThiberville/opentt3d/issues/41) — [EPIC] Release et polish
 - [#42](https://github.com/PaulThiberville/opentt3d/issues/42) — Pages + PWA installable
-- [#43](https://github.com/PaulThiberville/opentt3d/issues/43) — Build desktop Electron
+- [#43](https://github.com/PaulThiberville/opentt3d/issues/43) — ✅ Build desktop Electron
 - [#44](https://github.com/PaulThiberville/opentt3d/issues/44) — i18n FR/EN et accessibilité
 - [#45](https://github.com/PaulThiberville/opentt3d/issues/45) — Tests E2E solo et captures
-- [#46](https://github.com/PaulThiberville/opentt3d/issues/46) — Documentation utilisateur
+- [#46](https://github.com/PaulThiberville/opentt3d/issues/46) — ✅ Documentation utilisateur
 - [#47](https://github.com/PaulThiberville/opentt3d/issues/47) — Release v0.1
 
 ## Règles de priorisation

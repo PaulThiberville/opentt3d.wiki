@@ -105,7 +105,9 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 - [x] Lockstep réseau avec le moteur WASM réel (PR #98).
 - [x] UI de join en cours (#92).
 - [x] Audio procédural WebAudio (PR #109).
-- [ ] Entreprises par joueur (#99) et E2E navigateur (#40).
+- [x] Bâtiments, gares, dépôts et industries détaillés en Three.js (PR #111).
+- [x] Desktop Electron sécurisé et packaging (PR #110).
+- [ ] Entreprises par joueur (#99), PWA (#42), E2E (#40), a11y (#44), perf (#24).
 - [ ] Release v0.1.
 
 ![Aperçu du HUD et du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)
