@@ -10,24 +10,23 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 > d'OpenTTD. Nous remplaçons la présentation, les interactions et le transport
 > réseau.
 
-> **v0.1.0 — Socle de base global.** Cette version valide la chaîne complète
-> moteur WASM → snapshot → rendu 3D → commandes → sauvegarde → réseau P2P, avec
-> une documentation et une démo publiques. Ce n'est **pas encore un MVP
-> jouable** au sens produit : les entreprises par joueur, l'audio, les ponts et
-> tunnels, les signaux avancés et une IA complète restent à faire. Le MVP est
-> visé en v0.2.0.
+> **v1.0.0 — jeu complet.** Moteur OpenTTD WASM, rendu 3D procédural,
+> construction, véhicules, économie, sauvegardes, multijoueur P2P avec une
+> entreprise par joueur, PWA installable et desktop macOS. Les limites connues
+> (ponts/tunnels, refit avancé, NewGRF, mobile tactile) sont documentées dans
+> [Release v1.0.0](Release-v1.0.0).
 
 ## En un coup d'œil
 
 | | |
 |---|---|
 | **Dépôt** | <https://github.com/PaulThiberville/opentt3d> |
-| **Démo** | [Mock](https://paulthiberville.github.io/opentt3d/) · [Moteur réel OpenTTD](https://paulthiberville.github.io/opentt3d/?engine=wasm&autostart=1&size=128&quality=low) |
+| **Démo** | [Menu vivant](https://paulthiberville.github.io/opentt3d/) · [Moteur réel OpenTTD](https://paulthiberville.github.io/opentt3d/?engine=wasm&autostart=1&size=128&quality=low) |
 | **Suivi** | [Issues](https://github.com/PaulThiberville/opentt3d/issues) · [Milestones](https://github.com/PaulThiberville/opentt3d/milestones) |
-| **Statut** | v0.1.0 — socle de base global (novembre 2026) |
-| **Prochain jalon** | v0.2.0 — MVP jouable (entreprises par joueur, audio, gameplay) |
+| **Statut** | v1.0.0 — jeu complet (novembre 2026) |
+| **Release** | [GitHub Releases](https://github.com/PaulThiberville/opentt3d/releases/tag/v1.0.0) |
 | **Licence** | GPL-2.0-or-later |
-| **Langue** | Français (interface et documentation), code et API en anglais |
+| **Langue** | FR/EN dans l'interface, documentation en français, code/API en anglais |
 
 ## Comment ça marche
 
