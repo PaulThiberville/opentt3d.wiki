@@ -403,6 +403,13 @@ mémoire (aucun fichier MEMFS) et reproduit `SafeLoad` + `SM_LOAD_GAME` :
 `_game_mode = GM_NORMAL`, `ResetGRFConfig`, `ResetWindowSystem`. La sauvegarde
 utilise `SaveWithFilter` en mode synchrone (`threaded = false`).
 
+Les scripts IA sont sauvegardés par OpenTTD. L'IA minimale du dépôt implémente
+`Save()`/`Load()` pour mémoriser que sa liaison initiale est déjà construite :
+après un chargement, `Start()` ne reconstruit pas une seconde ligne. Un script
+IA tiers qui ne persiste pas son état redémarrerait sa logique au chargement
+(comportement standard des scripts Squirrel d'OpenTTD) ; c'est à vérifier pour
+tout resync avec IA (#38).
+
 Mesures locales (macOS, seed 42, 200 ticks) :
 
 | Carte | Taille | Sauvegarde | Chargement |
@@ -437,7 +444,9 @@ Depuis #61, un aller-retour `ottd_save` → `ottd_load` dans une instance neuve
 doit reproduire exactement le même hash et le même tick. Vérifié pour le
 scénario seed 42 / 128×128 / 200 ticks (`0xd23f6a173accdd2d`), puis après
 1 000 ticks sur les deux instances (`0xf8f45d2da71da6b2`), y compris après des
-commandes route/rail (`engine/scripts/save.mjs`).
+commandes route/rail (`engine/scripts/save.mjs`). Avec deux IA, le hash reste
+identique au chargement et après 500 ticks : les gares et véhicules ne sont pas
+dupliqués.
 
 Le hash de référence changera à chaque mise à jour upstream ou de baseset : il
 doit être figé comme test de non-régression à chaque version.

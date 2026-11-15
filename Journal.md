@@ -162,6 +162,8 @@ typecheck et build.
 - Aller-retour vérifié : seed 42, 128×128, 200 ticks, hash
   `0xd23f6a173accdd2d` conservé ; 1 000 ticks identiques sur les deux
   instances. Après commandes route/rail : hash `0xf54980769ea7b599`.
+- Les deux IA reprennent sans reconstruire : hash identique après 500 ticks.
+  `engine/ai/opentt3d` persiste son drapeau `built` via `Save`/`Load`.
 - Mesures : 31 Kio / 13 ms / 40 ms (128²), 328 Kio / 92 ms / 70 ms (512²).
 - `engine/scripts/save.mjs` (`npm run engine:test:save`) couvre l'aller-retour,
   les commandes et les refus ; smoke, commandes et snapshot inchangés.
