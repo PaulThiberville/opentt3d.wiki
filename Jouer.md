@@ -67,6 +67,32 @@ finale.
 - Export/import : `.ot3s` pour le moteur WASM, `.json` pour le mock.
 - Taille maximale 32 Mio par sauvegarde.
 
+## Choisir le moteur
+
+- **Nouvelle partie → Moteur** ou **Préférences → Moteur** : « Mock (démo) »
+  (instantané, parfait pour découvrir) ou « OpenTTD réel (expérimental) »
+  (vraies villes, industries et économie OpenTTD en WebAssembly).
+- Le choix est enregistré dans le navigateur. `?engine=mock|wasm` dans l'URL
+  reste prioritaire et verrouille le sélecteur.
+- Si les artefacts WASM ne sont pas publiés, l'option est désactivée avec une
+  explication ; le mode mock reste toujours disponible.
+- Une sauvegarde garde le moteur avec lequel elle a été créée ; en réseau, le
+  moteur est figé par l'hôte (`StartInfo`).
+- Après un `npm run engine:build`, rechargez la page pour réactiver l'option.
+
+## Panneaux ville, industrie et gare
+
+- Cliquez une ville, une industrie ou une gare pour ouvrir son panneau.
+- Ville : population, croissance, satisfaction, bâtiments, gares et industries
+  proches (cliquables).
+- Industrie : production, stock par cargo, transporté, gares et véhicules
+  desservants.
+- Gare : entreprise, type, attente par cargo, emprise, véhicules desservants.
+- **Échap** ferme le panneau sans mettre la partie en pause. Les entrées
+  « proches / desservies / véhicules » recentrent la carte ou ouvrent l'objet.
+- Le financement de route locale et la subvention d'industrie ne sont pas
+  encore exposés par le moteur : les boutons sont désactivés avec explication.
+
 ## Caméra et mode photo
 
 - L'intro cinématique de début de partie dure ~4 secondes et se coupe au clic
