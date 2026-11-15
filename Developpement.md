@@ -1,0 +1,127 @@
+# Développement
+
+## 1. Prérequis
+
+| Outil | Version |
+|---|---|
+| Node.js | 22 (voir `.nvmrc`) |
+| npm | 10+ |
+| Docker Desktop | pour compiler le moteur WASM |
+| Git | 2.40+ |
+
+Le frontend se lance sans Docker. Le moteur nécessite Docker (ou emsdk 6.0.1 +
+CMake en secours).
+
+## 2. Démarrage rapide
+
+```bash
+git clone https://github.com/PaulThiberville/opentt3d.git
+cd opentt3d
+npm install
+npm run dev            # http://localhost:5173
+```
+
+Le mode par défaut utilise le **moteur mock** tant que le WASM n'est pas
+disponible.
+
+## 3. Scripts
+
+| Commande | Effet |
+|---|---|
+| `npm run dev` | serveur Vite |
+| `npm run build` | typecheck + build production dans `dist/` |
+| `npm run preview` | sert le build |
+| `npm run typecheck` | TypeScript strict, sans émission |
+| `npm test` | tests Vitest |
+| `npm run test:watch` | tests en continu |
+| `npm run engine:fetch` | télécharge OpenTTD 15.3 épinglé |
+| `npm run engine:build` | compile le moteur WASM |
+| `npm run engine:test` | smoke test Node du moteur |
+
+## 4. Structure du dépôt
+
+```
+.github/workflows/   CI et Pages
+engine/              sources OpenTTD, patches, pont C++, scripts
+public/              assets statiques (WASM généré, gitignoré)
+src/
+  engine/            protocole + façade moteur + mock
+  game/              boucle, état, sélection
+  render/            Three.js
+  net/               transport, lobby, lockstep
+  ui/                HUD et écrans
+tests/               tests Vitest (miroir de src/)
+```
+
+Toute la documentation est dans le wiki. **Ne créez pas de dossier `docs/` ni de
+fichiers Markdown explicatifs dans le dépôt.**
+
+## 5. Paramètres d'URL
+
+| Paramètre | Effet |
+|---|---|
+| `?engine=mock` | force le moteur simulé |
+| `?engine=wasm` | force le moteur réel (échec explicite si absent) |
+| `?net=local` | transport BroadcastChannel pour le multi-onglets |
+| `?room=CODE&host=ID` | lien d'invitation |
+| `?debug=1` | compteurs, logs, overlays |
+
+## 6. Tests
+
+- `npm test` : unitaires et intégration (Vitest).
+- `npm run typecheck` : obligatoire avant PR.
+- Tests moteur : `npm run engine:test` (nécessite le build WASM).
+- E2E : Playwright (M5), solo et multi-onglets.
+- Les tests réseau utilisent un transport mémoire et une horloge factice : ils
+  ne dépendent ni du réseau ni d'un navigateur.
+
+## 7. CI et déploiement
+
+- **CI** (`.github/workflows/ci.yml`) : typecheck, tests, build sur `main` et
+  `develop`, et sur chaque PR.
+- **Pages** (`.github/workflows/pages.yml`) : build et déploiement à chaque push
+  sur `main`.
+- Le build WASM sera ajouté comme job séparé (cache Docker, artefact).
+- Une release se fait depuis `main` : bump de version, tag, notes, sources GPL.
+
+## 8. Conventions de code
+
+- TypeScript strict, `verbatimModuleSyntax`, `noUncheckedIndexedAccess`.
+- Noms de code et API en anglais ; textes UI et documentation en français.
+- Pas de `any` non justifié ; préférer `unknown` + guards.
+- Modules courts, responsabilité unique, pas d'état global mutable.
+- Trois espaces de noms : `EngineDriver` (moteur), `Game` (orchestration),
+  `Renderer`/`UI` (présentation).
+- Aucune dépendance nouvelle sans ADR ou validation du chef de projet.
+- Commentaires utiles, pas de code commenté mort.
+
+## 9. Branches et commits
+
+- `main` : production, toujours déployable.
+- `develop` : staging, intégration des PR.
+- Branches de travail : `feat/<issue>-slug`, `fix/<issue>-slug`,
+  `spike/<issue>-slug`.
+- Commits conventionnels : `feat(engine): …`, `fix(render): …`,
+  `test(net): …`, `chore(ci): …`.
+- Une PR = une issue = un périmètre. Les PR des agents ciblent `develop`.
+
+Voir [Agents](Agents) pour le workflow des sous-agents.
+
+## 10. Dépannage
+
+| Symptôme | Piste |
+|---|---|
+| `docker: Cannot connect to the Docker daemon` | démarrer Docker Desktop (`open -a Docker`) |
+| Build WASM très long | premier build à froid ; activer le cache Docker |
+| `WebGL not supported` | activer l'accélération matérielle ou tester un autre navigateur |
+| WASM refusé (MIME) | servir avec `Content-Type: application/wasm` (Vite le fait) |
+| Écran noir | vérifier `?debug=1`, la console, la version du protocole |
+| Tests réseau instables | utiliser le transport mémoire, pas `local` |
+| `Out of memory` WASM | réduire la carte, augmenter la mémoire initiale, fermer des onglets |
+
+## 11. Licence et conformité
+
+Le dépôt est GPL-2.0-or-later. Toute distribution du moteur compilé doit inclure
+les sources correspondantes (OpenTTD + patches + pont). Ne jamais ajouter
+d'assets Transport Tycoon originaux. Voir
+[Licence et crédits](Licence-et-credits).

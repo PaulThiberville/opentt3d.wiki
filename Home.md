@@ -1,1 +1,76 @@
-Welcome to the opentt3d wiki!
+# OpenTT3D
+
+**Refonte graphique 3D d'OpenTTD.** Le moteur de simulation OpenTTD d'origine
+(C++) tourne **headless en WebAssembly** dans le navigateur ; un frontend
+**Three.js** rend le monde en 3D ; le multijoueur est **pair-à-pair** (Trystero /
+WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
+
+> OpenTT3D n'est pas un clone ni une réécriture du moteur : la simulation, les
+> règles économiques, les véhicules, les villes et les industries restent ceux
+> d'OpenTTD. Nous remplaçons la présentation, les interactions et le transport
+> réseau.
+
+## En un coup d'œil
+
+| | |
+|---|---|
+| **Dépôt** | <https://github.com/PaulThiberville/opentt3d> |
+| **Suivi** | [Issues](https://github.com/PaulThiberville/opentt3d/issues) · [Milestones](https://github.com/PaulThiberville/opentt3d/milestones) |
+| **Statut** | M0 — Fondations (novembre 2026) |
+| **Prochain jalon** | M1 — moteur OpenTTD headless en WebAssembly |
+| **Licence** | GPL-2.0-or-later |
+| **Langue** | Français (interface et documentation), code et API en anglais |
+
+## Comment ça marche
+
+```
+┌──────────────────────── navigateur ────────────────────────┐
+│  Three.js (rendu 3D)        UI tycoon (DOM/TS)             │
+│        ▲                         │                         │
+│        │ WorldSnapshot           │ EngineCommand           │
+│        │ (5 Hz + interpolation)  ▼                         │
+│  ┌──────────────────────────────────────────┐              │
+│  │ OpenTTD compilé en WASM (headless)       │              │
+│  │ simulation déterministe, 30 ticks/s      │              │
+│  └──────────────────────────────────────────┘              │
+│        ▲ commandes horodatées / hash                        │
+└────────┼───────────────────────────────────────────────────┘
+         │ WebRTC (Trystero) — signalisation Nostr
+    autres pairs (lockstep, aucun serveur de jeu)
+```
+
+- **Moteur** : OpenTTD 15.3 épinglé, build Emscripten `OPTION_DEDICATED`, pont
+  C++ exposant boot / step / snapshot / commandes / hash / sauvegarde.
+- **Frontend** : Vite + TypeScript strict + Three.js, rendu low-poly stylisé,
+  terrain par chunks, véhicules instanciés et interpolés.
+- **Réseau** : lockstep déterministe piloté par l'hôte, commandes horodatées,
+  hash périodique et resynchronisation par sauvegarde. Signalisation via relais
+  Nostr publics ; aucun serveur applicatif.
+
+## Documentation
+
+Toute la documentation vit **exclusivement dans ce wiki** :
+
+- [Architecture](Architecture) — vue d'ensemble, flux de données, budgets.
+- [Protocole moteur](Protocole) — contrat snapshot/commandes versionné.
+- [Moteur WASM](Moteur-WASM) — build OpenTTD, pont C++, déterminisme.
+- [Frontend 3D](Frontend-3D) — rendu, direction artistique, UI.
+- [Réseau P2P](Reseau-P2P) — transport, lobby, lockstep, reprise.
+- [Roadmap](Roadmap) — jalons M0 → M5.
+- [Développement](Developpement) — installer, lancer, tester, déployer.
+- [Décisions](Decisions) — journal des ADR.
+- [Agents](Agents) — protocole de travail des agents (worktrees, vagues, PR).
+- [Journal](Journal) — avancement daté.
+- [Glossaire](Glossaire) · [Licence et crédits](Licence-et-credits)
+
+## État actuel
+
+- [x] Dépôt, CI (typecheck/tests/build), déploiement Pages.
+- [x] Socle Vite + TypeScript + Three.js + Vitest.
+- [x] Contrat de protocole moteur ↔ frontend v1.
+- [x] Backlog et jalons M0 → M5.
+- [ ] Spike build OpenTTD WASM headless (en cours).
+- [ ] Premier rendu du monde réel.
+- [ ] Multijoueur P2P jouable.
+
+Voir [Journal](Journal) pour le détail daté.

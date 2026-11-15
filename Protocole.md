@@ -1,0 +1,135 @@
+# Protocole moteur ↔ frontend
+
+Source de vérité : [`src/engine/protocol.ts`](https://github.com/PaulThiberville/opentt3d/blob/develop/src/engine/protocol.ts).
+
+Version courante : **1**. Toute modification incompatible incrémente
+`PROTOCOL_VERSION` et doit être documentée ici avant merge.
+
+## 1. Unités et repères
+
+- 1 tuile = 16 px OpenTTD.
+- Positions en **tuiles** (fractionnaires pour l'interpolation).
+- X vers l'est, Y vers le sud, Z vers le haut.
+- Direction OpenTTD 0..255 (0 = est, 64 = sud, 128 = ouest, 192 = nord).
+- Hauteurs en demi-niveaux OpenTTD (0..15).
+- Dates : année, mois, jour, fraction de jour 0..73.
+
+## 2. `WorldSnapshot`
+
+```ts
+interface WorldSnapshot {
+  meta: { protocol, tick, hash, sequence };
+  economy: { year, month, day, dayFraction, speed, paused };
+  map: MapSnapshot | null;     // null = inchangée depuis le dernier snapshot
+  companies: CompanySnapshot[];
+  towns: TownSnapshot[];
+  industries: IndustrySnapshot[];
+  stations: StationSnapshot[];
+  vehicles: VehicleSnapshot[];
+  news: NewsItem[];
+  events: WorldEvent[];
+}
+```
+
+### 2.1 Carte
+
+`MapSnapshot` contient six tableaux de `width * height` octets, indexés
+`y * width + x` :
+
+| Champ | Contenu |
+|---|---|
+| `kind` | `TILE_KIND_INDEX` (void, clear, grass, water, rail, road, house…) |
+| `heightMap` | hauteur 0..15 |
+| `owner` | entreprise ou `COMPANY_NONE` (255) |
+| `slope` | pente OpenTTD brute |
+| `flags` | eau, neige, désert, pont, tunnel, signal, électrifié |
+| `trackBits` | bits de voie bruts pour le rendu des rails/routes |
+
+Règles :
+
+- La carte complète est envoyée au premier snapshot et à chaque changement.
+- Les snapshots suivants peuvent avoir `map: null`.
+- Le frontend conserve la dernière carte et la remplace atomiquement.
+- Les tableaux sont copiés ou transférés ; aucune vue sur le heap WASM ne doit
+  survivre à un `step()` (la mémoire peut croître).
+
+### 2.2 Entités
+
+- **Véhicule** : id, type (`train|road|ship|aircraft`), entreprise, position,
+  direction, vitesse, statut, cargaison, cibles d'ordres, profit, âge.
+- **Gare** : id, entreprise, nom, type, centre, emprise, attente par cargo.
+- **Ville** : id, nom, position, population, croissance, bâtiments, réputation.
+- **Industrie** : id, nom, type, position, production, transporté, stocks.
+- **Entreprise** : id, nom, président, couleur, trésorerie, prêt, valeur,
+  revenus, dépenses, compteurs, IA, locale, faillite.
+- **News** : tick, gravité, texte.
+- **Événements** : arrivées/départs, faillite, croissance, production. Ils sont
+  idempotents et horodatés.
+
+### 2.3 Séquence et delta
+
+`sequence` est strictement croissant. Un client qui reçoit une séquence
+inférieure ou égale ignore le snapshot. Un trou de séquence force un snapshot
+complet (le moteur le fournit à la demande).
+
+## 3. `EngineCommand`
+
+Toutes les commandes sont **déterministes** et rejouables.
+
+```ts
+type EngineCommand =
+  | { type: 'pause'; paused: boolean }
+  | { type: 'speed'; speed: 0 | 1 | 2 }
+  | { type: 'console'; command: string }        // debug / scénarios
+  | { type: 'build'; tool; company; from; to?; options? }
+  | { type: 'vehicle'; action; company; vehicle?; depot?; model?; orders? };
+```
+
+### 3.1 Construction
+
+`tool` : `road | rail | station | depot | signal | bridge | tunnel | clear`.
+
+`options` porte les paramètres spécifiques : orientation, type de gare, longueur,
+électrification, etc. Le pont valide et renvoie une erreur structurée ; aucune
+commande invalide ne modifie l'état.
+
+### 3.2 Véhicules
+
+`action` : `buy | sell | refit | order | start | stop`. Les ordres référencent
+des identifiants de gares/industries/dépôts, jamais des coordonnées libres, pour
+rester stables.
+
+## 4. Erreurs
+
+Les commandes renvoient un résultat :
+
+```ts
+interface CommandResult {
+  ok: boolean;
+  code?: string;        // ex. 'NOT_ENOUGH_MONEY', 'SLOPE_TOO_STEEP'
+  message?: string;     // message français prêt pour l'UI
+}
+```
+
+L'UI ne devine pas les règles : elle affiche le message du moteur.
+
+## 5. Compatibilité
+
+- Le frontend refuse un module dont `protocol` ne correspond pas à sa version.
+- Une version mineure peut ajouter des champs optionnels ; le frontend ignore
+  les champs inconnus.
+- Une version majeure exige un nouveau build WASM et une nouvelle sauvegarde.
+- Le hash d'état n'est comparable qu'entre builds identiques (même version de
+  moteur, même protocole).
+
+## 6. Snapshot de test
+
+Un fichier fixture (`tests/fixtures/snapshot-v1.json`) décrit une petite carte
+avec deux entreprises, une ville, une industrie, une gare et trois véhicules.
+Il sert au frontend et aux tests réseau sans WASM.
+
+## 7. Évolutions prévues
+
+- v1.1 : sorties structurées de commandes, delta de carte par rectangles sales.
+- v1.2 : signaux et états détaillés des ponts/tunnels.
+- v2 : snapshot binaire compact (CBOR) pour les cartes 512×512 et plus.

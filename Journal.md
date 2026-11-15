@@ -1,0 +1,48 @@
+# Journal
+
+Avancement daté du projet. Le détail opérationnel vit dans les issues ; cette
+page garde la mémoire des décisions et des jalons.
+
+## 2026-11-15 — Fondations et vague 1
+
+### Fait
+
+- Dépôt initialisé : `main` (production) et `develop` (staging).
+- Socle Vite 8 + TypeScript strict + Three.js + Vitest ; build et typecheck
+  verts.
+- CI GitHub Actions (typecheck, tests, build) et workflow de déploiement Pages.
+- Licence GPL-2.0-or-later, README pointeur vers le wiki.
+- Contrat de protocole moteur ↔ frontend v1 (`src/engine/protocol.ts`) :
+  snapshot carte + entités, commandes, erreurs, versionnement.
+- Backlog : 47 issues, 6 milestones (M0 → M5), labels de priorité et de
+  domaine.
+- Wiki : accueil, architecture, protocole, moteur, frontend, réseau, roadmap,
+  développement, ADR, agents, journal, glossaire, licence.
+
+### Décisions
+
+- ADR-0001 à ADR-0008 : TypeScript/Vitest, fork par patches, driver web
+  headless, snapshots 5 Hz, lockstep, GPL, wiki unique, signalisation Nostr.
+
+### Vague 1 (agents en parallèle, worktrees isolés)
+
+| Agent | Branche | Issues | Mission |
+|---|---|---|---|
+| Moteur | `feat/8-openttd-wasm-spike` | #8, #9, #10 | build Emscripten dédié, driver web, pont, harness Node |
+| Frontend | `feat/16-frontend-3d-core` | #16, #17, #19, #21 | scène Three.js, terrain, véhicules, caméra, mock |
+| Réseau | `feat/35-net-transport-lockstep` | #35, #37 | transport Trystero/local/mémoire, session lockstep, tests |
+
+### Risques suivis
+
+- Support Emscripten du build `OPTION_DEDICATED` : spikes en cours, patches
+  minimaux prévus.
+- Build à froid long (~30 min) : cache Docker et CI dédiée à venir.
+- Déterminisme inter-navigateurs : à valider dès que le pont expose un hash.
+- Mémoire WASM : snapshots copiés, plafonds, worker prévu en M2.
+
+### Prochaines étapes
+
+1. Relire et merger la vague 1 sur `develop`.
+2. Valider le spike moteur et figer les commandes de build dans le wiki.
+3. Vague 2 : snapshot réel → rendu, commandes de construction, HUD.
+4. Brancher le lockstep sur le moteur réel et mesurer les hashes.

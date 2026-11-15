@@ -1,0 +1,201 @@
+# Réseau P2P
+
+## 1. Principes
+
+- **Aucun serveur de jeu.** L'hôte est un pair comme les autres ; il séquence les
+  ticks et relaie les commandes.
+- **Aucun backend applicatif.** La signalisation WebRTC utilise des relais Nostr
+  publics (gratuits, remplaçables). Un serveur TURN optionnel peut être
+  configuré pour les NAT stricts.
+- **Lockstep déterministe.** Chaque pair exécute le même moteur WASM et rejoue
+  les mêmes commandes aux mêmes ticks. On ne transporte pas l'état, sauf en
+  secours.
+- **Confiance explicite.** Pas d'anti-triche : l'hôte est autoritaire sur le tick
+  et sur l'attribution des commandes. On valide la forme, la taille et le débit,
+  pas les intentions.
+
+## 2. Composants
+
+```
+src/net/
+  transport.ts   # Trystero / BroadcastChannel / mémoire
+  types.ts       # messages versionnés + guards
+  lobby.ts       # état du salon, hôte autoritaire
+  directory.ts   # annuaire public Nostr
+  session.ts     # lockstep, hash, reprise, migration
+  constants.ts   # canaux, timeouts, limites
+```
+
+## 3. Transport
+
+```ts
+interface Transport {
+  readonly selfId: string;
+  peers(): string[];
+  send(channel: string, data: unknown, target?: string | string[]): void;
+  on(channel: string, fn: (data: unknown, peerId: string) => void): () => void;
+  onPeerJoin(fn: (peerId: string) => void): () => void;
+  onPeerLeave(fn: (peerId: string) => void): () => void;
+  ping(peerId: string): Promise<number>;
+  leave(): void;
+}
+```
+
+Modes :
+
+| Mode | Usage |
+|---|---|
+| `trystero` | production : WebRTC via relais Nostr |
+| `local` | développement : `BroadcastChannel`, plusieurs onglets |
+| `memory` | tests : bus en mémoire avec latence/pertes injectables |
+
+Règles :
+
+- canaux courts (≤ 16 caractères), messages JSON sérialisables ;
+- taille maximale par message (256 Ko), découpage des sauvegardes ;
+- rate limit par pair (ex. 200 messages/s) ;
+- erreurs exposées via `onError`, jamais silencieuses ;
+- `leave()` libère les DataChannels, les timers et les listeners.
+
+Paramètres d'URL : `?net=local` force le transport local ; `?room=CODE&host=ID`
+rejoint une partie par lien d'invitation.
+
+## 4. Canaux et messages
+
+| Canal | Direction | Contenu |
+|---|---|---|
+| `hello` | tous → tous | version protocole, joueur, nom, capacité |
+| `lobby` | hôte → tous | état des slots, réglages |
+| `cmd` | client → hôte | commande locale + séquence |
+| `turn` | hôte → tous | `{ tick, commands[] }`, y compris vide |
+| `hash` | tous → hôte | hash d'état au tick N |
+| `ack` | client → hôte | dernier tick exécuté |
+| `resync` | hôte → client | sauvegarde + tick de reprise |
+| `chat` | tous → tous | message de salon |
+| `leave` | pair → hôte | départ volontaire |
+
+Tous les messages portent `v` (version) et sont validés par un guard avant
+traitement. Un message inconnu ou trop gros est ignoré et journalisé.
+
+## 5. Lobby
+
+- L'hôte est autoritaire : slots (≤ 8), couleurs uniques, équipes, prêt, chat,
+  démarrage.
+- Un slot humain est prêt explicitement ; l'hôte est prêt implicitement.
+- Démarrage si tous les humains sont prêts et qu'il y a ≥ 1 autre participant
+  (IA incluse).
+- Le lien d'invitation contient `room` et `host` pour éviter les collisions.
+- Aucune migration d'hôte dans le lobby : si l'hôte part, le salon se ferme.
+
+## 6. Annuaire public (Nostr)
+
+Événement NIP-78 `kind 30078` :
+
+```
+tags:
+  ['d', 'opentt3d:<roomId>']
+  ['t', 'opentt3d-lobby-v1']
+  ['expiration', now + 120]
+content: JSON { roomId, name, host, players, max, status, version, created }
+```
+
+- Republication toutes les 20 s (heartbeat) et à chaque changement.
+- `status: closed` au départ.
+- Les abonnés filtrent `kinds:[30078], '#t':['opentt3d-lobby-v1'], since: now-120`,
+  gardent l'événement le plus récent par `d` et ignorent les entrées expirées,
+  fermées ou d'une autre version.
+- Clés éphémères par session navigateur.
+- Relais par défaut : `relay.damus.io`, `nos.lol`, `relay.primal.net`,
+  `nostr.mom`, `relay.nostr.net` (modifiables dans les réglages).
+
+## 7. Lockstep
+
+### 7.1 Paramètres
+
+| Paramètre | Valeur |
+|---|---|
+| Tick rate | 30 ticks/s |
+| Input delay `D` | 2 à 6 ticks, adaptatif selon le RTT |
+| Hash | toutes les 50 ticks |
+| ACK | toutes les 10 ticks |
+| Rattrapage | 4 ticks max par frame |
+| Pause si retard | > 3 s |
+
+### 7.2 Algorithme
+
+```
+Hôte, tick courant T :
+  - collecte les commandes reçues (locales + clients)
+  - finalise le tour T+D (contigu, jamais deux fois)
+  - trie par (joueur, séquence d'arrivée)
+  - diffuse { tick: T+D, commands }
+  - exécute les ticks disponibles
+
+Client :
+  - envoie ses commandes à l'hôte dès qu'elles sont émises
+  - exécute le tick N seulement si le tour N est reçu
+  - sinon attend (waitingFor)
+  - rattrape si en retard
+  - ACK périodiquement
+```
+
+Les tours vides sont envoyés (ou batchés) pour ne pas bloquer la simulation.
+
+### 7.3 Démarrage
+
+L'hôte ne démarre pas le tick 0 avant d'avoir reçu le `hello` de tous les pairs
+attendus. Le tick 0 est diffusé avec les réglages de partie et le seed.
+
+### 7.4 Hash et resynchronisation
+
+- Chaque pair envoie `hash { tick, hash }` toutes les 50 ticks.
+- Si l'hôte détecte un désaccord : il sérialise l'état à un tick frontière futur,
+  l'envoie en morceaux, puis reprend les tours à partir de ce tick.
+- Le client recharge la sauvegarde, exécute les tours suivants, reprend.
+- Chaque resync incrémente `desyncs` et est journalisée.
+
+### 7.5 Départ et migration d'hôte
+
+- Départ volontaire : commande `leave` injectée par l'hôte ; le joueur devient
+  spectateur.
+- Perte de l'hôte : le pair humain au plus faible index devient hôte, collecte
+  les derniers tours connus, et reprend la séquence. Les pairs en désaccord
+  utilisent la sauvegarde la plus récente.
+- Timeout sans nouvelle de l'hôte : 15 s → `lost: true`, retour au menu avec
+  proposition de sauvegarde.
+
+## 8. Rejoindre en cours de partie
+
+1. Le nouveau pair envoie `hello`.
+2. L'hôte vérifie version + protocole + place disponible.
+3. Il sérialise l'état au tick N (compression), le découpe en chunks de 64 Ko.
+4. Le client assemble, charge, confirme le hash de N.
+5. L'hôte reprend les tours à N+1 avec le nouveau pair.
+
+Refus explicite si version incompatible, place indisponible ou partie trop
+avancée pour la taille de sauvegarde.
+
+## 9. Robustesse réseau
+
+- Détection de pairs silencieux (heartbeat + timeout).
+- Pause explicite « En attente de … » plutôt que simulation divergente.
+- Relais Nostr configurables ; TURN optionnel pour les NAT symétriques.
+- Statistiques exposées au HUD : ping, retard de tour, resyncs, état des relais.
+- Aucune reconnexion automatique silencieuse : l'utilisateur voit l'état.
+
+## 10. Tests
+
+- Transport mémoire : join/leave, ciblage, latence, pertes, rate limit.
+- Session : 2 à 4 pairs, 2 000 ticks, hashes identiques.
+- Désync forcée → resync en < 3 s.
+- Départ d'un pair, migration d'hôte.
+- Messages malformés, surdimensionnés, canaux inconnus.
+- E2E Playwright : deux onglets en `?net=local`.
+
+## 11. Limites assumées
+
+- Pas d'anti-triche compétitif : l'hôte peut tricher.
+- La qualité dépend des relais publics et du NAT.
+- Le lockstep exige des builds strictement identiques : une version différente
+  est refusée.
+- Les sauvegardes volumineuses peuvent ralentir l'arrivée d'un joueur.
