@@ -280,6 +280,26 @@ Limites : pas de compression, un transfert simultané, pas de rejoin après
 `leave`, pas de connaissance des joueurs tardifs lors d'une migration d'hôte.
 L'UI de join (bouton autoriser, overlay de progression) reste à brancher.
 
+### Lockstep avec le moteur WASM (PR #98)
+
+- `WasmEngine.saveSync/loadSync` et `engineBuildId` ; Runner réseau synchrone
+  (`serialize` base64, `load` vérifié, `synchronous = true`).
+- `LobbySettings.engine = mock|wasm` et `StartInfo.engineBuild` ; l'hôte fige le
+  moteur, les invités l'adoptent. Un mélange de modes ou un build incohérent est
+  refusé avant d'allouer un moteur.
+- Chaque pair crée le même monde (seed/config) et partage le moteur entre le
+  Runner et la façade `Game` (pas de double simulation).
+- Les commandes passent par `NetSession.issue`, sont appliquées sur chaque pair
+  via `send` + `step(1)` ; hash toutes les 50 ticks, resync par sauvegarde.
+- Test réel : 2 WasmEngine, 500 ticks avec IA, routes construites par les deux
+  pairs, cartes identiques, `desyncs = 0` ; serialize/load et resync validés.
+- Tailles > 512 ramenées à 512 pour rester identiques entre pairs.
+
+Limites : `ENGINE_ARTIFACT_VERSION` est une constante frontend (pas un hash
+binaire) ; les pairs partagent encore la même entreprise OpenTTD (#99) ;
+latence 10 ticks/s + input delay ≈ 300 ms ; la sérialisation synchrone peut
+figer une frame au resync.
+
 ### Limites
 
 - Réseau mock uniquement ; le WASM réseau n'est pas encore branché.

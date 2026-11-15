@@ -92,7 +92,8 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 - [x] Dépôts réels dans le snapshot et l'UI, achat par `depotId` (PR #94/#96).
 - [x] Sauvegardes locales IndexedDB, autosave, export/import (PR #95).
 - [x] Join en cours de partie et transfert de sauvegarde côté réseau (PR #88).
-- [ ] UI de join et lockstep réseau sur moteur WASM.
+- [x] Lockstep réseau avec le moteur WASM réel (PR #98).
+- [ ] UI de join en cours (#92), entreprises par joueur (#99), E2E (#40).
 - [ ] Release v0.1.
 
 ![Aperçu du HUD et du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)

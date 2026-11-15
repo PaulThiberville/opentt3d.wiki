@@ -73,8 +73,9 @@ sont cliquables vers le suivi.
 - [#38](https://github.com/PaulThiberville/opentt3d/issues/38) — ✅ Rejoindre en cours de partie et transfert de sauvegarde
 - [#39](https://github.com/PaulThiberville/opentt3d/issues/39) — Robustesse : déconnexion, migration d'hôte, NAT
 - [#40](https://github.com/PaulThiberville/opentt3d/issues/40) — Tests E2E multijoueur multi-onglets
+- [#93](https://github.com/PaulThiberville/opentt3d/issues/93) — ✅ Lockstep réseau avec le moteur WASM réel
 - [#92](https://github.com/PaulThiberville/opentt3d/issues/92) — UI : rejoindre une partie en cours et autoriser un pair
-- [#93](https://github.com/PaulThiberville/opentt3d/issues/93) — Lockstep réseau avec le moteur WASM réel
+- [#99](https://github.com/PaulThiberville/opentt3d/issues/99) — Attribuer une entreprise OpenTTD par joueur
 
 ## M5 — Release
 

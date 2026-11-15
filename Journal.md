@@ -208,6 +208,13 @@ typecheck et build.
   `depotId`, `DepotLayer` par snapshot.
 - 416 tests avec artefacts ; intégration réelle route+dépôt+bus.
 
+### Lockstep réseau WASM (PR #98)
+
+- Runner WASM synchrone, saveSync/loadSync, engineBuild, config/seed figés,
+  resync par sauvegarde.
+- 2 pairs, 500 ticks, IA, routes par les deux, cartes identiques, zéro désync.
+- Limite : entreprise partagée (#99), UI de join (#92), E2E (#40).
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.
