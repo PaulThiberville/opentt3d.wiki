@@ -247,6 +247,14 @@ tardif et les limites connues.
 - 31 tests audio ; 459 tests au total.
 - Limites : silence avant geste, Safari best effort, pas de Doppler.
 
+### Desktop Electron (PR #110)
+
+- Enveloppe sécurisée `app://opentt3d`, sandbox, CSP WASM, preload minimal.
+- Packaging DMG/ZIP macOS, NSIS/ZIP Windows, AppImage Linux ; icônes générées.
+- Workflow manuel, artefacts 1 jour, engine-latest requis.
+- 498 tests ; artefacts locaux produits et DMG vérifié.
+- Limites : non notarié/non signé, pas d'auto-update, Windows/Linux non exécutés.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

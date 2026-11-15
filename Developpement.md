@@ -50,6 +50,12 @@ Sur la démo Pages, `?engine=wasm` utilise les artefacts de la release
 | `npm run engine:fetch` | télécharge OpenTTD 15.3 épinglé |
 | `npm run engine:build` | compile le moteur WASM |
 | `npm run engine:test` | smoke test Node du moteur |
+| `npm run desktop` | build + lance l'app Electron sur `dist/` |
+| `npm run desktop:dev` | Electron sur Vite (`npm run dev` à côté) |
+| `npm run dist:mac` | DMG + ZIP macOS (arm64/x64) |
+| `npm run dist:win` | installeur NSIS + ZIP Windows |
+| `npm run dist:linux` | AppImage Linux |
+| `npm run icon` | régénère `build/icon.png` depuis `build/icon.svg` |
 
 ## 4. Structure du dépôt
 
@@ -162,9 +168,26 @@ Une release se fait depuis `main` : bump de version, tag, notes, sources GPL.
 
 Voir [Agents](Agents) pour le workflow des sous-agents.
 
-## 10. Dépannage
+### Desktop Electron (optionnel)
 
-| Symptôme | Piste |
+L'app desktop est le même build Vite, servi depuis `dist/` par le schéma
+privilégié `app://opentt3d/` (pas `file://`). Le renderer est sandboxé
+(`contextIsolation`, `nodeIntegration: false`, CSP stricte avec
+`'wasm-unsafe-eval'`), les liens externes partent dans le navigateur système et
+seules les permissions clipboard/fullscreen/pointerLock sont accordées.
+`electron/preload.cjs` n'expose que `window.opentt3dDesktop` (lecture seule).
+
+En production, le moteur WASM est utilisé automatiquement si
+`dist/engine/opentt3d-engine.js` est présent ; sinon le mock reste le défaut.
+`--engine=mock|wasm` force un mode. En dev : `npm run dev` puis
+`npm run desktop:dev` dans un second terminal.
+
+Le workflow `.github/workflows/desktop.yml` est manuel, construit sur
+`macos-15` et `windows-latest`, conserve les artefacts 1 jour et n'utilise
+aucun cache. Il télécharge `engine-latest` et échoue si le WASM manque. Les
+builds ne sont pas signés (voir [Release](Release)).
+
+## 10. Dépannage| Symptôme | Piste |
 |---|---|
 | `docker: Cannot connect to the Docker daemon` | démarrer Docker Desktop (`open -a Docker`) |
 | Build WASM très long | premier build à froid ; activer le cache Docker |

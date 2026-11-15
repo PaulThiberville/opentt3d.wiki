@@ -87,6 +87,17 @@ signaux complexes, tous les types d'industries, etc.).
 6. Vérifier les artefacts `engine-latest` et les checksums.
 7. Publier l'annonce (README/wiki).
 
+### Artefacts desktop
+
+1. Lancer manuellement le workflow « Desktop builds ».
+2. Télécharger les artefacts `opentt3d-macos` et `opentt3d-windows`.
+3. Vérifier le DMG, le ZIP, l'installeur NSIS et le ZIP Windows.
+4. Joindre ces fichiers à la release GitHub (le workflow ne publie pas).
+
+Les builds macOS sont signés ad hoc (lancement possible sur Apple Silicon) mais
+non notariés ; Gatekeeper exige un clic droit → Ouvrir. L'installeur Windows
+n'est pas signé : SmartScreen peut afficher un avertissement.
+
 ## Matrice de validation navigateur
 
 | Navigateur | Mock | WASM | Réseau local | PWA |
