@@ -167,6 +167,9 @@ typecheck et build.
 - Mesures : 31 Kio / 13 ms / 40 ms (128²), 328 Kio / 92 ms / 70 ms (512²).
 - `engine/scripts/save.mjs` (`npm run engine:test:save`) couvre l'aller-retour,
   les commandes et les refus ; smoke, commandes et snapshot inchangés.
+- M1 est clos : moteur déterministe, configurable, pilotable, snapshotable,
+  sauvegardable et branché au rendu. Les suivis #12 (rejeu) et #69 (delta) sont
+  des améliorations.
 
 ### Gares, dépôts et signaux (PR #84)
 

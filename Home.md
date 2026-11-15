@@ -17,8 +17,8 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 | **Dépôt** | <https://github.com/PaulThiberville/opentt3d> |
 | **Démo** | [Mock](https://paulthiberville.github.io/opentt3d/) · [Moteur réel OpenTTD](https://paulthiberville.github.io/opentt3d/?engine=wasm&autostart=1&size=128&quality=low) |
 | **Suivi** | [Issues](https://github.com/PaulThiberville/opentt3d/issues) · [Milestones](https://github.com/PaulThiberville/opentt3d/milestones) |
-| **Statut** | Moteur réel branché · M1/M2 avancés (novembre 2026) |
-| **Prochain jalon** | Options de partie, commandes, véhicules/IA et réseau jouable |
+| **Statut** | M1 terminé · M2/M3 en cours (novembre 2026) |
+| **Prochain jalon** | Véhicules joueur, sauvegardes locales et P2P sur moteur réel |
 | **Licence** | GPL-2.0-or-later |
 | **Langue** | Français (interface et documentation), code et API en anglais |
 
