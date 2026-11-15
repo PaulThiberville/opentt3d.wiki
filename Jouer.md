@@ -67,6 +67,17 @@ finale.
 - Export/import : `.ot3s` pour le moteur WASM, `.json` pour le mock.
 - Taille maximale 32 Mio par sauvegarde.
 
+## Caméra et mode photo
+
+- L'intro cinématique de début de partie dure ~4 secondes et se coupe au clic
+  ou à une touche. Elle se désactive dans **Préférences → Intro cinématique** et
+  ne joue jamais si le système demande moins d'animations.
+- **P** ou le bouton 📷 ouvre le **mode photo** : le jeu se met en pause, l'UI
+  disparaît, la caméra orbite librement.
+- **1 / 2 / 3** : presets carte, rue, train. **C** : capture PNG téléchargée.
+  **P / Échap** : sortie et reprise (sauf si le jeu était déjà en pause).
+- Le mode photo ne met pas la simulation en pause en multijoueur.
+
 ## Cycle jour/nuit et réglages
 
 - Le cycle jour/nuit est **purement visuel** : il n'a aucun effet sur l'économie,
