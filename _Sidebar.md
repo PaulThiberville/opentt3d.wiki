@@ -1,6 +1,11 @@
 **OpenTT3D**
 
 - [Accueil](Home)
+- [Premiers pas](Premiers-pas)
+- [Jouer](Jouer)
+- [Multijoueur](Multijoueur)
+- [FAQ](FAQ)
+- [Dépannage](Depannage)
 - [Architecture](Architecture)
 - [Protocole moteur](Protocole)
 - [Moteur WASM](Moteur-WASM)

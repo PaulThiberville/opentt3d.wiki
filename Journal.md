@@ -223,6 +223,12 @@ typecheck et build.
 - 435 tests avec artefacts.
 - Limites : compression/rejoin, entreprise partagée (#99), Trystero (#40).
 
+### Documentation utilisateur
+
+Pages Premiers pas, Jouer, Multijoueur, FAQ et Dépannage ajoutées. Elles
+couvrent la démo, les contrôles, la construction, les sauvegardes, le join
+tardif et les limites connues.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

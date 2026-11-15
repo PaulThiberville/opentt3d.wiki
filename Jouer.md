@@ -1,0 +1,76 @@
+# Jouer
+
+## HUD
+
+- **Barre supérieure** : entreprise, trésorerie, flux du jour, date, vitesse,
+  qualité, news.
+- **Minimap** : carte, villes, industries, gares, véhicules et cadre caméra ;
+  clic pour recentrer.
+- **Barre d'outils** : Routes, Rails, Gares, Dépôts, Signaux.
+- **Panneau de sélection** : véhicule, ville, industrie, gare ou tuile.
+- **Pause** : Échap, sauvegarde, réglages, retour menu.
+
+## Construire
+
+### Routes et rails
+
+1. Cliquer sur **Routes** ou **Rails**.
+2. Cliquer sur une tuile ou glisser d'une tuile à l'autre.
+3. Le tracé en L est choisi selon l'axe dominant ; le fantôme indique
+   valide/invalide et le coût.
+4. Relâcher pour construire. Échap quitte, clic droit annule le drag,
+   Ctrl+Z démolit le dernier tronçon.
+
+Coûts indicatifs (aperçu) : route 120 £/tuile, rail 400 £/tuile, démolition
+40 £/tuile, terrassement 80 £ par demi-niveau. Le moteur réel reste l'autorité
+finale.
+
+### Gares
+
+- **Gare ferroviaire** : choisir quais (1–8), longueur (1–16), orientation
+  (bouton ou `R`) et mode passage.
+- **Gare routière** : une tuile ou passage.
+- Le fantôme montre l'emprise multi-tuiles et les quais.
+
+### Dépôts et signaux
+
+- **Dépôt** route/rail : orientation automatique vers la voie voisine ou forcée.
+- **Signal** : bloc simple sur une voie existante.
+- L'état rouge/vert affiché est cosmétique pour l'instant.
+
+## Véhicules
+
+- Cliquer sur un **dépôt** ouvre son catalogue (bus, camions, trains) avec
+  coût, capacité, vitesse et entretien.
+- Acheter un véhicule le sélectionne ; il apparaît dans le dépôt.
+- **Ajouter une gare** dans la tournée : armer le bouton puis cliquer une gare
+  ou un dépôt sur la carte.
+- Démarrer/arrêter/vendre depuis le panneau véhicule.
+- En mode mock, le véhicule parcourt réellement sa tournée et génère du revenu.
+  En mode WASM, les commandes sont envoyées au moteur ; le catalogue de modèles
+  reste à aligner sur les modèles OpenTTD.
+
+## Économie et IA
+
+- Le mode WASM crée une entreprise locale et, si demandé, des entreprises IA
+  qui construisent leurs lignes de bus.
+- Climat, année, difficulté, nombre d'IA et nombre cible de villes/industries
+  sont transmis au moteur (les villes/industries sont des cibles).
+- Le mode mock crée deux entreprises de démonstration et des dépôts.
+
+## Sauvegarder et charger
+
+- **Pause → Sauvegarder** ou **Charger une sauvegarde**.
+- Les sauvegardes vivent dans **IndexedDB** (local au navigateur) ; rien n'est
+  envoyé sur un serveur.
+- Autosave toutes les 5 min ou 9 000 ticks, 3 slots glissants.
+- Export/import : `.ot3s` pour le moteur WASM, `.json` pour le mock.
+- Taille maximale 32 Mio par sauvegarde.
+
+## Limites actuelles
+
+- Ponts, tunnels et signaux avancés non disponibles.
+- Refit et ordres avancés (plein chargement, transfert, conditions) non faits.
+- Modèles 3D de gares/dépôts encore génériques (tuile + auvent).
+- Pas encore d'entreprises distinctes par joueur en réseau.
+- Mobile/tactile non optimisé.
