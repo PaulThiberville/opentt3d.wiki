@@ -149,9 +149,27 @@ typecheck et build.
   OpenTTD réel → route de 37 tuiles, **6 453 £** débités, news « Route
   construite sur 37 tuiles ».
 
+### Sauvegarde et chargement mémoire (#61)
+
+- `ottd_save_size` / `ottd_save` / `ottd_load` exposés par le pont, sur le
+  chemin officiel `SaveWithFilter`/`LoadWithFilter` (filtres mémoire, pas de
+  MEMFS).
+- Conteneur `OT3S` v1 : en-tête 32 octets (magie, tailles, tick, FNV-1a 64),
+  métadonnées du pont (configuration, avertissements), puis `.sav` OpenTTD
+  standard compressé.
+- Restauration transactionnelle : un `.sav` refusé par OpenTTD recharge l'état
+  précédent ; une sauvegarde tronquée/corrompue est refusée avant tout accès.
+- Aller-retour vérifié : seed 42, 128×128, 200 ticks, hash
+  `0xd23f6a173accdd2d` conservé ; 1 000 ticks identiques sur les deux
+  instances. Après commandes route/rail : hash `0xf54980769ea7b599`.
+- Mesures : 31 Kio / 13 ms / 40 ms (128²), 328 Kio / 92 ms / 70 ms (512²).
+- `engine/scripts/save.mjs` (`npm run engine:test:save`) couvre l'aller-retour,
+  les commandes et les refus ; smoke, commandes et snapshot inchangés.
+
 ### En cours / prochaines étapes
 
-- Moteur : save/load (#61), delta carte (#69), ponts/tunnels/refit si besoin.
+- Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.
+- Moteur : brancher `EngineDriver.save/load` sur l'API `OT3S` (#61, suite).
 - UI : gares/dépôts/signaux (#28), gestion des véhicules (#29), panneaux
   villes/industries (#30).
 - Réseau : join en cours + sauvegarde (#38), reconnexion (#39), E2E (#40),

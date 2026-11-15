@@ -153,7 +153,35 @@ EngineStatus = {
 - Tailles valides : **128, 256, 512** (le pont exige une puissance de 2).
 - Le moteur réel avertit si climat/année/IA/difficulté sont demandés : le pont
   ne les applique pas encore (#60).
-- `save`/`load` renvoient une erreur explicite jusqu'à #61.
+- `save`/`load` de `EngineDriver` ne sont pas encore branchés sur l'API C
+  `ottd_save_size`/`ottd_save`/`ottd_load` (#61).
+
+### 3.4 Sauvegarde mémoire (#61)
+
+Le pont expose une sauvegarde binaire complète, indépendante du snapshot :
+
+```c
+int ottd_save_size(void);
+int ottd_save(uint8_t* out, int capacity);
+int ottd_load(const uint8_t* data, int len);
+```
+
+`ottd_save` renvoie le nombre d'octets écrits, ou la taille requise si `out`
+est `NULL`/trop petit. Un conteneur commence par un en-tête `OT3S` de 32 octets
+(magie, version 1, tailles, tick, FNV-1a 64), suivi des métadonnées du pont
+(configuration de partie, avertissements) puis d'un `.sav` OpenTTD standard.
+Le détail du layout et les codes d'erreur (`0`, `-1`..`-7`) sont dans
+[Moteur WASM > Sauvegarde / chargement mémoire](Moteur-WASM#sauvegarde--chargement-mémoire-61).
+
+Après un `ottd_load` réussi, le tick, le hash, la carte et les entités sont
+identiques à l'instance source, mais les séquences `meta.sequence` repartent à
+zéro : le premier snapshot reçu est complet. Le client doit donc remplacer son
+état atomiquement, exactement comme après un snapshot initial.
+
+Le frontend n'expose pas encore `EngineDriver.save/load` : le contrat TypeScript
+n'utilise pas ces fonctions tant que `WasmEngine` ne les branche pas (#61).
+Une sauvegarde corrompue ou tronquée est refusée sans modification de l'état ;
+le module reste utilisable.
 
 ## 4. Erreurs
 

@@ -150,6 +150,12 @@ uint32_t ottd_tick(void);
 uint64_t ottd_hash(void);
 int      ottd_snapshot_json(char* out, int capacity);
 int      ottd_snapshot_map(uint8_t* out, int capacity);
+int      ottd_command(const char* json, char* out, int capacity);
+const char* ottd_command_result(void);
+int      ottd_company_id(void);
+int      ottd_save_size(void);
+int      ottd_save(uint8_t* out, int capacity);
+int      ottd_load(const uint8_t* data, int len);
 void     ottd_shutdown(void);
 const char* ottd_last_error(void);
 ```
@@ -333,6 +339,82 @@ Unités : `from`/`to` en tuiles entières, `direction` `ne|se|sw|nw` ou `0..3`,
 ces commandes et injecte le message de résultat dans les news du snapshot
 suivant.
 
+### Sauvegarde / chargement mémoire (#61)
+
+```c
+int ottd_save_size(void);
+int ottd_save(uint8_t* out, int capacity);
+int ottd_load(const uint8_t* data, int len);
+```
+
+`ottd_save_size` produit la sauvegarde de l'état courant et renvoie sa taille ;
+le résultat est mis en cache jusqu'au prochain `ottd_step`, `ottd_command`,
+`ottd_new_game*` ou `ottd_load`. `ottd_save` recopie ce conteneur : si `out`
+est `NULL` ou trop petit, elle renvoie la taille requise sans rien écrire.
+`ottd_load` accepte l'absence de partie (instance fraîchement bootée) et
+reconstruit une partie complète.
+
+Le conteneur est little-endian :
+
+| Offset | Taille | Champ |
+|---:|---:|---|
+| 0 | u32 | magie `0x5333544F` (`OT3S`) |
+| 4 | u16 | version = 1 |
+| 6 | u16 | taille d'en-tête = 32 |
+| 8 | u32 | taille de la charge `.sav` |
+| 12 | u32 | tick au moment de la sauvegarde (diagnostic) |
+| 16 | u64 | FNV-1a 64 des métadonnées puis du `.sav` |
+| 24 | u32 | taille des métadonnées du pont |
+| 28 | u32 | réservé = 0 |
+| 32 | — | métadonnées, puis `.sav` OpenTTD standard |
+
+Les métadonnées (36 octets fixes + nom de partie + avertissements) conservent
+la configuration du pont que le `.sav` ne contient pas : paysage, année,
+difficulté, nombre d'IA demandées, villes, industries, taille, désastres et
+nom de partie. La charge utile à partir de `32 + metadata_size` est un fichier
+`.sav` OpenTTD 15.3 standard (en-tête `OTTX`/`OTTZ`/`OTTN` et compression
+officielle) : elle peut être extraite pour une sauvegarde locale.
+
+Codes de retour (`ottd_last_error` renseigné) :
+
+| Code | Sens |
+|---:|---|
+| `0` | succès |
+| `-1` | sauvegarde impossible : aucune partie en cours |
+| `-2` | module non démarré (`ottd_boot` requis) |
+| `-3` | argument invalide (`NULL`, longueur nulle) |
+| `-4` | conteneur tronqué, corrompu, mauvaise magie/version/somme |
+| `-5` | sauvegarde de sécurité impossible (état inchangé) |
+| `-6` | OpenTTD a refusé le `.sav` ; état précédent restauré |
+| `-7` | OpenTTD a refusé et la restauration a échoué |
+
+Avant tout chargement, le conteneur est validé (taille, magie, version, somme
+de contrôle, métadonnées) *sans toucher à l'état*. Si le `.sav` est bien formé
+mais qu'OpenTTD échoue malgré tout (`SlError` remet les pointeurs à zéro), le
+pont sauvegarde l'état courant avant l'essai puis le recharge en cas d'échec :
+une sauvegarde tronquée ou aléatoire laisse le module utilisable. Un
+chargement réussi restaure le tick, les PRNG, la carte, les entreprises, les
+véhicules, l'économie et les réglages ; l'entreprise locale n'étant pas dans le
+`.sav`, elle est réaffectée à la première entreprise jouable (comme
+`OnStartGame`). Les séquences de snapshot repartent à zéro.
+
+Le chargement passe par le chemin officiel `LoadWithFilter` avec un filtre
+mémoire (aucun fichier MEMFS) et reproduit `SafeLoad` + `SM_LOAD_GAME` :
+`_game_mode = GM_NORMAL`, `ResetGRFConfig`, `ResetWindowSystem`. La sauvegarde
+utilise `SaveWithFilter` en mode synchrone (`threaded = false`).
+
+Mesures locales (macOS, seed 42, 200 ticks) :
+
+| Carte | Taille | Sauvegarde | Chargement |
+|---|---:|---:|---:|
+| 128×128 | 31,0 Kio | ~13 ms | ~40 ms |
+| 256×256 | 84,3 Kio | ~26 ms | ~43 ms |
+| 512×512 | 327,7 Kio | ~92 ms | ~70 ms |
+
+Le `.sav` est compressé en LZMA par défaut ; la taille croît avec la carte.
+Le coût de chargement (~40 ms minimum) domine : un resync réseau doit donc
+être asynchrone ou amorti, pas exécuté à chaque tick.
+
 ## 6. Déterminisme
 
 Vérifié sur deux instances indépendantes :
@@ -350,6 +432,12 @@ Scénario configuré (#60) : seed 42, 128×128, subarctic, 2000, difficulté 2,
 
 Le hash FNV-1a 64 bits couvre dimensions, tick, compteurs, tous les tiles
 (`type`, `height`, `owner`, `slope`, `m8`) et tous les véhicules (effets inclus).
+
+Depuis #61, un aller-retour `ottd_save` → `ottd_load` dans une instance neuve
+doit reproduire exactement le même hash et le même tick. Vérifié pour le
+scénario seed 42 / 128×128 / 200 ticks (`0xd23f6a173accdd2d`), puis après
+1 000 ticks sur les deux instances (`0xf8f45d2da71da6b2`), y compris après des
+commandes route/rail (`engine/scripts/save.mjs`).
 
 Le hash de référence changera à chaque mise à jour upstream ou de baseset : il
 doit être figé comme test de non-régression à chaque version.
@@ -372,6 +460,9 @@ Règles :
 | 128×128, snapshot carte / JSON | 0,12 ms / 0,15 ms |
 | 256×256, snapshot carte / JSON | 0,50 ms / 0,64 ms |
 | 128×128, 2 IA, 5 000 ticks | ~52–67 ms |
+| 128×128, sauvegarde / chargement | ~13 ms / ~40 ms (31 Kio) |
+| 256×256, sauvegarde / chargement | ~26 ms / ~43 ms (84 Kio) |
+| 512×512, sauvegarde / chargement | ~92 ms / ~70 ms (328 Kio) |
 | Mémoire WASM | 32 Mio |
 
 Les cibles 30 ticks/s sont largement dépassées, et le snapshot complet coûte
@@ -407,8 +498,14 @@ sauvegardes, pas la simulation.
 - L'IA livrée est volontairement minimale (une ligne de bus, pas de
   terraformage) ; sur un terrain extrême, elle peut rester sans infrastructure.
 - Villes et industries sont des cibles : le nombre effectif peut varier.
-- `ottd_init(config)` global, `start_ai`/`stop_ai` à chaud, commandes de
-  construction et save/load ne sont pas exposés (#11, #61).
+- `ottd_init(config)` global, `start_ai`/`stop_ai` à chaud ne sont pas exposés.
+- Le save/load est synchrone et copie tout l'état : ~40 ms au minimum pour
+  128×128, ~70 ms pour 512×512. Pas de sauvegarde incrémentale ni de streaming.
+- Le conteneur `OT3S` est versionné ; un `.sav` d'une autre version d'OpenTTD
+  est refusé par `ottd_load` (avec restauration de l'état précédent).
+- Les séquences de snapshot repartent à zéro après un chargement : le client
+  doit traiter un snapshot complet, pas un delta.
+- Le branchement `EngineDriver.save/load` côté TypeScript reste à faire (#61).
 - Les erreurs fatales mémorisent le message mais terminent toujours le module.
 - Mémoire fixe de 32 Mio dans le build : `memoryMiB` est une exigence vérifiée,
   pas un redimensionnement.
@@ -418,8 +515,10 @@ sauvegardes, pas la simulation.
 ## 10. Suites
 
 1. **#11** — commandes de construction via `DoCommandP` et peuplement du monde.
-2. **#61** — save/load mémoire et rejeu.
-3. **#12** — journal de commandes rejouable et hash de non-régression.
+2. **#12** — journal de commandes rejouable et hash de non-régression, en
+   s'appuyant sur le save/load mémoire livré en #61.
+3. **#38** — join en cours et resynchronisation par sauvegarde (le conteneur
+   `OT3S` fournit l'état complet, à transférer hors du tick loop).
 4. **#69** — delta de carte par rectangles sales (optionnel tant que le snapshot
    complet reste < 2 ms).
 5. **#59** — valider le workflow CI moteur et automatiser la publication de
@@ -442,7 +541,9 @@ le contrat `EngineDriver` :
 - `newGame()` transmet climat, année, difficulté, IA et taille via
   `ottd_new_game_ex` (allocation `stringToUTF8`) ; repli sur l'ancien
   `ottd_new_game` avec avertissement si le build ne l'expose pas ;
-- `save/load` renvoient une erreur explicite tant que #61 n'est pas livré ;
+- `save/load` disposent désormais de l'API C `ottd_save_size`/`ottd_save`/
+  `ottd_load` ; le branchement `EngineDriver.save/load` (allocation, copie du
+  heap) reste à faire dans `WasmEngine` (#61) ;
 - `EngineStatus.warnings` et `onWarning` exposent les warnings du pont
   (IA partielles, mémoire, options non supportées).
 

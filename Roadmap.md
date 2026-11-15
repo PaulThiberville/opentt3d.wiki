@@ -29,12 +29,12 @@ sont cliquables vers le suivi.
 - [#9](https://github.com/PaulThiberville/opentt3d/issues/9) — ✅ Pont C++ : cycle de vie (init, newgame, step, shutdown)
 - [#10](https://github.com/PaulThiberville/opentt3d/issues/10) — ✅ Pont C++ : snapshot monde v1 (carte binaire + entités)
 - [#11](https://github.com/PaulThiberville/opentt3d/issues/11) — ✅ Pont C++ : commandes de construction et véhicules
-- [#12](https://github.com/PaulThiberville/opentt3d/issues/12) — 🔄 Déterminisme : hash vérifié, save/load et rejeu à faire
+- [#12](https://github.com/PaulThiberville/opentt3d/issues/12) — 🔄 Déterminisme : hash et save/load vérifiés, rejeu à faire
 - [#13](https://github.com/PaulThiberville/opentt3d/issues/13) — ✅ Packaging WASM : loader et bascule du frontend
 - [#14](https://github.com/PaulThiberville/opentt3d/issues/14) — ✅ Performance moteur (2 000 ticks en 16 ms, 32 Mio)
 - [#59](https://github.com/PaulThiberville/opentt3d/issues/59) — CI moteur WASM, cache 1 h et artefacts
 - [#60](https://github.com/PaulThiberville/opentt3d/issues/60) — ✅ Configuration de partie et erreurs fatales
-- [#61](https://github.com/PaulThiberville/opentt3d/issues/61) — Sauvegarde/chargement mémoire et rejeu
+- [#61](https://github.com/PaulThiberville/opentt3d/issues/61) — ✅ Sauvegarde/chargement mémoire et rejeu
 - [#69](https://github.com/PaulThiberville/opentt3d/issues/69) — Delta de carte par rectangles sales
 
 ## M2 — Monde 3D
