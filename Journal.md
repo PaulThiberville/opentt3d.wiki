@@ -59,6 +59,19 @@ heartbeat/TTL/tombstone, invitations et `quickMatch`. 30 tests.
 L'intégration combinée sur `develop` passe **142 tests**, lint, format,
 typecheck et build.
 
+### Publication et règles d'infrastructure
+
+- `develop` promu sur `main` (PR #52) : l'aperçu 3D est en ligne sur
+  <https://paulthiberville.github.io/opentt3d/>.
+- Politique de cache GitHub Actions : **1 heure maximum**, appliquée par le
+  workflow `cache-cleanup` (PR #53), pour préserver le quota du propriétaire.
+  Les futurs builds WASM/Docker devront utiliser des clés horaires.
+
+### En cours
+
+- Spike moteur OpenTTD 15.3 → WebAssembly headless (agent moteur, build Docker
+  long). Objectif : boot, newgame, step, hash, snapshot minimal et harness Node.
+
 ### Risques suivis
 
 - Support Emscripten du build `OPTION_DEDICATED` : spikes en cours, patches
