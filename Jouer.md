@@ -93,6 +93,18 @@ finale.
 - Le financement de route locale et la subvention d'industrie ne sont pas
   encore exposés par le moteur : les boutons sont désactivés avec explication.
 
+## Rapports et listes
+
+- La barre haute ouvre **Finances**, **Véhicules** et **Statistiques**.
+- Finances : trésorerie, revenus/dépenses, valeur d'entreprise, classement et
+  parts de marché, alertes de faillite. Les prêts et catégories détaillées
+  apparaissent dès que le moteur les expose.
+- Véhicules : liste filtrable par type, statut, bénéfice et âge, avec les
+  actions disponibles sur l'entreprise locale.
+- Statistiques : production et transport par industrie, population des villes.
+- Les actions non supportées par le protocole sont désactivées avec explication ;
+  aucune dépense n'est inventée côté UI.
+
 ## Caméra et mode photo
 
 - L'intro cinématique de début de partie dure ~4 secondes et se coupe au clic
