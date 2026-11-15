@@ -143,6 +143,8 @@ contrôlé de fois.
 ```c
 int      ottd_boot(void);
 int      ottd_new_game(uint32_t seed, uint32_t w, uint32_t h);
+int      ottd_new_game_ex(uint32_t seed, uint32_t w, uint32_t h, const char* config_json);
+int      ottd_set_game_config(const char* config_json);
 int      ottd_step(uint32_t ticks);
 uint32_t ottd_tick(void);
 uint64_t ottd_hash(void);
@@ -151,6 +153,10 @@ int      ottd_snapshot_map(uint8_t* out, int capacity);
 void     ottd_shutdown(void);
 const char* ottd_last_error(void);
 ```
+
+Codes de retour de `new_game` : `0` OK, `1` boot manquant, `2` taille
+invalide, `3` génération incomplète, `4` configuration invalide (aucune partie),
+`5` partie jouable mais IA incomplètes (détail dans `ottd_last_error`).
 
 ### Snapshot carte (binaire v1)
 
@@ -199,6 +205,9 @@ entre les deux : ils se coordonnent par `meta.tick`.
 - `companies`, `towns`, `industries` (position/emprise `width`/`height`,
   production, transporté, stocks), `stations`, `vehicles` (type, position,
   direction, vitesse en tuiles/jour, statut, cargaison) ;
+- `config` : valeurs effectives demandées (climat, année, difficulté, IA,
+  villes, industries, graine, taille, nom) ;
+- `warnings` : IA partielles, etc. ;
 - `news`/`events` : vides pour l'instant.
 
 Le buffer de dimensionnement et l'écriture produisent exactement la même
@@ -228,13 +237,63 @@ Détails :
 
 - `ottd_boot` lance OpenTTD avec
   `-v web -m null -s null -b null -c /openttd.cfg -r 640x480 -Q`.
-- `ottd_new_game` valide la taille (64..4096, puissance de 2), fixe
-  `generation_seed`, `map_x/y`, appelle `StartNewGameWithoutGUI`, pompe la
-  génération de façon synchrone et crée une entreprise locale.
+- `ottd_new_game_ex` valide la taille (64..4096, puissance de 2), applique la
+  configuration, fixe `generation_seed`, `map_x/y`, appelle
+  `StartNewGameWithoutGUI`, pompe la génération de façon synchrone, crée
+  l'entreprise locale puis les entreprises IA demandées.
 - `ottd_step(0)` est un no-op.
 - `ottd_shutdown` appelle `PostMainLoop()` ; le module n'est pas réutilisable.
 
-### Snapshot
+### Configuration de partie (#60)
+
+`ottd_set_game_config(json)` mémorise la configuration du prochain
+`ottd_new_game` ; `ottd_new_game_ex(seed,w,h,json)` la fournit explicitement.
+L'ancien `ottd_new_game(seed,w,h)` reste compatible et consomme la config en
+attente ou les défauts.
+
+| Champ | Type / bornes | Effet |
+|---|---|---|
+| `climate` / `landscape` | `temperate`, `subarctic`, `subtropical`, `toyland` | paysage |
+| `start_year` / `startYear` | 1800..2200 | année de départ (+ fin ≥ départ+50) |
+| `difficulty` | 0..3 ou `easy/normal/hard/expert` | préréglage de difficulté |
+| `ai_companies` / `aiCompanies` | 0..14 | entreprises IA créées après génération |
+| `towns` | 1..5000 | nombre cible de villes |
+| `industries` | 1..5000 | nombre cible d'industries |
+| `disasters` | booléen | force les désastres |
+| `map_size` / `size` | 64..4096, puissance de 2 | doit égaler `w` et `h` |
+| `game_name` / `gameName` | chaîne | mémorisé et renvoyé dans le snapshot |
+
+Préréglages de difficulté (niveau 1 = défauts OpenTTD 15.3) :
+`0 facile`, `1 normale`, `2 difficile`, `3 experte` (capital, prêt, coûts de
+construction/véhicules, vitesse des concurrents, tolérance, désastres). Une
+configuration invalide renvoie le code 4 sans démarrer de partie.
+
+Les villes et industries sont des **cibles** : le nombre effectif peut varier
+selon le climat et le terrain.
+
+### Entreprises IA
+
+- `engine/ai/opentt3d` : IA minimale et déterministe, préchargée dans `/ai` par
+  le patch CMake. OpenTTD ne fournit aucun script IA dans ses sources.
+- Création via `DoStartupNewCompany(true, id)` pour chaque IA demandée, ids
+  libres croissants.
+- L'IA choisit la paire de villes la plus proche (tri déterministe), pose deux
+  gares routières, une route en L, un dépôt, achète deux bus et les met en
+  route. Repli : gares + dépôt + bus même si la route échoue ; pas de
+  terraformage, 12 paires essayées.
+- Si `DummyAI` est détecté, le pont renvoie le code 5 et un warning.
+
+Scénario de référence : seed 42, 128×128, subarctic, 2000, difficulté 2, 2 IA,
+12 villes, 16 industries, 5 000 ticks → **3 entreprises, 4 gares, 4 véhicules**,
+hash `0x36df13b20b5dd44c`. Sans configuration, le hash de référence reste
+`0xd60509d5b2eb3fe1`.
+
+### Erreurs fatales
+
+Le patch `0003-ott3d-error-hook.patch` ajoute un hook appelé par `UserErrorI` et
+`FatalErrorI` : le message est copié dans `ottd_last_error()`, le pont sort de
+la partie. `abort()`/`_exit()` terminent ensuite le module WASM ; il n'y a pas
+encore de callback JS structuré.
 
 ## 6. Déterminisme
 
@@ -246,6 +305,10 @@ tick 3282, 28/1/1950, 9 villes, 13 industries
 hash 0xd60509d5b2eb3fe1  (identique sur les deux instances)
 10 000 ticks supplémentaires : OK
 ```
+
+Scénario configuré (#60) : seed 42, 128×128, subarctic, 2000, difficulté 2,
+2 IA → hash `0x36df13b20b5dd44c` (4 gares, 4 véhicules). Config alternative
+(toyland, 1950, 0 IA) → hash `0x5d046d1996052863`.
 
 Le hash FNV-1a 64 bits couvre dimensions, tick, compteurs, tous les tiles
 (`type`, `height`, `owner`, `slope`, `m8`) et tous les véhicules (effets inclus).
@@ -270,6 +333,7 @@ Règles :
 | 256×256, génération | ~68–71 ms |
 | 128×128, snapshot carte / JSON | 0,12 ms / 0,15 ms |
 | 256×256, snapshot carte / JSON | 0,50 ms / 0,64 ms |
+| 128×128, 2 IA, 5 000 ticks | ~52–67 ms |
 | Mémoire WASM | 32 Mio |
 
 Les cibles 30 ticks/s sont largement dépassées, et le snapshot complet coûte
@@ -289,9 +353,10 @@ sauvegardes, pas la simulation.
 - **`locateFile` est indispensable** : sans lui, Emscripten cherche `.wasm` et
   `.data` à la racine de la page et échoue avec « No available language packs ».
   Le loader dérive les chemins du répertoire du module.
-- Les erreurs fatales OpenTTD (`UserError`, `FatalError`) appellent
-  `_exit()`/`abort()` et tuent le module ; `ottd_last_error()` ne couvre que les
-  erreurs du pont.
+- Les erreurs fatales OpenTTD passent par `_ottd_fatal_error_hook` (patch 0003) :
+  le message est mémorisé dans `ottd_last_error()`, puis `abort()`/`_exit()`
+  terminent le module. Sous Node, `ShowOSErrorBox` peut ensuite lever faute de
+  DOM, mais le message est déjà disponible.
 - Warnings de threads `ottd:linkgraph` au boot : pthreads désactivés, OpenTTD
   continue. Sans impact mesuré, à nettoyer.
 - Un module = une partie logique. Pour du multi-partie dans le même process,
@@ -301,13 +366,12 @@ sauvegardes, pas la simulation.
 
 - Snapshot carte complet à chaque appel, pas encore de delta (#69).
 - Waypoints et bouées non exposés ; `news`/`events` vides.
-- Une partie neuve headless crée une entreprise locale mais aucune IA, aucun
-  véhicule et aucune gare : il faut la configuration (#60) et les commandes
-  (#11) pour peupler ces branches.
-- Options de partie non appliquées par le pont (climat, année, IA, difficulté) :
-  le frontend affiche un avertissement (#60).
-- Pas de commandes de construction ni de save/load (#11, #61).
-- Pas de gestion propre des erreurs fatales.
+- L'IA livrée est volontairement minimale (une ligne de bus, pas de
+  terraformage) ; sur un terrain extrême, elle peut rester sans infrastructure.
+- Villes et industries sont des cibles : le nombre effectif peut varier.
+- `ottd_init(config)` global, `start_ai`/`stop_ai` à chaud, commandes de
+  construction et save/load ne sont pas exposés (#11, #61).
+- Les erreurs fatales mémorisent le message mais terminent toujours le module.
 - Mémoire fixe de 32 Mio dans le build : `memoryMiB` est une exigence vérifiée,
   pas un redimensionnement.
 - Chemin Docker non validé ; build CI manuel (#59).
@@ -315,15 +379,14 @@ sauvegardes, pas la simulation.
 
 ## 10. Suites
 
-1. **#60** — configuration de partie (climat, année, IA, difficulté) et
-   propagation des erreurs fatales.
-2. **#11** — commandes de construction via `DoCommandP` et peuplement du monde.
-3. **#61** — save/load mémoire et rejeu.
-4. **#12** — journal de commandes rejouable et hash de non-régression.
-5. **#69** — delta de carte par rectangles sales (optionnel tant que le snapshot
+1. **#11** — commandes de construction via `DoCommandP` et peuplement du monde.
+2. **#61** — save/load mémoire et rejeu.
+3. **#12** — journal de commandes rejouable et hash de non-régression.
+4. **#69** — delta de carte par rectangles sales (optionnel tant que le snapshot
    complet reste < 2 ms).
-6. **#59** — valider le workflow CI moteur et automatiser la publication de
+5. **#59** — valider le workflow CI moteur et automatiser la publication de
    `engine-latest`.
+6. **#24** — valider les performances sur GPU matériel.
 
 ## 11. Loader et moteur réel
 
@@ -338,8 +401,12 @@ le contrat `EngineDriver` :
   tick) et copie chaque couche hors du heap ;
 - `worldJson.ts` mappe les entités JSON vers `WorldSnapshot` ;
 - `snapshot()` appelle JSON et carte **dos à dos** et vérifie `map.tick` ;
+- `newGame()` transmet climat, année, difficulté, IA et taille via
+  `ottd_new_game_ex` (allocation `stringToUTF8`) ; repli sur l'ancien
+  `ottd_new_game` avec avertissement si le build ne l'expose pas ;
 - `save/load` renvoient une erreur explicite tant que #61 n'est pas livré ;
-- `EngineStatus.warnings` et `onWarning` exposent les options non supportées.
+- `EngineStatus.warnings` et `onWarning` exposent les warnings du pont
+  (IA partielles, mémoire, options non supportées).
 
 Sélection : `?engine=mock|wasm` (mock par défaut), tailles **128/256/512**
 (puissance de 2 exigée par le pont). Une pastille en bas à gauche indique le

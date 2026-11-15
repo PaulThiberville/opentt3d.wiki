@@ -93,13 +93,24 @@ typecheck et build.
 - `loadEngine` + `WasmEngine` + décodeur OTM1 + mapping JSON : le frontend lit
   le vrai moteur OpenTTD sans changement du rendu.
 - `?engine=wasm` (mock par défaut), tailles 128/256/512, badge moteur,
-  avertissements sur les options non supportées, erreurs de chargement claires.
+  avertissements ciblés, erreurs de chargement claires.
 - 256 tests, dont une intégration Node réelle boot/newgame/snapshot/step.
 - Artefacts publiés dans la release `engine-latest` ; Pages les télécharge avant
   build. Le moteur réel est accessible en ligne :
   <https://paulthiberville.github.io/opentt3d/?engine=wasm&autostart=1&size=128&quality=low>.
 - Performances navigateur (SwiftShader) : snapshot 0,44 ms (128) / 1,6 ms (256),
   `step(30)` 0,3 / 0,7 ms, 32 Mio.
+
+### Configuration et IA (PR #75, #76)
+
+- `ottd_new_game_ex` applique climat, année, difficulté, IA, villes/industries
+  (cibles) et nom de partie ; validation stricte, code 4/5.
+- IA minimale déterministe : 2 gares routières, route, dépôt, 2 bus.
+- Scénario 128×128, 2 IA, 5 000 ticks : 3 entreprises, 4 gares, 4 véhicules,
+  hash `0x36df13b20b5dd44c`.
+- Hook d'erreurs fatales (patch 0003), warnings du snapshot remontés au loader.
+- Le loader transmet la configuration ; l'écran Nouvelle partie n'affiche plus
+  l'avertissement obsolète.
 
 ### Multijoueur UI et lockstep local (PR #74)
 
@@ -114,10 +125,10 @@ typecheck et build.
 
 ### En cours / prochaines étapes
 
-- Moteur : options de partie et IA (#60, en cours), commandes de construction
-  (#11), save/load (#61), delta carte (#69).
-- Brancher les commandes sur l'UI (routes, rails, gares, véhicules) et peupler
-  une partie réelle (IA, véhicules, gares).
+- Moteur : commandes de construction/véhicules (#11), save/load (#61), delta
+  carte (#69). Configuration et IA livrées (#60).
+- UI : brancher les commandes (routes, rails, gares, dépôts, véhicules) sur le
+  moteur réel et le picking.
 - Réseau : join en cours + sauvegarde (#38), reconnexion (#39), E2E (#40),
   puis lockstep sur le moteur WASM.
 - Rendu : valider 60 fps sur GPU et la stabilité mémoire (#24).
@@ -125,14 +136,15 @@ typecheck et build.
 ### Risques suivis
 
 - Build moteur en CI : Docker Hub instable, durée ~30 min, cache ≤ 1 h (#59).
-- Snapshot carte complet : budget < 10 ms à tenir sur 256×256.
-- Erreurs fatales OpenTTD : `_exit`/`abort` tuent le module (#60).
+- Snapshot carte complet : budget tenu (< 1 ms), delta optionnel (#69).
+- Erreurs fatales OpenTTD : message mémorisé, mais `abort`/`_exit` terminent le
+  module (#60) ; callback JS à ajouter.
 - Warnings de threads linkgraph : sans impact mesuré, à nettoyer.
 - Quota Actions : politique de cache 1 h appliquée et vérifiée.
 
 ### Prochaines étapes
 
-1. Merger la vague 3 et brancher `MockEngine` → `EngineDriver` WASM.
-2. Livrer le snapshot carte complet et les commandes de construction.
-3. Intégrer le lobby dans l'UI et le lockstep sur le moteur réel.
-4. Poursuivre M3 : construction, véhicules, économie, sauvegardes.
+1. Commandes de construction et de véhicules (#11) + UI associée.
+2. Save/load mémoire (#61) puis join en cours et reprise réseau (#38/#39).
+3. Lockstep sur le moteur réel et E2E multi-onglets (#40).
+4. Release v0.1 : PWA, desktop, documentation utilisateur.

@@ -33,7 +33,7 @@ sont cliquables vers le suivi.
 - [#13](https://github.com/PaulThiberville/opentt3d/issues/13) — ✅ Packaging WASM : loader et bascule du frontend
 - [#14](https://github.com/PaulThiberville/opentt3d/issues/14) — ✅ Performance moteur (2 000 ticks en 16 ms, 32 Mio)
 - [#59](https://github.com/PaulThiberville/opentt3d/issues/59) — CI moteur WASM, cache 1 h et artefacts
-- [#60](https://github.com/PaulThiberville/opentt3d/issues/60) — Configuration de partie et erreurs fatales
+- [#60](https://github.com/PaulThiberville/opentt3d/issues/60) — ✅ Configuration de partie et erreurs fatales
 - [#61](https://github.com/PaulThiberville/opentt3d/issues/61) — Sauvegarde/chargement mémoire et rejeu
 - [#69](https://github.com/PaulThiberville/opentt3d/issues/69) — Delta de carte par rectangles sales
 
@@ -67,7 +67,7 @@ sont cliquables vers le suivi.
 - [#34](https://github.com/PaulThiberville/opentt3d/issues/34) — [EPIC] Multijoueur P2P
 - [#35](https://github.com/PaulThiberville/opentt3d/issues/35) — Transport P2P : Trystero + local
 - [#36](https://github.com/PaulThiberville/opentt3d/issues/36) — Lobby, annuaire Nostr, invitations
-- [#73](https://github.com/PaulThiberville/opentt3d/issues/73) — UI multijoueur : lobby et lockstep local
+- [#73](https://github.com/PaulThiberville/opentt3d/issues/73) — ✅ UI multijoueur : lobby et lockstep local
 - [#37](https://github.com/PaulThiberville/opentt3d/issues/37) — Lockstep : commandes, hash, resynchronisation
 - [#38](https://github.com/PaulThiberville/opentt3d/issues/38) — Rejoindre en cours de partie
 - [#39](https://github.com/PaulThiberville/opentt3d/issues/39) — Robustesse : déconnexion, migration d'hôte, NAT

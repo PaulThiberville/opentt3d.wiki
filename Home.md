@@ -78,10 +78,12 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 - [x] Industries, cycle jour/nuit, écrans et HUD tycoon (PR #66, #67).
 - [x] Moteur OpenTTD réel branché sur le rendu, artefacts hébergés et
       accessibles sur Pages via `?engine=wasm` (PR #70, #71, #72).
-- [ ] Options de partie, IA et véhicules (configuration + commandes).
+- [x] Configuration de partie (climat, année, difficulté) et entreprises IA
+      avec véhicules/gares (PR #75, #76).
 - [x] UI multijoueur : lobby, invitations, lockstep local à deux onglets
       (mock, PR #74).
-- [ ] Multijoueur P2P jouable de bout en bout avec le moteur réel.
+- [ ] Commandes de construction et gestion des véhicules par le joueur.
+- [ ] Multijoueur P2P jouable avec le moteur réel.
 
 ![Aperçu du HUD et du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)
 
