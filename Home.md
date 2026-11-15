@@ -84,7 +84,9 @@ Toute la documentation vit **exclusivement dans ce wiki** :
       (mock, PR #74).
 - [x] Outils de construction routes/rails : fantôme, coût, validation, Ctrl+Z
       (PR #79).
-- [ ] Gares, dépôts, signaux, ponts/tunnels et véhicules joueur.
+- [x] Commandes réelles OpenTTD : routes/rails/gares/dépôts/signaux, véhicules
+      et résultats d'erreur dans l'UI (PR #80–#82).
+- [ ] Gares/dépôts/signaux dans l'UI et gestion des véhicules par le joueur.
 - [ ] Multijoueur P2P jouable avec le moteur réel.
 
 ![Aperçu du HUD et du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)

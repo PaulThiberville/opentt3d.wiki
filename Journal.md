@@ -132,12 +132,25 @@ typecheck et build.
 - 309 tests à la livraison ; gares/dépôts/signaux (#28) et véhicules (#29)
   restent à faire.
 
+### Commandes réelles et construction (PR #80–#82)
+
+- `ottd_command` : routes/rails (droit ou L), gares rail multi-tuiles, gares
+  routières passage, dépôts, signaux bloc, démolition atomique.
+- Véhicules : buy/sell/start/stop/order. Ponts/tunnels/refit non supportés.
+- Résultats JSON français (codes 0–8), erreurs sans modification d'état.
+- Correctif RAII (`AutoRestoreBackup`) : plus de warning de backup non restauré,
+  test de non-régression dans les harness.
+- Scénario : 2 gares, 2 véhicules, trésorerie 100000 → 83574, hash
+  `0x4dbe391a6aab7912`.
+- Loader : exécution des commandes et news de résultat ; test d'intégration réel
+  de construction d'une route.
+- UI : routes/rails avec fantôme/coût/Ctrl+Z (PR #79).
+
 ### En cours / prochaines étapes
 
-- Moteur : commandes de construction/véhicules (#11), save/load (#61), delta
-  carte (#69). Configuration et IA livrées (#60).
-- UI : brancher les commandes (routes, rails, gares, dépôts, véhicules) sur le
-  moteur réel et le picking.
+- Moteur : save/load (#61), delta carte (#69), ponts/tunnels/refit si besoin.
+- UI : gares/dépôts/signaux (#28), gestion des véhicules (#29), panneaux
+  villes/industries (#30).
 - Réseau : join en cours + sauvegarde (#38), reconnexion (#39), E2E (#40),
   puis lockstep sur le moteur WASM.
 - Rendu : valider 60 fps sur GPU et la stabilité mémoire (#24).

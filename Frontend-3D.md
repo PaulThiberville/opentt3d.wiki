@@ -334,8 +334,9 @@ release `engine-latest`.
   démolit le dernier tronçon.
 - En placement, le clic gauche appartient à l'outil ; pan au milieu, orbite au
   droit ou Alt+gauche.
-- Gares/dépôts/signaux/ponts/tunnels : #28 ; véhicules : #29 ; commandes du
-  moteur réel : #11.
+- Gares/dépôts/signaux/ponts/tunnels : #28 ; véhicules : #29.
+- Les commandes sont également exécutées par le moteur OpenTTD réel (#11) ; le
+  message de résultat du pont apparaît en news/toast.
 
 ![Fantôme de route](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F27%2F2026%2F11%2F27-ghost-road-dfa85db4.png?alt=media&token=21757248-c1da-4076-aa9b-94465a7f67f3)
 ![Route construite](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F27%2F2026%2F11%2F27-road-built-f27ae0b0.png?alt=media&token=ec070279-2568-4193-8b4d-1bbf0c737756)

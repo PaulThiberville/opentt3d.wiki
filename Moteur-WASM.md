@@ -295,6 +295,44 @@ Le patch `0003-ott3d-error-hook.patch` ajoute un hook appelé par `UserErrorI` e
 la partie. `abort()`/`_exit()` terminent ensuite le module WASM ; il n'y a pas
 encore de callback JS structuré.
 
+### Commandes (#11)
+
+```c
+int ottd_command(const char* json, char* out, int capacity);
+const char* ottd_command_result(void);
+int ottd_company_id(void);
+```
+
+`ottd_command` exécute une intention `build`/`vehicle` et publie toujours un
+résultat JSON (`ottd_command_result`), recopié dans `out` si la capacité suffit.
+`out == NULL` est recommandé. Codes : `0` OK, `1` aucune partie, `2` JSON
+invalide, `3` commande inconnue, `4` paramètre invalide, `5` entreprise
+inexistante, `6` refus OpenTTD (état inchangé), `7` buffer trop petit, `8` non
+supporté.
+
+| Outil | Support |
+|---|---|
+| `road`, `rail` | segment droit ou L, tuile isolée, pente refusée |
+| `station` | rail multi-tuiles (`platforms`×`length`, `direction`), route passage |
+| `depot` | route/tram/rail, direction auto |
+| `signal` | bloc simple |
+| `clear` | tuile ou rectangle, préflight atomique ≤ 1024 tuiles |
+| `bridge`, `tunnel` | non supportés (`NOT_SUPPORTED`) |
+| `vehicle` | buy/sell/start/stop/order (gare/dépôt) ; refit non supporté |
+
+Toutes les commandes passent par `Command<CMD_*>::Unsafe` (chemin IA) avec
+`AutoRestoreBackup<CompanyID>`. Les tronçons/zones sont testés en entier avant
+la première exécution : un refus laisse carte et hash identiques.
+
+Scénario de référence (`engine/scripts/commands.mjs`) : route 5 tuiles, gare
+routière, dépôt, bus ; rail 5 tuiles, gare 3 tuiles, signal, dépôt, train ;
+trésorerie 100 000 → 83 574 ; hash `0x4dbe391a6aab7912`.
+
+Unités : `from`/`to` en tuiles entières, `direction` `ne|se|sw|nw` ou `0..3`,
+`axis`/`order` `x|y`, ordres ajoutés à la tournée existante. Le loader exécute
+ces commandes et injecte le message de résultat dans les news du snapshot
+suivant.
+
 ## 6. Déterminisme
 
 Vérifié sur deux instances indépendantes :

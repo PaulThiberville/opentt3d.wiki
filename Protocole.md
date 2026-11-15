@@ -120,6 +120,11 @@ sont ceux des règles partagées du mock ; le moteur réel peut refuser un trac�
 jugé valide par l'aperçu (pente, croisement, terrassement) et l'erreur est
 affichée sans être contournée.
 
+Depuis #11, le pont expose `ottd_command_result()` : le loader transforme le
+résultat en news `info`/`error` dans le snapshot suivant, et l'UI affiche le
+message du moteur. L'aperçu reste une estimation (règles du mock) ; seule la
+réponse du moteur fait foi.
+
 ### 3.2 Véhicules
 
 `action` : `buy | sell | refit | order | start | stop`. Les ordres référencent

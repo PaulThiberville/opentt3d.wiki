@@ -28,7 +28,7 @@ sont cliquables vers le suivi.
 - [#8](https://github.com/PaulThiberville/opentt3d/issues/8) — ✅ Spike : build Emscripten dédié + harness Node
 - [#9](https://github.com/PaulThiberville/opentt3d/issues/9) — ✅ Pont C++ : cycle de vie (init, newgame, step, shutdown)
 - [#10](https://github.com/PaulThiberville/opentt3d/issues/10) — ✅ Pont C++ : snapshot monde v1 (carte binaire + entités)
-- [#11](https://github.com/PaulThiberville/opentt3d/issues/11) — Pont C++ : commandes de construction
+- [#11](https://github.com/PaulThiberville/opentt3d/issues/11) — ✅ Pont C++ : commandes de construction et véhicules
 - [#12](https://github.com/PaulThiberville/opentt3d/issues/12) — 🔄 Déterminisme : hash vérifié, save/load et rejeu à faire
 - [#13](https://github.com/PaulThiberville/opentt3d/issues/13) — ✅ Packaging WASM : loader et bascule du frontend
 - [#14](https://github.com/PaulThiberville/opentt3d/issues/14) — ✅ Performance moteur (2 000 ticks en 16 ms, 32 Mio)
