@@ -351,6 +351,10 @@ release `engine-latest`.
 - Gares/dépôts/signaux/ponts/tunnels : #28 ; véhicules : #29.
 - Les commandes sont également exécutées par le moteur OpenTTD réel (#11) ; le
   message de résultat du pont apparaît en news/toast.
+- **Voies 3D** (#114) : `TrackLayer` construit chaussée surélevée, bordures et
+  marquages ; ballast, traverses et deux files de rails ; courbes et croisements
+  inférés par voisinage/`trackBits`. Géométrie par chunk, LOD proche, anti
+  z-fighting, nuit. Un seul draw call par chunk.
 - **Gares** : rail multi-tuiles (quais 1–8, longueur 1–16, orientation,
   passage) ou routière ; **dépôts** route/rail ; **signaux** bloc.
 - Barre d'options contextuelle, rotation `R`, fantômes multi-tuiles, quais,

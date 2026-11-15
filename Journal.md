@@ -263,6 +263,13 @@ tardif et les limites connues.
   référence.
 - 482 tests sur la branche, captures avant/après.
 
+### Voies 3D (PR #123)
+
+- `TrackLayer` : routes asphalte/bordures/marquages, rails ballast/traverses/
+  rails, courbes et croisements, LOD, anti z-fighting.
+- Captures jour route/rail, 549 tests.
+- Restent aiguillages avancés/ponts/tunnels.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

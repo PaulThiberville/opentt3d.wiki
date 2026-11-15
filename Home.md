@@ -108,7 +108,8 @@ Toute la documentation vit **exclusivement dans ce wiki** :
 - [x] Audio procédural WebAudio (PR #109).
 - [x] Bâtiments, gares, dépôts et industries détaillés en Three.js (PR #111).
 - [x] Desktop Electron sécurisé et packaging (PR #110).
-- [ ] Entreprises par joueur (#99), PWA (#42), E2E (#40), a11y (#44), perf (#24).
+- [x] Routes et voies ferrées en géométrie 3D (PR #123).
+- [ ] Terrain lissé par skin (#122), post-processing (#116), matières (#117), PWA/E2E/perf.
 - [ ] Release v0.1.
 
 ![Aperçu du HUD et du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)
