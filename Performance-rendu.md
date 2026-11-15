@@ -86,7 +86,7 @@ Budgets du harnais (garde-fous de régression, pas cibles marketing) :
 | Step moteur p95 | ≤ 10 ms |
 | Heap retenu par scénario | ≤ 16 Mo |
 | Ressources GPU | ≤ 48 après échauffement ; construction ≤ 400/min (fuite connue) |
-| `dispose()` | ≥ 90 % des ressources et octets GPU libérés |
+| `dispose()` | ≥ 88 % des ressources et octets GPU libérés (tolérance Three.js) |
 | Onglet caché | ≤ 2 frames pendant 2,5 s ; reprise ≤ 250 ms |
 
 `tests/perf.budget.test.ts` fige les invariants structurels sans navigateur :
