@@ -86,7 +86,9 @@ Toute la documentation vit **exclusivement dans ce wiki** :
       (PR #79).
 - [x] Commandes réelles OpenTTD : routes/rails/gares/dépôts/signaux, véhicules
       et résultats d'erreur dans l'UI (PR #80–#82).
-- [ ] Gares/dépôts/signaux dans l'UI et gestion des véhicules par le joueur.
+- [x] Gares, dépôts et signaux dans l'UI (PR #84).
+- [x] Sauvegarde/chargement mémoire du moteur, branché au pilote (PR #85/#86).
+- [ ] Gestion des véhicules par le joueur et sauvegardes locales UI.
 - [ ] Multijoueur P2P jouable avec le moteur réel.
 
 ![Aperçu du HUD et du monde 3D mock](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F31%2F2026%2F11%2Fui-game-1280-54d93dcc.png?alt=media&token=ac57b345-185e-4e4a-9372-57d9fed9d337)

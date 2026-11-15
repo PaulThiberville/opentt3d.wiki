@@ -337,6 +337,18 @@ release `engine-latest`.
 - Gares/dépôts/signaux/ponts/tunnels : #28 ; véhicules : #29.
 - Les commandes sont également exécutées par le moteur OpenTTD réel (#11) ; le
   message de résultat du pont apparaît en news/toast.
+- **Gares** : rail multi-tuiles (quais 1–8, longueur 1–16, orientation,
+  passage) ou routière ; **dépôts** route/rail ; **signaux** bloc.
+- Barre d'options contextuelle, rotation `R`, fantômes multi-tuiles, quais,
+  flèche d'orientation et poteau de signal ; coûts d'aperçu (gare rail
+  650 £/tuile, gare route 480 £, dépôt rail 720 £, dépôt route 520 £, signal
+  320 £).
+- `SignalLayer` affiche une pastille rouge/verte cosmétique : l'état réel n'est
+  pas encore exposé par le protocole.
+- Ctrl+Z annule gares/dépôts ; les signaux ne sont pas annulables (la démolition
+  arracherait la voie).
+- Pas de modèle 3D dédié gare/dépôt pour l'instant ; les tuiles changent de
+  type/couleur.
 
 ![Fantôme de route](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F27%2F2026%2F11%2F27-ghost-road-dfa85db4.png?alt=media&token=21757248-c1da-4076-aa9b-94465a7f67f3)
 ![Route construite](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F27%2F2026%2F11%2F27-road-built-f27ae0b0.png?alt=media&token=ec070279-2568-4193-8b4d-1bbf0c737756)

@@ -514,7 +514,6 @@ sauvegardes, pas la simulation.
   est refusé par `ottd_load` (avec restauration de l'état précédent).
 - Les séquences de snapshot repartent à zéro après un chargement : le client
   doit traiter un snapshot complet, pas un delta.
-- Le branchement `EngineDriver.save/load` côté TypeScript reste à faire (#61).
 - Les erreurs fatales mémorisent le message mais terminent toujours le module.
 - Mémoire fixe de 32 Mio dans le build : `memoryMiB` est une exigence vérifiée,
   pas un redimensionnement.
@@ -523,16 +522,15 @@ sauvegardes, pas la simulation.
 
 ## 10. Suites
 
-1. **#11** — commandes de construction via `DoCommandP` et peuplement du monde.
-2. **#12** — journal de commandes rejouable et hash de non-régression, en
+1. **#12** — journal de commandes rejouable et hash de non-régression, en
    s'appuyant sur le save/load mémoire livré en #61.
-3. **#38** — join en cours et resynchronisation par sauvegarde (le conteneur
+2. **#38** — join en cours et resynchronisation par sauvegarde (le conteneur
    `OT3S` fournit l'état complet, à transférer hors du tick loop).
-4. **#69** — delta de carte par rectangles sales (optionnel tant que le snapshot
+3. **#69** — delta de carte par rectangles sales (optionnel tant que le snapshot
    complet reste < 2 ms).
-5. **#59** — valider le workflow CI moteur et automatiser la publication de
+4. **#59** — valider le workflow CI moteur et automatiser la publication de
    `engine-latest`.
-6. **#24** — valider les performances sur GPU matériel.
+5. **#24** — valider les performances sur GPU matériel.
 
 ## 11. Loader et moteur réel
 
@@ -550,9 +548,8 @@ le contrat `EngineDriver` :
 - `newGame()` transmet climat, année, difficulté, IA et taille via
   `ottd_new_game_ex` (allocation `stringToUTF8`) ; repli sur l'ancien
   `ottd_new_game` avec avertissement si le build ne l'expose pas ;
-- `save/load` disposent désormais de l'API C `ottd_save_size`/`ottd_save`/
-  `ottd_load` ; le branchement `EngineDriver.save/load` (allocation, copie du
-  heap) reste à faire dans `WasmEngine` (#61) ;
+- `save/load` du pilote sont branchés sur `ottd_save_size`/`ottd_save`/
+  `ottd_load` (allocation, copie hors heap) et testés sur le moteur réel ;
 - `EngineStatus.warnings` et `onWarning` exposent les warnings du pont
   (IA partielles, mémoire, options non supportées).
 

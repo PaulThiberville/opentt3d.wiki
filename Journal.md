@@ -168,14 +168,21 @@ typecheck et build.
 - `engine/scripts/save.mjs` (`npm run engine:test:save`) couvre l'aller-retour,
   les commandes et les refus ; smoke, commandes et snapshot inchangés.
 
+### Gares, dépôts et signaux (PR #84)
+
+- Gares rail multi-tuiles (quais/longueur/orientation/passage), gare routière,
+  dépôts route/rail, signaux bloc.
+- Barre d'options, rotation R, fantômes multi-tuiles, `SignalLayer`.
+- Mock déterministe aligné sur le pont ; 341 tests.
+- Restent : modèles 3D dédiés, état réel des signaux, ponts/tunnels.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.
-- Moteur : brancher `EngineDriver.save/load` sur l'API `OT3S` (#61, suite).
-- UI : gares/dépôts/signaux (#28), gestion des véhicules (#29), panneaux
-  villes/industries (#30).
-- Réseau : join en cours + sauvegarde (#38), reconnexion (#39), E2E (#40),
-  puis lockstep sur le moteur WASM.
+- UI : sauvegardes locales et chargement (#32), gestion des véhicules (#29),
+  panneaux villes/industries (#30).
+- Réseau : join en cours + transfert de sauvegarde (#38), reconnexion (#39),
+  E2E (#40), puis lockstep sur le moteur WASM.
 - Rendu : valider 60 fps sur GPU et la stabilité mémoire (#24).
 
 ### Risques suivis
@@ -189,7 +196,7 @@ typecheck et build.
 
 ### Prochaines étapes
 
-1. Commandes de construction et de véhicules (#11) + UI associée.
-2. Save/load mémoire (#61) puis join en cours et reprise réseau (#38/#39).
-3. Lockstep sur le moteur réel et E2E multi-onglets (#40).
+1. Sauvegardes locales UI et gestion des véhicules (#32, #29).
+2. Join en cours et reprise réseau (#38/#39), lockstep moteur réel.
+3. Rejeu de commandes (#12) et delta carte (#69).
 4. Release v0.1 : PWA, desktop, documentation utilisateur.

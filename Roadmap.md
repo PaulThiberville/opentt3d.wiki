@@ -34,7 +34,7 @@ sont cliquables vers le suivi.
 - [#14](https://github.com/PaulThiberville/opentt3d/issues/14) — ✅ Performance moteur (2 000 ticks en 16 ms, 32 Mio)
 - [#59](https://github.com/PaulThiberville/opentt3d/issues/59) — CI moteur WASM, cache 1 h et artefacts
 - [#60](https://github.com/PaulThiberville/opentt3d/issues/60) — ✅ Configuration de partie et erreurs fatales
-- [#61](https://github.com/PaulThiberville/opentt3d/issues/61) — ✅ Sauvegarde/chargement mémoire et rejeu
+- [#61](https://github.com/PaulThiberville/opentt3d/issues/61) — ✅ Sauvegarde/chargement mémoire du moteur
 - [#69](https://github.com/PaulThiberville/opentt3d/issues/69) — Delta de carte par rectangles sales
 
 ## M2 — Monde 3D
@@ -55,7 +55,7 @@ sont cliquables vers le suivi.
 - [#25](https://github.com/PaulThiberville/opentt3d/issues/25) — [EPIC] Jeu et interface
 - [#26](https://github.com/PaulThiberville/opentt3d/issues/26) — ✅ HUD principal tycoon
 - [#27](https://github.com/PaulThiberville/opentt3d/issues/27) — ✅ Outils de construction routière et ferroviaire
-- [#28](https://github.com/PaulThiberville/opentt3d/issues/28) — Gares, dépôts, signaux, ponts et tunnels
+- [#28](https://github.com/PaulThiberville/opentt3d/issues/28) — ✅ Gares, dépôts et signaux (ponts/tunnels hors périmètre)
 - [#29](https://github.com/PaulThiberville/opentt3d/issues/29) — Achat, gestion et ordres de véhicules
 - [#30](https://github.com/PaulThiberville/opentt3d/issues/30) — Panneaux villes et industries
 - [#31](https://github.com/PaulThiberville/opentt3d/issues/31) — ✅ Écrans : menu, nouvelle partie, chargement, paramètres, fin
