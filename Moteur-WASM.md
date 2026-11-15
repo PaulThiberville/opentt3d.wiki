@@ -95,9 +95,12 @@ indépendamment du pont.
 
 ### CI
 
-Le build WASM n'est pas encore dans la CI (Docker Hub + durée). Objectif :
-job manuel/nightly, cache **≤ 1 h**, artefact publié. Voir la
-[politique de cache](Developpement#politique-de-cache--1-heure-maximum).
+Le build WASM n'est pas exécuté à chaque PR : un build à froid coûte ~30-40 min
+de quota Actions. Le workflow **manuel** `.github/workflows/engine.yml` installe
+emsdk 3.1.57, compile, lance le smoke test et publie les artefacts 1 jour. Il
+n'utilise aucun cache persistant (> 1 h interdit). Pour un usage régulier,
+préférer `npm run engine:build` en local. Le chemin Docker reste à valider
+(#59).
 
 ## 4. Driver web
 
