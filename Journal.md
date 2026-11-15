@@ -255,6 +255,14 @@ tardif et les limites connues.
 - 498 tests ; artefacts locaux produits et DMG vérifié.
 - Limites : non notarié/non signé, pas d'auto-update, Windows/Linux non exécutés.
 
+### Bâtiments et industries Three.js (PR #111)
+
+- 5 archétypes de ville × 3 variantes × 3 LOD, gares halles+quais, dépôts
+  corps+livrée, 8 industries détaillées.
+- Fenêtres nocturnes `aWindow`, LOD distance, 31 draw calls sur scène de
+  référence.
+- 482 tests sur la branche, captures avant/après.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

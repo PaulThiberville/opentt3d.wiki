@@ -101,11 +101,25 @@ src/
 
 ### 6.2 Villes et industries
 
-- Archétypes low-poly instanciés, variation déterministe par identifiant.
-- Une ville de 2 000 habitants doit rester lisible : regrouper les petites
-  maisons en volumes, LOD par distance.
-- Industries : silhouette reconnaissable (cheminées, silos, mines), animations
-  légères.
+- **Villes** : 5 archétypes (maison, immeuble, commerce, église, entrepôt),
+  3 variantes géométriques et 3 LOD, instanciés par archétype × variante.
+  Toits à deux pans/pyramides, cheminées, fenêtres fusionnées (attribut
+  `aWindow`), portes, seuils, auvents, balcons. Empreinte bornée à 0,88 tuile
+  (`fitFootprint`).
+- **Gares** : halle + quais couverts multi-tuiles, orientation déduite de
+  l'emprise, tuiles de quai instanciées.
+- **Dépôts** : corps neutre + livrée entreprise séparée, toit, auvent,
+  ouverture, rails/route ; 4 draw calls max pour toute la carte.
+- **Industries** : 8 archétypes (mine, centrale, usine, scierie, ferme, forêt,
+  raffinerie, carrière), avec convoyeurs, silos, terrasses, tuyauteries, cuves,
+  clôtures, stocks ; < 2 000 triangles par archétype.
+- **LOD** : ville 45/80/120 tuiles, industrie 48/78/110 (low/medium/high) ;
+  bascule au franchissement de seuil, pas par frame. Scène de référence :
+  125 bâtiments, 5 gares, 2 dépôts, 5 industries → 31 draw calls.
+- Fenêtres de ville/gares éclairées la nuit via le même attribut, sans draw
+  call supplémentaire.
+- **Aucun asset binaire** : tous les modèles sont construits en code Three.js
+  (boîtes, prismes, cylindres, cônes, quads fusionnés, couleurs de sommets).
 
 ### 6.3 Végétation
 
