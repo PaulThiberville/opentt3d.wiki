@@ -284,6 +284,18 @@ tardif et les limites connues.
   premier geste à corriger.
 - Détail : [[Performance-rendu]].
 
+### Cycle jour/nuit lisible (#129)
+
+- L'heure visuelle est découplée de `economy.dayFraction` : elle avance au
+  temps réel, **2 minutes par journée complète** par défaut, et se fige avec
+  la pause.
+- Le cycle est désactivable (heure bloquée à midi) et sa durée est réglable de
+  30 à 900 s dans **Préférences**, avec persistance locale.
+- L'ambiance audio (oiseaux/grillons) suit désormais l'heure visuelle et non
+  plus le calendrier moteur.
+- Vérifié en Chrome : +0,0083 de phase par seconde, phase figée à 0,5 quand
+  désactivé. 610 tests verts.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

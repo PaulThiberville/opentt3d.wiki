@@ -58,12 +58,28 @@ finale.
   sont transmis au moteur (les villes/industries sont des cibles).
 - Le mode mock crée deux entreprises de démonstration et des dépôts.
 
-## Sauvegarder et charger- **Pause → Sauvegarder** ou **Charger une sauvegarde**.
+## Sauvegarder et charger
+
+- **Pause → Sauvegarder** ou **Charger une sauvegarde**.
 - Les sauvegardes vivent dans **IndexedDB** (local au navigateur) ; rien n'est
   envoyé sur un serveur.
 - Autosave toutes les 5 min ou 9 000 ticks, 3 slots glissants.
 - Export/import : `.ot3s` pour le moteur WASM, `.json` pour le mock.
 - Taille maximale 32 Mio par sauvegarde.
+
+## Cycle jour/nuit et réglages
+
+- Le cycle jour/nuit est **purement visuel** : il n'a aucun effet sur l'économie,
+  les véhicules ou les constructions. C'est une ambiance.
+- Une journée visuelle complète dure **2 minutes** par défaut. L'heure se fige
+  quand la partie est en pause.
+- **Préférences → Cycle jour/nuit** : on peut désactiver le cycle (l'heure est
+  alors figée à midi) et régler la durée d'un cycle de 30 à 900 secondes.
+- Le réglage est enregistré dans le navigateur et s'applique immédiatement, en
+  jeu comme au menu.
+- Les autres réglages (qualité de rendu, volumes, langue) vivent au même
+  endroit. Les volumes pilotent l'audio procédural ; la qualité ajuste ombres,
+  distance d'affichage, végétation et post-processing.
 
 ## Audio
 
