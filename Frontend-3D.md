@@ -420,3 +420,37 @@ release `engine-latest`.
 
 ![Menu avec simulation](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F131%2F2026%2F11%2Fmenu-attract-wide-3db8d0d1.png?alt=media&token=eece591b-8a6a-4994-85ef-5aeb16160dc9)
 ![Modale floutée](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F131%2F2026%2F11%2Fmenu-final-modal-f6a032a0.png?alt=media&token=6b06e0ca-5d81-4360-ad81-baf3b97fc33c)
+
+## 20. Terrain et eau (#118)
+
+- Les couleurs de sommets sont écrites en **linéaire** (`hexToLinearRgb`) : injecter des octets sRGB dans un `BufferAttribute` de couleur lavait l'herbe en beige.
+- Palette tempérée : herbe `#677a50`, pré `#748b59`, altitude `#606f50`, sol forestier `#38532f`, terre `#6b5638`, roche `#74766b`, sable `#cdb488`.
+- Passe de tonalité : saturation d'herbe mesurée ~47 % après éclairage, houppiers plus sombres que le sol.
+- Transitions herbe → terre → roche par pente/altitude, sable sec/mouillé près de l'eau, micro-relief procédural.
+- `waterSurface.ts` : profondeur simulée par distance à la côte, houle, clapot, écume, Fresnel/spéculaire, teinte turquoise → bleu nuit.
+- Anti z-fighting : surface au-dessus du lit, `depthWrite: false`, `polygonOffset`, `renderOrder 2`.
+- Budgets inchangés : 2 triangles/tuile, 69 696 sommets en 256², 160 draw calls, 60 fps medium.
+
+## 21. Atmosphère et vie (#119)
+
+- `AtmosphereLayer` centralise ciel gradué + halo solaire, nuages, oiseaux, papillons, halos de gare/ville la nuit, pluie/neige optionnelles, poussière de chantier.
+- Tous les systèmes en `THREE.Points` à capacité fixe : low 0 particule, medium 584 max, high 1 144 max ; 3–4 draw calls.
+- Vapeur de locomotive et fumée d'industrie ; vent sur la végétation via shader.
+- `WorldView` câble nuit/qualité/construction/reduced-motion ; aucune allocation par frame, `dispose()` complet.
+- Météo en debug (`world.atmosphere.setWeather('rain'|'snow')`), désactivée par défaut.
+
+## 22. Caméra cinématique et mode photo (#121)
+
+- `cameraMath` : FOV borné 30–68°, vitesse 0,4–2,5×, hauteur bornée.
+- Intro de ~4,2 s au lancement d'une nouvelle partie solo, skip clic/touche, désactivable, jamais sous reduced-motion/réseau/sauvegarde.
+- `PhotoMode` : pause, UI masquée, presets carte/rue/train, capture PNG téléchargée, restauration de la pause et de l'UI.
+- Touches : **P** (photo), **1/2/3** (presets), **C** (capture), **P/Échap** (sortie).
+- Tests unitaires + scénario E2E `photo-mode` (10 vérifications, PNG > 10 ko).
+
+## 23. UI verre et i18n (#120)
+
+- Tokens de surface/ombre/durée, panneaux verre, liseré dégradé, menu numéroté 01–05.
+- Écran de chargement avec marque, halo, progression chiffrée et annulation accessible.
+- HUD, minimap, barre d'outils, toasts, panneaux dépôt/véhicule/sélection alignés.
+- Responsive 900/720/520 px, hauteurs 640/460 px, zoom 200 %, `forced-colors`.
+- i18n FR/EN étendu ; transitions ≤ 250 ms hors fondus ambiants, reduced-motion respecté.
