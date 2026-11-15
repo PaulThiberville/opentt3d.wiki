@@ -296,6 +296,16 @@ tardif et les limites connues.
 - Vérifié en Chrome : +0,0083 de phase par seconde, phase figée à 0,5 quand
   désactivé. 610 tests verts.
 
+### Menu vivant et modales floutées (#131)
+
+- Simulation mock autonome derrière le menu principal, dans un canvas WebGL
+  dédié : villes, industries, bus, trains et avions animent l'accueil.
+- Menu en colonne à gauche, scène à droite, badge « Simulation en direct ».
+- Modales posées sur un voile sombre avec flou d'arrière-plan.
+- La démo s'arrête au démarrage d'une partie et redémarre au retour au menu ;
+  contexte libéré, `prefers-reduced-motion` respecté, qualité medium max.
+- 636 tests, parcours menu → partie → menu vérifié dans Chrome.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

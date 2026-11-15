@@ -399,3 +399,24 @@ release `engine-latest`.
 
 ![Panneau dépôt](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F29%2F2026%2F11%2Fdepot-panel-d30fd73b.png?alt=media&token=40f76366-51d7-4152-8afc-571ae80969cd)
 ![Panneau véhicule](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F29%2F2026%2F11%2Fvehicle-started-aa384789.png?alt=media&token=635ba700-7077-4d84-bccb-741fafcff5bd)
+
+## 19. Menu vivant (#131)
+
+- Le menu principal n'est plus un fond statique : une partie mock autonome
+  (3 IA, villes, industries, véhicules) tourne derrière l'interface.
+- `AttractScene` possède son **propre canvas WebGL** et son propre contexte,
+  pour ne jamais réutiliser celui de la session de jeu. Il est détruit au
+  démarrage d'une partie et recréé au retour au menu ; `WEBGL_lose_context`
+  évite d'empiler les contextes.
+- Qualité plafonnée à `medium`, ~30 fps (15 fps sous modale), aucun HUD, son ou
+  input. `prefers-reduced-motion` désactive complètement la démo.
+- Menu en colonne vitrée à gauche ; caméra orbitale décalée pour laisser la
+  ville à droite de la colonne ; lumière dorée fixe (phase 0,42) pour la démo.
+- Toutes les modales de menu utilisent `backdrop-filter: blur(16px)` + voile
+  sombre au-dessus de la scène.
+- Graine fixe 99 (override QA `?attractSeed=…`).
+- Le cycle jour/nuit de la démo tourne sur 300 s ; il est indépendant du
+  calendrier moteur, comme en jeu.
+
+![Menu avec simulation](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F131%2F2026%2F11%2Fmenu-attract-wide-3db8d0d1.png?alt=media&token=eece591b-8a6a-4994-85ef-5aeb16160dc9)
+![Modale floutée](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F131%2F2026%2F11%2Fmenu-final-modal-f6a032a0.png?alt=media&token=6b06e0ca-5d81-4360-ad81-baf3b97fc33c)
