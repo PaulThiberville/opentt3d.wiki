@@ -67,6 +67,7 @@ sont cliquables vers le suivi.
 - [#34](https://github.com/PaulThiberville/opentt3d/issues/34) — [EPIC] Multijoueur P2P
 - [#35](https://github.com/PaulThiberville/opentt3d/issues/35) — Transport P2P : Trystero + local
 - [#36](https://github.com/PaulThiberville/opentt3d/issues/36) — Lobby, annuaire Nostr, invitations
+- [#73](https://github.com/PaulThiberville/opentt3d/issues/73) — UI multijoueur : lobby et lockstep local
 - [#37](https://github.com/PaulThiberville/opentt3d/issues/37) — Lockstep : commandes, hash, resynchronisation
 - [#38](https://github.com/PaulThiberville/opentt3d/issues/38) — Rejoindre en cours de partie
 - [#39](https://github.com/PaulThiberville/opentt3d/issues/39) — Robustesse : déconnexion, migration d'hôte, NAT

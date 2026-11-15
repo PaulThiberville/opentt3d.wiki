@@ -243,10 +243,29 @@ avancée pour la taille de sauvegarde.
 - Relais Nostr réels non testés en CI (backend mémoire) ; signatures via
   `SimplePool`.
 
+### UI multijoueur (PR #74)
+
+- Menu « Multijoueur », écrans créer/rejoindre/salon, annuaire public local,
+  deep link `?room=CODE&host=ID`, `?net=local`.
+- `src/ui/localDirectory.ts` : annuaire BroadcastChannel dédié au mode local
+  (l'annuaire mémoire de `src/net` n'est pas partagé entre onglets).
+- `src/ui/networkRunner.ts` : adaptateur `EngineDriver → Runner` et façade `Game`
+  qui ne consomme que les ticks exécutés par `NetSession`.
+- `GameSession` en réseau : même seed pour tous, ticks via `session.update`,
+  alpha réseau, HUD « Hôte · tick · joueurs · resync », pause/vitesse
+  verrouillées, porte de refus des retardataires, perte d'hôte explicite.
+- Chat de salon fonctionnel ; chat de partie en toasts.
+- Deux onglets `?net=local` validés (hashes identiques, `desyncs = 0` sur les
+  passes propres) ; le throttling d'un onglet en arrière-plan peut provoquer des
+  resyncs (#39/#40).
+
 ### Limites
 
-- L'UI lobby et le branchement `?net=local` restent à faire.
+- Réseau mock uniquement ; le WASM réseau n'est pas encore branché.
+- Join en cours de partie, transfert de sauvegarde et reconnexion manuelle :
+  #38/#39.
 - Les entrées `full`/`started` restent visibles jusqu'au TTL mais sont filtrées
   par `quickMatch`.
 - Les relais Nostr publics peuvent être lents ou indisponibles : la liste est
   configurable et les erreurs sont exposées dans `diagnostics()`.
+- L'annuaire Nostr réel n'est pas exercé en CI.

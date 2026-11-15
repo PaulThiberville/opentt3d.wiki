@@ -101,14 +101,25 @@ typecheck et build.
 - Performances navigateur (SwiftShader) : snapshot 0,44 ms (128) / 1,6 ms (256),
   `step(30)` 0,3 / 0,7 ms, 32 Mio.
 
+### Multijoueur UI et lockstep local (PR #74)
+
+- Menu « Multijoueur », création/rejoindre un salon, annuaire local, deep link
+  `?room=CODE&host=ID`, mode `?net=local`.
+- Salon complet (slots, couleurs, prêt, IA, chat, invitation) et écran de
+  déconnexion.
+- `GameSession` réseau : même seed, ticks via `NetSession`, alpha réseau, HUD
+  « Hôte · tick · joueurs · resync », pause/vitesse verrouillées.
+- Deux onglets validés avec hashes identiques ; 276 tests.
+- Limites : mock uniquement, pas de join en cours ni de reconnexion (#38/#39).
+
 ### En cours / prochaines étapes
 
-- Moteur : options de partie et IA (#60), commandes de construction (#11),
-  save/load (#61), delta carte (#69).
+- Moteur : options de partie et IA (#60, en cours), commandes de construction
+  (#11), save/load (#61), delta carte (#69).
 - Brancher les commandes sur l'UI (routes, rails, gares, véhicules) et peupler
   une partie réelle (IA, véhicules, gares).
-- Réseau : intégrer le lobby dans l'UI et brancher le lockstep sur le moteur
-  réel, puis tester à deux navigateurs.
+- Réseau : join en cours + sauvegarde (#38), reconnexion (#39), E2E (#40),
+  puis lockstep sur le moteur WASM.
 - Rendu : valider 60 fps sur GPU et la stabilité mémoire (#24).
 
 ### Risques suivis

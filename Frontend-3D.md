@@ -274,15 +274,18 @@ En développement, `window.__opentt3d = { game, world, renderer, engine }`.
 ![Démarrage matin](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F18%2F2026%2F11%2Fstart-medium-256-v2-45926e50.png?alt=media&token=c372acb7-4cd6-409a-b42c-3e6eddf74161)
 ![Nuit carte](https://firebasestorage.googleapis.com/v0/b/agents-workspace-d1c91.firebasestorage.app/o/opentt3d%2F18%2F2026%2F11%2Fnight-medium-256-v2-ede02b82.png?alt=media&token=f1b79c42-8a89-438c-9ce3-23eb1fa4f963)
 
-### Écrans et HUD (#26, #31)
+### Écrans et HUD (#26, #31, #73)
 
 - `src/ui/screens/` : menu, nouvelle partie, chargement, réglages, pause, fin de
   partie, à propos, machine à états `ScreenManager`.
+- Multijoueur : créer un salon, rejoindre/annuaire, salon (slots, couleurs,
+  prêt, chat, invitation), écran de déconnexion.
 - `src/ui/hud/` : barre tycoon, minimap canvas 2D interactive, sélection
   véhicule/ville/industrie/gare/tuile, news bornées, barre d'outils désactivée
-  avec infobulles, aide, toasts.
+  avec infobulles, aide, toasts, statut réseau.
 - `GameSession` : moteur + boucle + rendu + HUD, `dispose()` complet, pause,
-  réglages à chaud, `endGame()`, retour menu et relance.
+  réglages à chaud, `endGame()`, retour menu et relance ; en réseau, ticks et
+  alpha viennent de `NetSession`.
 - Réglages persistés `opentt3d.settings.v1` ; navigation clavier et focus piégé.
 - `?autostart=1` démarre directement une partie (tests et démo).
 
