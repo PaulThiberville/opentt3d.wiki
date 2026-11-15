@@ -215,6 +215,14 @@ typecheck et build.
 - 2 pairs, 500 ticks, IA, routes par les deux, cartes identiques, zéro désync.
 - Limite : entreprise partagée (#99), UI de join (#92), E2E (#40).
 
+### Join tardif UI (PR #101)
+
+- Panneau hôte « Retardataires », écran client « Rejoindre la partie en cours »,
+  overlay de progression, prepared join.
+- 3 pairs mock synchronisés, 0 désync ; timeouts 60/90 s pour le WASM.
+- 435 tests avec artefacts.
+- Limites : compression/rejoin, entreprise partagée (#99), Trystero (#40).
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.

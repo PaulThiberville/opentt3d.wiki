@@ -278,7 +278,21 @@ Canaux ajoutés (join protocol v1, compatible net v1) : `join-request`,
 
 Limites : pas de compression, un transfert simultané, pas de rejoin après
 `leave`, pas de connaissance des joueurs tardifs lors d'une migration d'hôte.
-L'UI de join (bouton autoriser, overlay de progression) reste à brancher.
+
+### UI de join tardif (PR #101)
+
+- Hôte : panneau « Retardataires » dans la partie (ouvrir/fermer la fenêtre,
+  autoriser/refuser, progression sérialisation/envoi, joueurs, lien).
+- Client : probe `late-query`/`late-offer`, écran « Rejoindre la partie en
+  cours », overlay `joinPhase`/`joinProgress`, chargement, hash, reprise.
+- `GameSession` en mode *prepared join* : moteur/runner/session déjà chargés,
+  pas de régénération du monde.
+- Correctifs isolés : `Runner.saveNow`, `NetSession.pendingJoins`, directions
+  mock après `load`, faux stall évité.
+- Timeouts portés à 60 s hôte / 90 s client pour les grosses sauvegardes WASM.
+- Test 3 pairs mock : join manuel, hashes identiques, `desyncs = 0`.
+- Limites : transfert non compressé, rejoin après `leave` non géré, Trystero
+  non exercé (E2E #40), entreprise partagée (#99).
 
 ### Lockstep avec le moteur WASM (PR #98)
 
