@@ -85,11 +85,14 @@ En développement, `window.__opentt3d` expose `{ game, world, renderer, engine }
 ## 7. CI et déploiement
 
 - **CI** (`.github/workflows/ci.yml`) : lint, format, typecheck, tests, build
-  sur `main` et `develop`, et sur chaque PR.
-- **Pages** (`.github/workflows/pages.yml`) : build et déploiement à chaque push
-  sur `main`. URL : <https://paulthiberville.github.io/opentt3d/>.
+  sur `develop` et sur chaque PR vers `main`/`develop`. Les pushes sur `main`
+  ne relancent pas la CI : le workflow Pages effectue déjà tests + build.
+- **Pages** (`.github/workflows/pages.yml`) : tests, build et déploiement à
+  chaque push sur `main`. URL : <https://paulthiberville.github.io/opentt3d/>.
+  Artefact conservé 1 jour.
 - **Cache** (`.github/workflows/cache-cleanup.yml`) : purge horaire des caches
   GitHub Actions de plus d'une heure.
+- Tous les jobs ont un timeout (5 à 20 min) pour éviter les runs fantômes.
 
 ### Politique de cache — 1 heure maximum
 
