@@ -229,14 +229,23 @@ Pages Premiers pas, Jouer, Multijoueur, FAQ et Dépannage ajoutées. Elles
 couvrent la démo, les contrôles, la construction, les sauvegardes, le join
 tardif et les limites connues.
 
-### Assets 3D authored (vague #103–#108)
+### Assets 3D en code Three.js (vague #103–#108)
 
 - Constat : le prototype utilise des primitives procédurales (boîtes fusionnées).
-- Lancement d'un pipeline Blender headless → GLB, avec manifeste, licences,
-  budgets de triangles et fallback procédural.
+- Décision : **aucun Blender/GLB** ; les modèles sont construits directement en
+  code Three.js (extrusions, cylindres, biseaux, formes, matériaux).
 - Premier lot : véhicules (bus, camion, train, bateau, avion), bâtiments de ville,
   gares et dépôts ; industries et LOD ensuite.
-- Intégration Three.js : `ModelLibrary`, couleur d'entreprise, instancing.
+- Intégration : `src/render/models/`, cache, couleur d'entreprise, instancing,
+  budgets de triangles et tests de déterminisme.
+
+### Audio procédural (PR #109)
+
+- `AudioEngine` WebAudio : bus, mute, unlock, suspension, dispose ; sons UI,
+  construction, véhicules, argent, alertes ; ambiances vent/eau/oiseaux/grillons.
+- Spatialisation des passages, réglages persistés, bouton mute HUD.
+- 31 tests audio ; 459 tests au total.
+- Limites : silence avant geste, Safari best effort, pas de Doppler.
 
 ### En cours / prochaines étapes
 

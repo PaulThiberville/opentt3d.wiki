@@ -4,6 +4,7 @@
 - [Premiers pas](Premiers-pas)
 - [Jouer](Jouer)
 - [Multijoueur](Multijoueur)
+- [Audio](Audio)
 - [FAQ](FAQ)
 - [Dépannage](Depannage)
 - [Release v0.1.0](Release-v0.1.0)

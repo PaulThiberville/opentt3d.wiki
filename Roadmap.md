@@ -49,12 +49,12 @@ sont cliquables vers le suivi.
 - [#22](https://github.com/PaulThiberville/opentt3d/issues/22) — ✅ Picking, survol et sélection
 - [#23](https://github.com/PaulThiberville/opentt3d/issues/23) — ✅ Éclairage, ciel et cycle jour/nuit
 - [#24](https://github.com/PaulThiberville/opentt3d/issues/24) — 🔄 Performance rendu : budgets tenus, validation GPU à faire
-- [#103](https://github.com/PaulThiberville/opentt3d/issues/103) — [EPIC] Assets 3D authored (Blender → glTF)
-- [#104](https://github.com/PaulThiberville/opentt3d/issues/104) — Pipeline Blender headless, GLB, manifeste et licences
-- [#105](https://github.com/PaulThiberville/opentt3d/issues/105) — Modèles 3D des véhicules
+- [#103](https://github.com/PaulThiberville/opentt3d/issues/103) — [EPIC] Assets 3D procéduraux Three.js
+- [#104](https://github.com/PaulThiberville/opentt3d/issues/104) — Bibliothèque de modèles Three.js, budgets et tests
+- [#105](https://github.com/PaulThiberville/opentt3d/issues/105) — Modèles 3D procéduraux des véhicules
 - [#106](https://github.com/PaulThiberville/opentt3d/issues/106) — Modèles 3D des bâtiments, gares et dépôts
 - [#107](https://github.com/PaulThiberville/opentt3d/issues/107) — Modèles 3D des industries
-- [#108](https://github.com/PaulThiberville/opentt3d/issues/108) — Intégration glTF, instancing, couleurs et LOD
+- [#108](https://github.com/PaulThiberville/opentt3d/issues/108) — Intégration des modèles, instancing, couleurs et LOD
 
 ## M3 — Jeu et UI
 

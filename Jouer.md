@@ -58,14 +58,21 @@ finale.
   sont transmis au moteur (les villes/industries sont des cibles).
 - Le mode mock crée deux entreprises de démonstration et des dépôts.
 
-## Sauvegarder et charger
-
-- **Pause → Sauvegarder** ou **Charger une sauvegarde**.
+## Sauvegarder et charger- **Pause → Sauvegarder** ou **Charger une sauvegarde**.
 - Les sauvegardes vivent dans **IndexedDB** (local au navigateur) ; rien n'est
   envoyé sur un serveur.
 - Autosave toutes les 5 min ou 9 000 ticks, 3 slots glissants.
 - Export/import : `.ot3s` pour le moteur WASM, `.json` pour le mock.
 - Taille maximale 32 Mio par sauvegarde.
+
+## Audio
+
+- Sons procéduraux WebAudio : interface, construction, véhicules, argent, alertes.
+- Ambiance : vent, eau, oiseaux le jour, grillons la nuit, musique discrète.
+- Bouton mute dans le HUD ; volumes master/effets/musique dans les réglages.
+- Le son démarre au premier geste (contrainte navigateur) et se coupe quand
+  l'onglet perd le focus.
+- Détails : [Audio](Audio).
 
 ## Limites actuelles
 
