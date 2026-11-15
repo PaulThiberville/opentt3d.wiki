@@ -40,6 +40,12 @@ page garde la mémoire des décisions et des jalons.
 | Frontend | `feat/16-frontend-3d-core` | #16, #17, #19, #21 | scène Three.js, terrain, véhicules, caméra, mock |
 | Réseau | `feat/35-net-transport-lockstep` | #35, #37 | transport Trystero/local/mémoire, session lockstep, tests |
 
+**Réseau — livré et mergé (PR #49)** : transport mémoire/local/Trystero,
+messages versionnés, lockstep hôte-séquencé avec input delay, ACK, hashes,
+pause sur retard, resync par sauvegarde chunkée, départ de pair et migration
+d'hôte de base. 32 tests verts. Restent l'intégration du moteur réel, l'input
+delay adaptatif et l'arbitrage des partitions (#39).
+
 ### Risques suivis
 
 - Support Emscripten du build `OPTION_DEDICATED` : spikes en cours, patches
