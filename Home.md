@@ -15,7 +15,7 @@ WebRTC / Nostr), sans serveur de jeu ni backend à maintenir.
 | | |
 |---|---|
 | **Dépôt** | <https://github.com/PaulThiberville/opentt3d> |
-| **Démo** | <https://paulthiberville.github.io/opentt3d/> |
+| **Démo** | <https://paulthiberville.github.io/opentt3d/> (aperçu, moteur mock) |
 | **Suivi** | [Issues](https://github.com/PaulThiberville/opentt3d/issues) · [Milestones](https://github.com/PaulThiberville/opentt3d/milestones) |
 | **Statut** | M1 — moteur WASM et M2 — rendu 3D (en cours) |
 | **Prochain jalon** | Brancher le moteur OpenTTD WASM sur le rendu existant |

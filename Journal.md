@@ -80,8 +80,10 @@ typecheck et build.
 ### En cours
 
 - Vague 3 : industries + cycle jour/nuit (#18, #23) et écrans/HUD (#26, #31).
-- Prochaine étape moteur : loader `EngineDriver` (#13), snapshot carte complet
-  (#10), configuration/erreurs (#60), save/load (#61), commandes (#11).
+- Vague 4 moteur : snapshot carte complet et entités (#10), en réutilisant le
+  toolchain emsdk déjà construit.
+- Prochaine étape moteur : loader `EngineDriver` (#13), configuration/erreurs
+  (#60), save/load (#61), commandes (#11).
 
 ### Risques suivis
 
