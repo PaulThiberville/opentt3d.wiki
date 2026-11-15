@@ -22,14 +22,20 @@ Jouer : <https://paulthiberville.github.io/opentt3d/>
 
 ### Rendu 3D
 
-- Terrain indexé à budget constant : normales lissées, couleurs par sommet,
-  micro-relief, peau procédurale herbe/terre/roche, eau par profondeur.
+- Terrain indexé à budget constant : normales lissées, couleurs linéaires,
+  herbe tempérée, micro-relief, transitions herbe/terre/roche/sable.
+- Eau par profondeur simulée : houle, clapet, écume de côte, transparence,
+  reflets de Fresnel, anti z-fighting.
 - Modèles 100 % code Three.js : véhicules, bâtiments, gares, dépôts, industries.
 - Voies et routes en géométrie 3D, signalisation, dépôts.
 - Matières PBR partagées, livrées, vitrages, lumières nocturnes.
 - Post-processing : bloom, AO, grading, vignette, tilt-shift, AA adaptatif.
 - Cycle jour/nuit visuel de 2 minutes, réglable et désactivable.
+- Atmosphère : ciel gradué, nuages, oiseaux, papillons, halos nocturnes,
+  fumée d'industrie, vapeur de locomotive, poussière de chantier.
 - Menu vivant : simulation en fond et modales floutées.
+- Intro cinématique de 4 s, désactivable, et **mode photo** (P) avec capture PNG.
+- UI verre, i18n FR/EN, accessibilité clavier, responsive et zoom 200 %.
 
 ### Jeu
 
@@ -44,6 +50,8 @@ Jouer : <https://paulthiberville.github.io/opentt3d/>
 - Salons P2P Trystero, invitations, annuaire Nostr, mode local deux onglets.
 - Lockstep déterministe, resynchronisation et join tardif avec transfert d'état.
 - Une entreprise par joueur, hôte et pairs alignés sur le même moteur.
+- Heartbeat, pause coopérative explicite, migration d'hôte et relais configurables.
+- Statistiques réseau dans le HUD (RTT, perte, retard de tour).
 
 ### Plateformes
 
