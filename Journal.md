@@ -321,6 +321,24 @@ tardif et les limites connues.
   smoke 10 000 ticks, commandes et sauvegardes validés.
 - Version `1.0.0` ; préparation de la promotion `develop` → `main`.
 
+### Vague v1.5 — infrastructures et correctifs visuels
+
+- Ponts et tunnels routes/rails, terrassement, arbres, canaux, écluses,
+  aqueducs, passages à niveau ; pont C++ et rendu 3D.
+- Signaux block/path/entrée/sortie/combiné, types de rail, électrification,
+  caténaires et conversion.
+- Refit cargo, ordres avancés (plein chargement, transfert, conditionnels,
+  saut, clone), horaires et autostart.
+- Économie : prêts, faillite, inflation, autorité locale, subventions, cargos.
+- Rapports finances/véhicules/statistiques ; sélecteur de moteur.
+- Correctifs propriétaire : eau sous le terrain (#176), raccords de route
+  (#181), bâtiments variés et mobilier urbain (#177/#178), poussière discrète
+  (#179), vignettes véhicules au dépôt (#180), décor hors-limites (#174).
+- Moteur WASM reconstruit avec le pont étendu ; 1 090 tests, 8 scénarios E2E,
+  budgets perf verts après ajustement du mobilier urbain.
+- Restent pour finir v1.5 : fiabilité/pannes, groupes, IA concurrentes,
+  désastres, mobile/desktop Windows-Linux, i18n réseau.
+
 ### En cours / prochaines étapes
 
 - Moteur : rejeu (#12), delta carte (#69), ponts/tunnels/refit si besoin.
