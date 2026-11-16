@@ -50,7 +50,7 @@
 | Production industrielle dynamique | ✅ | v1.5 |
 | Taux de service et notation des gares | ✅ | v1.5 |
 | Actions/parts d'entreprise | ⏳ | v2.0 |
-| Désastres | 🚧 | v1.5 |
+| Désastres | ✅ | v1.5 |
 
 ## Multijoueur
 
