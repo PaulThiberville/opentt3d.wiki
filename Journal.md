@@ -363,3 +363,35 @@ tardif et les limites connues.
 2. Join en cours et reprise réseau (#38/#39), lockstep moteur réel.
 3. Rejeu de commandes (#12) et delta carte (#69).
 4. Release v0.1 : PWA, desktop, documentation utilisateur.
+
+## 2026-11-17 — v1.5.2 à v1.5.4, correctifs propriétaire
+
+### v1.5.2
+
+- Correctifs de rendu et de gameplay issus des retours en jeu.
+- Moteur et E2E maintenus verts.
+
+### v1.5.3
+
+- Routes à sens unique et à double sens, orientation des véhicules.
+- Dépôts praticables, arrêt de bus aligné, ponts et tunnels.
+- Cascades (#226) et props hors de l’eau (#227).
+- 1 269 tests, E2E complets, perf 107/107.
+
+### v1.5.4
+
+- **Eau** (#242) : composantes 4-connexes rendues au niveau le plus bas,
+  suppression des cascades cubiques, écluses conservées, berges recarvées.
+- **Ponts** (#243) : culées recalées sur les berges, tolérance d’un niveau.
+- **Tunnels** (#244) : galerie complète, obscurité, véhicule masqué.
+- **Abri de bus** (#245) : 0,34 tuile, sur le trottoir.
+- **Sens unique** (#246) : flèches sur le fantôme et la route.
+- **Dépôts/bus** (#247) : A* sans traversée, caps cardinaux, arrivées uniques,
+  cargaison conservée.
+- E2E solo fiabilisé (pause moteur + snapshot forcé).
+- 14 scénarios E2E verts, perf 107/107, paquets macOS publiés.
+
+Décision : aplatir les nappes au niveau le plus bas est un compromis assumé
+pour supprimer les cubes d’eau ; un canyon sec peut apparaître là où OpenTTD
+avait plusieurs niveaux. Une cascade à pente continue reste une piste si ce
+compromis est refusé.

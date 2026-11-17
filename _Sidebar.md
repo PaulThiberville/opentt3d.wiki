@@ -9,6 +9,7 @@
 - [FAQ](FAQ)
 - [Dépannage](Depannage)
 - [Release v1.0.0](Release-v1.0.0)
+- [Release v1.5.4](Release-v1.5.4)
 - [Release v1.5.1](Release-v1.5.1)
 - [Release v1.5.0](Release-v1.5.0)
 - [Roadmap v1.5](Roadmap-v1.5)
